@@ -90,8 +90,15 @@ export default async function PokemonDetailPage({ params }: Props) {
   const next = baseByDex.get(pokemon.pokedexNumber + 1) || null;
 
   // Gather moves (ensuring Mega Plus Move isn't shown on non-Megas)
-  const fastMoves = getMovesByIds(pokemon.fastMoveIds);
-  const chargedMoves = getMovesByIds(pokemon.chargedMoveIds).filter((m) => {
+  // Include elite moves so they display with their ★ badge (e.g. Meteor Mash on Metagross)
+  const allFastMoveIds = Array.from(
+    new Set([...(pokemon.fastMoveIds || []), ...(pokemon.eliteFastMoveIds || [])])
+  );
+  const allChargedMoveIds = Array.from(
+    new Set([...(pokemon.chargedMoveIds || []), ...(pokemon.eliteChargedMoveIds || [])])
+  );
+  const fastMoves = getMovesByIds(allFastMoveIds);
+  const chargedMoves = getMovesByIds(allChargedMoveIds).filter((m) => {
     if (!pokemon.isMega && (m.id.endsWith("_PLUS") || m.id.endsWith("_PLUS_PLUS"))) {
       return false;
     }
@@ -103,6 +110,7 @@ export default async function PokemonDetailPage({ params }: Props) {
     }
     return true;
   });
+  const specialMoveIdSet = new Set(pokemon.specialMoveIds || []);
 
   // Max Battle moves
   const maxMoveIds = Array.from(
@@ -358,6 +366,7 @@ export default async function PokemonDetailPage({ params }: Props) {
                         key={m.id}
                         move={m}
                         elite={pokemon.eliteFastMoveIds.includes(m.id)}
+                        special={specialMoveIdSet.has(m.id)}
                       />
                     ))
                   )}
@@ -378,6 +387,7 @@ export default async function PokemonDetailPage({ params }: Props) {
                         key={m.id}
                         move={m}
                         elite={pokemon.eliteChargedMoveIds.includes(m.id)}
+                        special={specialMoveIdSet.has(m.id)}
                       />
                     ))
                   )}
@@ -484,7 +494,7 @@ function StatCard({
   );
 }
 
-function MoveRow({ move, elite }: { move: Move; elite?: boolean }) {
+function MoveRow({ move, elite, special }: { move: Move; elite?: boolean; special?: boolean }) {
   const isLegacy =
     move.isLegacy ||
     move.id.includes("LEGACY") ||
@@ -501,6 +511,14 @@ function MoveRow({ move, elite }: { move: Move; elite?: boolean }) {
             title="Elite TM"
           >
             ★
+          </span>
+        )}
+        {special && !elite && (
+          <span
+            className="badge bg-purple-500/20 text-purple-400 text-[10px] ml-1.5 border border-purple-500/30"
+            title="Special / Signature Move"
+          >
+            ✦
           </span>
         )}
         {isLegacy && (
