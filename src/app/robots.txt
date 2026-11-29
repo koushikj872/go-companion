@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koushikj872.github.io/go-companion/sitemap.xml
