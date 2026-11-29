@@ -1,0 +1,298 @@
+"use client";
+
+import { useState, useMemo, useEffect } from "react";
+import { getPokemonById, getAllPokemon } from "@/lib/data/loaders";
+import { getCPM, getCP, getHP } from "@/lib/data/cp-multipliers";
+import { TypeBadge } from "@/components/ui/TypeBadge";
+import { FormBadge } from "@/components/ui/FormSelect";
+import { Pokemon } from "@/lib/data/types";
+
+interface IVResult {
+  attack: number;
+  defense: number;
+  stamina: number;
+  level: number;
+  perfection: number;
+  cp: number;
+  hp: number;
+}
+
+const STARDUST_COSTS: Record<number, number> = {
+  1: 200, 1.5: 200, 2: 200, 2.5: 200, 3: 200, 3.5: 200, 4: 400, 4.5: 400,
+  5: 400, 5.5: 400, 6: 400, 6.5: 400, 7: 400, 7.5: 400, 8: 400, 8.5: 600,
+  9: 600, 9.5: 600, 10: 600, 10.5: 800, 11: 800, 11.5: 800, 12: 1000, 12.5: 1000,
+  13: 1000, 13.5: 1000, 14: 1300, 14.5: 1300, 15: 1300, 15.5: 1300, 16: 1600, 16.5: 1600,
+  17: 1600, 17.5: 1600, 18: 1900, 18.5: 1900, 19: 1900, 19.5: 1900, 20: 2200, 20.5: 2200,
+  21: 2200, 21.5: 2200, 22: 2500, 22.5: 2500, 23: 2500, 23.5: 2500, 24: 3000, 24.5: 3000,
+  25: 3000, 25.5: 3000, 26: 3500, 26.5: 3500, 27: 3500, 27.5: 3500, 28: 4000, 28.5: 4000,
+  29: 4000, 29.5: 4000, 30: 4500, 30.5: 4500, 31: 4500, 31.5: 4500, 32: 5000, 32.5: 5000,
+  33: 5000, 33.5: 5000, 34: 6000, 34.5: 6000, 35: 6000, 35.5: 6000, 36: 7000, 36.5: 7000,
+  37: 7000, 37.5: 7000, 38: 8000, 38.5: 8000, 39: 8000, 39.5: 8000, 40: 9000, 40.5: 9000,
+  41: 9000, 41.5: 9000, 42: 10000, 42.5: 10000, 43: 10000, 43.5: 10000, 44: 10000, 44.5: 10000,
+  45: 10000, 45.5: 10000, 46: 10000, 46.5: 10000, 47: 10000, 47.5: 10000, 48: 10000, 48.5: 10000,
+  49: 10000, 49.5: 10000, 50: 10000,
+};
+
+const APPRAISE_TIERS = {
+  "3*": { min: 82.2, max: 100, label: "3★ (82.2–100%)" },
+  "2*": { min: 66.7, max: 82.1, label: "2★ (66.7–82.1%)" },
+  "1*": { min: 51.1, max: 66.6, label: "1★ (51.1–66.6%)" },
+  "0*": { min: 0, max: 51.0, label: "0★ (0–51.0%)" },
+};
+
+function PokemonSearch({ onSelect, selected }: { onSelect: (p: Pokemon) => void; selected: Pokemon | null }) {
+  const [query, setQuery] = useState("");
+  const [pokemon, setPokemon] = useState<Pokemon[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    async function load() {
+      setLoading(true);
+      const all = await getAllPokemon();
+      setPokemon(all);
+      setLoading(false);
+    }
+    load();
+  }, []);
+
+  const filtered = useMemo(() => {
+    if (!query) return pokemon.slice(0, 20);
+    const q = query.toLowerCase();
+    return pokemon.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q) || String(p.pokedexNumber).includes(q)).slice(0, 20);
+  }, [pokemon, query]);
+
+  return (
+    <div>
+      <input
+        type="search"
+        placeholder={loading ? "Loading..." : "Search by name or #..."}
+        value={query}
+        onChange={e => setQuery(e.target.value)}
+        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus-ring focus:border-yellow-400 mb-4"
+        disabled={loading}
+      />
+      {selected && (
+        <div className="flex items-center gap-4 p-3 bg-white/5 rounded-lg">
+          <img src={selected.customSpriteUrl || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${selected.pokedexNumber}.png`} alt={selected.name} width={64} height={64} />
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <p className="font-semibold capitalize">{selected.name}</p>
+              <FormBadge form={selected.form} id={selected.id} />
+            </div>
+            <p className="text-sm text-gray-400">#{selected.pokedexNumber.toString().padStart(3, "0")}</p>
+            <div className="flex gap-1 mt-1">{selected.types.map(t => <TypeBadge key={t} type={t} size="sm" variant="pill" />)}</div>
+          </div>
+        </div>
+      )}
+      <ul className="max-h-60 overflow-y-auto space-y-1">
+        {filtered.map(p => (
+          <li key={p.id}>
+            <button onClick={() => onSelect(p)} className={`
+              w-full text-left p-2 rounded-lg transition-colors flex items-center gap-3
+              ${selected?.id === p.id ? "bg-white/10" : "hover:bg-white/5"}
+            `}>
+              <img src={p.customSpriteUrl || `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${p.pokedexNumber}.png`} alt={p.name} width={32} height={32} />
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-medium capitalize truncate">#{p.pokedexNumber.toString().padStart(3, "0")} {p.name}</span>
+                  <FormBadge form={p.form} id={p.id} />
+                </div>
+              </div>
+              <div className="flex gap-1">{p.types.map(t => <TypeBadge key={t} type={t} size="sm" variant="pill" />)}</div>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function IVCalculatorPage() {
+  const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
+  const [cp, setCp] = useState("");
+  const [hp, setHp] = useState("");
+  const [dust, setDust] = useState("");
+  const [poweredUp, setPoweredUp] = useState(true);
+  const [appraise, setAppraise] = useState<keyof typeof APPRAISE_TIERS>("3*");
+  const [results, setResults] = useState<IVResult[]>([]);
+  const [error, setError] = useState("");
+
+  const handlePokemonSelect = (p: Pokemon) => {
+    setSelectedPokemon(p);
+    setCp(""); setHp(""); setDust(""); setResults([]); setError("");
+  };
+
+  const calculateIVs = () => {
+    if (!selectedPokemon) return;
+    const cpVal = parseInt(cp);
+    const hpVal = parseInt(hp);
+    const dustVal = parseInt(dust);
+
+    if (isNaN(cpVal) || isNaN(hpVal) || isNaN(dustVal)) { setError("Please fill in all fields"); return; }
+
+    const possible: IVResult[] = [];
+
+    for (let level = 1; level <= 50; level += 0.5) {
+      const dustCost = STARDUST_COSTS[level];
+      if (dustCost !== dustVal) continue;
+      const cpm = getCPM(level);
+
+      for (let atk = 0; atk <= 15; atk++) {
+        for (let def = 0; def <= 15; def++) {
+          for (let sta = 0; sta <= 15; sta++) {
+            const calcCP = getCP(selectedPokemon.baseAttack, selectedPokemon.baseDefense, selectedPokemon.baseStamina, atk, def, sta, level);
+            if (calcCP !== cpVal) continue;
+            const calcHP = getHP(selectedPokemon.baseStamina, sta, level);
+            if (calcHP !== hpVal) continue;
+            const perfection = Math.round(((atk + def + sta) / 45) * 1000) / 10;
+            possible.push({ attack: atk, defense: def, stamina: sta, level, perfection, cp: calcCP, hp: calcHP });
+          }
+        }
+      }
+    }
+
+    if (possible.length === 0) { setError("No matching IV combinations found. Check your inputs."); setResults([]); return; }
+    setError(""); setResults(possible);
+  };
+
+  const getAppraiseTier = (perfection: number) => {
+    if (perfection >= 82.2) return "3*";
+    if (perfection >= 66.7) return "2*";
+    if (perfection >= 51.1) return "1*";
+    return "0*";
+  };
+
+  const filteredResults = useMemo(() => {
+    const tier = APPRAISE_TIERS[appraise];
+    return results.filter(r => r.perfection >= tier.min && r.perfection <= tier.max);
+  }, [results, appraise]);
+
+  return (
+    <div className="container-main py-8">
+      <header className="mb-8"><h1 className="section-title">IV Calculator</h1><p className="text-gray-400 mt-2">Enter your Pokémon's CP, HP, and Stardust cost to calculate exact IVs.</p></header>
+      <div className="grid lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-1 space-y-6">
+          <section className="card"><h2 className="text-lg font-semibold mb-4">Select Pokémon</h2><PokemonSearch onSelect={handlePokemonSelect} selected={selectedPokemon} /></section>
+          {selectedPokemon && (
+            <section className="card">
+              <h2 className="text-lg font-semibold mb-4">Enter Details</h2>
+              <div className="grid grid-cols-2 gap-4 mb-4">
+                <div><label className="block text-sm font-medium text-gray-300 mb-1">CP</label><input type="number" min="10" value={cp} onChange={e => setCp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
+                <div><label className="block text-sm font-medium text-gray-300 mb-1">HP</label><input type="number" min="10" value={hp} onChange={e => setHp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
+              </div>
+              <div className="mb-4"><label className="block text-sm font-medium text-gray-300 mb-1">Stardust to Power Up</label><input type="number" min="200" value={dust} onChange={e => setDust(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /><p className="text-xs text-gray-500 mt-1">Found on the power-up screen</p></div>
+              <div className="flex items-center gap-4 mb-4"><label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={poweredUp} onChange={e => setPoweredUp(e.target.checked)} className="w-4 h-4 rounded border-gray-600 bg-white/10 text-yellow-500 focus:ring-yellow-500" /><span className="text-sm">Already powered up at least once</span></label></div>
+              <button onClick={calculateIVs} className="btn-primary w-full" disabled={!cp || !hp || !dust}>Calculate IVs</button>
+            </section>
+          )}
+        </div>
+        <div className="lg:col-span-2">
+          {error && <div className="card bg-red-500/10 border-red-500/30 mb-6"><p className="text-red-400">{error}</p></div>}
+          {selectedPokemon && results.length > 0 && (
+            <>
+              <section className="card mb-6">
+                <div className="flex items-center justify-between mb-4"><h2 className="text-lg font-semibold">Possible IV Combinations ({results.length})</h2><select value={appraise} onChange={e => setAppraise(e.target.value as keyof typeof APPRAISE_TIERS)} className="bg-white/5 border border-white/10 rounded-lg px-3 py-1 text-white text-sm focus-ring focus:border-yellow-400"><option value="3*" className="bg-slate-900 text-white">3★ (82.2–100%)</option><option value="2*" className="bg-slate-900 text-white">2★ (66.7–82.1%)</option><option value="1*" className="bg-slate-900 text-white">1★ (51.1–66.6%)</option><option value="0*" className="bg-slate-900 text-white">0★ (0–51.0%)</option></select></div>
+                <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-gray-400 border-b border-white/10"><th className="pb-2">Level</th><th className="pb-2">ATK / DEF / STA</th><th className="pb-2">Total / 45</th><th className="pb-2">Perfection</th><th className="pb-2">Appraisal</th><th className="pb-2">CP / HP</th></tr></thead><tbody>{filteredResults.length === 0 ? (<tr><td colSpan={6} className="py-8 text-center text-gray-500">No results match the selected appraisal tier.</td></tr>) : (filteredResults.slice(0, 50).map((r, i) => (<tr key={i} className="border-b border-white/5 hover:bg-white/5"><td className="py-2 font-mono">{r.level}</td><td className="py-2 font-mono font-medium">{r.attack} / {r.defense} / {r.stamina}</td><td className="py-2 font-mono">{r.attack + r.defense + r.stamina} / 45</td><td className="py-2"><div className="flex items-center gap-2"><div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden"><div className="h-full rounded-full transition-all" style={{width: `${r.perfection}%`, backgroundColor: r.perfection >= 82.2 ? "#22c55e" : r.perfection >= 66.7 ? "#facc15" : r.perfection >= 51.1 ? "#f97316" : "#ef4444"}}/></div><span className="font-mono w-12 text-right">{r.perfection}%</span></div></td><td className="py-2"><span className={`px-2 py-0.5 rounded text-xs font-medium ${r.perfection >= 82.2 ? "bg-green-500/20 text-green-400" : r.perfection >= 66.7 ? "bg-yellow-500/20 text-yellow-400" : r.perfection >= 51.1 ? "bg-orange-500/20 text-orange-400" : "bg-red-500/20 text-red-400"}`}>{getAppraiseTier(r.perfection).replace("*", "★")}</span></td><td className="py-2 font-mono">{r.cp} / {r.hp}</td></tr>)))}</tbody></table></div>{filteredResults.length > 50 && <p className="mt-4 text-sm text-gray-500 text-center">Showing first 50 of {filteredResults.length} results.</p>}</section>
+              <section className="card"><h2 className="text-lg font-semibold mb-4">PvP IV Rankings (Estimated)</h2><p className="text-gray-400 mb-4">Based on stat product optimization. Exact rankings depend on specific matchups.</p><div className="grid grid-cols-3 gap-4"><PvPRankCard league="Great League" cap={1500} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Ultra League" cap={2500} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Master League" cap={Infinity} results={filteredResults} pokemon={selectedPokemon} /></div></section>
+            </>
+          )}{!selectedPokemon && <div className="card text-center py-12"><p className="text-gray-400 text-lg">Select a Pokémon and enter its details to calculate IVs.</p></div>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PvPRankCard({ league, cap, results, pokemon }: { league: string; cap: number; results: IVResult[]; pokemon: Pokemon }) {
+  // Compute all legal IV spreads (0-15) under cap across Levels 1.0 - 50.0 to rank Stat Product accurately
+  const spreadStatProd = (atkIV: number, defIV: number, staIV: number) => {
+    const ba = pokemon.baseAttack + atkIV;
+    const bd = pokemon.baseDefense + defIV;
+    const bs = pokemon.baseStamina + staIV;
+
+    if (!Number.isFinite(cap)) {
+      const cpm = getCPM(50);
+      const cp = getCP(pokemon.baseAttack, pokemon.baseDefense, pokemon.baseStamina, atkIV, defIV, staIV, 50);
+      const hp = getHP(pokemon.baseStamina, staIV, 50);
+      return { prod: (ba * cpm) * (bd * cpm) * hp, cp, level: 50 };
+    }
+
+    const baseFactor = (ba * Math.sqrt(bd) * Math.sqrt(bs)) / 10;
+    if (Math.max(10, Math.floor(baseFactor * getCPM(1) ** 2)) > cap) return null;
+
+    let bestLevel = 1;
+    let bestCp = 10;
+    for (let lvl = 50; lvl >= 1; lvl -= 0.5) {
+      const cpm = getCPM(lvl);
+      const cp = Math.max(10, Math.floor(baseFactor * cpm * cpm));
+      if (cp <= cap) {
+        bestLevel = lvl;
+        bestCp = cp;
+        break;
+      }
+    }
+    const cpm = getCPM(bestLevel);
+    const hp = Math.max(10, Math.floor(bs * cpm));
+    return { prod: (ba * cpm) * (bd * cpm) * hp, cp: bestCp, level: bestLevel };
+  };
+
+  let rank1Prod = 0;
+  let rank1Spread: { atk: number; def: number; sta: number; level: number; cp: number } | null = null;
+  const eligible = results.filter((r) => r.cp <= cap && r.level <= 50);
+
+  if (eligible.length > 0) {
+    const allProds: number[] = [];
+    for (let a = 0; a <= 15; a++) {
+      for (let d = 0; d <= 15; d++) {
+        for (let s = 0; s <= 15; s++) {
+          const sp = spreadStatProd(a, d, s);
+          if (!sp) continue;
+          allProds.push(sp.prod);
+          if (sp.prod > rank1Prod) {
+            rank1Prod = sp.prod;
+            rank1Spread = { atk: a, def: d, sta: s, level: sp.level, cp: sp.cp };
+          }
+        }
+      }
+    }
+
+    let best: (IVResult & { prod: number; targetLevel: number; targetCP: number; pvpRank: number }) | null = null;
+    for (const r of eligible) {
+      const sp = spreadStatProd(r.attack, r.defense, r.stamina);
+      if (!sp) continue;
+      if (!best || sp.prod > best.prod) {
+        const pvpRank = allProds.filter((p) => p > sp.prod).length + 1;
+        best = { ...r, prod: sp.prod, targetLevel: sp.level, targetCP: sp.cp, pvpRank };
+      }
+    }
+
+    if (best && rank1Prod > 0) {
+      const pct = ((best.prod / rank1Prod) * 100).toFixed(2);
+      return (
+        <div className="bg-white/5 rounded-lg p-4 space-y-1.5">
+          <h3 className="font-semibold mb-1">{league}</h3>
+          <p className="text-xs text-yellow-300 font-semibold">
+            Rank #{best.pvpRank} ({pct}%)
+          </p>
+          <div className="font-mono text-base text-white">
+            {best.attack} / {best.defense} / {best.stamina}
+          </div>
+          <div className="text-xs text-gray-400">
+            Powers to Lv.{best.targetLevel} • {best.targetCP} CP
+          </div>
+          {rank1Spread && (
+            <div className="text-[11px] text-gray-500 pt-1 border-t border-white/10">
+              Rank 1: {rank1Spread.atk}/{rank1Spread.def}/{rank1Spread.sta} (Lv.{rank1Spread.level}, {rank1Spread.cp} CP)
+            </div>
+          )}
+        </div>
+      );
+    }
+  }
+
+  return (
+    <div className="bg-white/5 rounded-lg p-4">
+      <h3 className="font-semibold mb-3">{league}</h3>
+      <p className="text-gray-500 text-sm">No valid spreads under CP cap</p>
+    </div>
+  );
+}

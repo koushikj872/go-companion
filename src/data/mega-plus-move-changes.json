@@ -1,0 +1,246 @@
+{
+  "generatedAt": "2026-11-29T15:26:41.442Z",
+  "source": "https://pokemon.gameinfo.io/en/moves/changes",
+  "pvpokeSource": "D:\\pokemon\\src\\data\\GAME_MASTER_PVPOKE.json",
+  "totalGameInfoChanges": 83,
+  "plusMoveChanges": 16,
+  "newPlusMoves": 0,
+  "statChanges": 0,
+  "actions": [
+    {
+      "moveId": "&NBSP;_OMINOUS_WIND+",
+      "moveName": "&nbsp; Ominous Wind+",
+      "date": "16 November 2026",
+      "category": "Who learns what",
+      "change": "Damage 174 → 145 DPS 69.6 → 58 DPE 1.74 → 1.45",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_MOONBLAST+",
+      "moveName": "&nbsp; Moonblast+",
+      "date": "11 November 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 80 Energy cost 50 DPE 1.6 Effects Your opponent’s attack is reduced by 20% Effect chance 10%",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_MOONBLAST+",
+      "moveName": "&nbsp; Moonblast+",
+      "date": "11 November 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 160 Energy cost 100 Move duration 4 s DPS 40 DPE 1.6",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_OMINOUS_WIND+",
+      "moveName": "&nbsp; Ominous Wind+",
+      "date": "3 November 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 145 → 174 DPS 58 → 69.6 DPE 1.45 → 1.74",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_NIGHT_SHADE+",
+      "moveName": "&nbsp; Night Shade+",
+      "date": "2 November 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 55 Energy cost 45 DPE 1.22",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_NIGHT_SHADE+",
+      "moveName": "&nbsp; Night Shade+",
+      "date": "2 November 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 160 Energy cost 100 Move duration 2.5 s DPS 64 DPE 1.6",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_OMINOUS_WIND+",
+      "moveName": "&nbsp; Ominous Wind+",
+      "date": "14 October 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 50 Energy cost 40 DPE 1.25 Effects Your attack is increased by 25%, Your defense is increased by 25% Effect chance 10%",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_OMINOUS_WIND+",
+      "moveName": "&nbsp; Ominous Wind+",
+      "date": "14 October 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 145 Energy cost 100 Move duration 2.5 s DPS 58 DPE 1.45",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_DISCHARGE+",
+      "moveName": "&nbsp; Discharge+",
+      "date": "13 October 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 50 Energy cost 35 DPE 1.43",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_DISCHARGE+",
+      "moveName": "&nbsp; Discharge+",
+      "date": "13 October 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 150 Energy cost 100 Move duration 2.5 s DPS 60 DPE 1.5",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_BRAVE_BIRD+",
+      "moveName": "&nbsp; Brave Bird+",
+      "date": "17 September 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 70 Energy cost 40 DPE 1.75 Effects Your defense is reduced by 43%",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_BRAVE_BIRD+",
+      "moveName": "&nbsp; Brave Bird+",
+      "date": "17 September 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 150 Energy cost 100 Move duration 2 s DPS 75 DPE 1.5",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_DARK_PULSE+",
+      "moveName": "&nbsp; Dark Pulse+",
+      "date": "12 September 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 60 Energy cost 40 DPE 1.5",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_DARK_PULSE+",
+      "moveName": "&nbsp; Dark Pulse+",
+      "date": "12 September 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 150 Energy cost 100 Move duration 3 s DPS 50 DPE 1.5",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_FELL_STINGER+",
+      "moveName": "&nbsp; Fell Stinger+",
+      "date": "8 September 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 40 Energy cost 35 DPE 1.14 Effects Your attack is increased by 25%",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    },
+    {
+      "moveId": "&NBSP;_FELL_STINGER+",
+      "moveName": "&nbsp; Fell Stinger+",
+      "date": "8 September 2026",
+      "category": "Trainer Battles",
+      "change": "Damage 140 Energy cost 100 Move duration 2 s DPS 70 DPE 1.4",
+      "pokemonWithMove": [],
+      "alreadyHave": false,
+      "pveStats": null,
+      "action": "add_manual"
+    }
+  ],
+  "plusMovePokemonMap": {
+    "FELL_STINGER_PLUS": [
+      "beedrill_mega"
+    ],
+    "VOLT_TACKLE_PLUS": [
+      "raichu_mega_x"
+    ],
+    "ZAP_CANNON_PLUS": [
+      "raichu_mega_y"
+    ],
+    "MOONBLAST_PLUS": [
+      "clefable_mega"
+    ],
+    "ACID_SPRAY_PLUS": [
+      "victreebel_mega"
+    ],
+    "LIQUIDATION_PLUS": [
+      "starmie_mega"
+    ],
+    "OUTRAGE_PLUS": [
+      "dragonite_mega"
+    ],
+    "DYNAMIC_PUNCH_PLUS": [
+      "mewtwo_mega_x"
+    ],
+    "FUTURE_SIGHT_PLUS": [
+      "mewtwo_mega_y"
+    ],
+    "DRILL_PECK_PLUS": [
+      "skarmory_mega"
+    ],
+    "DARK_PULSE_PLUS": [
+      "houndoom_mega"
+    ],
+    "NIGHT_SHADE_PLUS": [
+      "sableye_mega"
+    ],
+    "BRAVE_BIRD_PLUS": [
+      "staraptor_mega"
+    ],
+    "OMINOUS_WIND_PLUS": [
+      "chandelure_mega"
+    ],
+    "SEED_BOMB_PLUS": [
+      "chesnaught_mega"
+    ],
+    "MYSTICAL_FIRE_PLUS": [
+      "delphox_mega"
+    ],
+    "SURF_PLUS": [
+      "greninja_mega"
+    ],
+    "PSYBEAM_PLUS": [
+      "malamar_mega"
+    ],
+    "BRICK_BREAK_PLUS": [
+      "falinks_mega"
+    ]
+  }
+}

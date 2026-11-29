@@ -1,0 +1,1632 @@
+[
+  {
+    "id": "10001",
+    "identifier": "deoxys-attack",
+    "speciesId": "386"
+  },
+  {
+    "id": "10002",
+    "identifier": "deoxys-defense",
+    "speciesId": "386"
+  },
+  {
+    "id": "10003",
+    "identifier": "deoxys-speed",
+    "speciesId": "386"
+  },
+  {
+    "id": "10004",
+    "identifier": "wormadam-sandy",
+    "speciesId": "413"
+  },
+  {
+    "id": "10005",
+    "identifier": "wormadam-trash",
+    "speciesId": "413"
+  },
+  {
+    "id": "10006",
+    "identifier": "shaymin-sky",
+    "speciesId": "492"
+  },
+  {
+    "id": "10007",
+    "identifier": "giratina-origin",
+    "speciesId": "487"
+  },
+  {
+    "id": "10008",
+    "identifier": "rotom-heat",
+    "speciesId": "479"
+  },
+  {
+    "id": "10009",
+    "identifier": "rotom-wash",
+    "speciesId": "479"
+  },
+  {
+    "id": "10010",
+    "identifier": "rotom-frost",
+    "speciesId": "479"
+  },
+  {
+    "id": "10011",
+    "identifier": "rotom-fan",
+    "speciesId": "479"
+  },
+  {
+    "id": "10012",
+    "identifier": "rotom-mow",
+    "speciesId": "479"
+  },
+  {
+    "id": "10013",
+    "identifier": "castform-sunny",
+    "speciesId": "351"
+  },
+  {
+    "id": "10014",
+    "identifier": "castform-rainy",
+    "speciesId": "351"
+  },
+  {
+    "id": "10015",
+    "identifier": "castform-snowy",
+    "speciesId": "351"
+  },
+  {
+    "id": "10016",
+    "identifier": "basculin-blue-striped",
+    "speciesId": "550"
+  },
+  {
+    "id": "10017",
+    "identifier": "darmanitan-zen",
+    "speciesId": "555"
+  },
+  {
+    "id": "10018",
+    "identifier": "meloetta-pirouette",
+    "speciesId": "648"
+  },
+  {
+    "id": "10019",
+    "identifier": "tornadus-therian",
+    "speciesId": "641"
+  },
+  {
+    "id": "10020",
+    "identifier": "thundurus-therian",
+    "speciesId": "642"
+  },
+  {
+    "id": "10021",
+    "identifier": "landorus-therian",
+    "speciesId": "645"
+  },
+  {
+    "id": "10022",
+    "identifier": "kyurem-black",
+    "speciesId": "646"
+  },
+  {
+    "id": "10023",
+    "identifier": "kyurem-white",
+    "speciesId": "646"
+  },
+  {
+    "id": "10024",
+    "identifier": "keldeo-resolute",
+    "speciesId": "647"
+  },
+  {
+    "id": "10025",
+    "identifier": "meowstic-female",
+    "speciesId": "678"
+  },
+  {
+    "id": "10026",
+    "identifier": "aegislash-blade",
+    "speciesId": "681"
+  },
+  {
+    "id": "10027",
+    "identifier": "pumpkaboo-small",
+    "speciesId": "710"
+  },
+  {
+    "id": "10028",
+    "identifier": "pumpkaboo-large",
+    "speciesId": "710"
+  },
+  {
+    "id": "10029",
+    "identifier": "pumpkaboo-super",
+    "speciesId": "710"
+  },
+  {
+    "id": "10030",
+    "identifier": "gourgeist-small",
+    "speciesId": "711"
+  },
+  {
+    "id": "10031",
+    "identifier": "gourgeist-large",
+    "speciesId": "711"
+  },
+  {
+    "id": "10032",
+    "identifier": "gourgeist-super",
+    "speciesId": "711"
+  },
+  {
+    "id": "10033",
+    "identifier": "venusaur-mega",
+    "speciesId": "3"
+  },
+  {
+    "id": "10034",
+    "identifier": "charizard-mega-x",
+    "speciesId": "6"
+  },
+  {
+    "id": "10035",
+    "identifier": "charizard-mega-y",
+    "speciesId": "6"
+  },
+  {
+    "id": "10036",
+    "identifier": "blastoise-mega",
+    "speciesId": "9"
+  },
+  {
+    "id": "10037",
+    "identifier": "alakazam-mega",
+    "speciesId": "65"
+  },
+  {
+    "id": "10038",
+    "identifier": "gengar-mega",
+    "speciesId": "94"
+  },
+  {
+    "id": "10039",
+    "identifier": "kangaskhan-mega",
+    "speciesId": "115"
+  },
+  {
+    "id": "10040",
+    "identifier": "pinsir-mega",
+    "speciesId": "127"
+  },
+  {
+    "id": "10041",
+    "identifier": "gyarados-mega",
+    "speciesId": "130"
+  },
+  {
+    "id": "10042",
+    "identifier": "aerodactyl-mega",
+    "speciesId": "142"
+  },
+  {
+    "id": "10043",
+    "identifier": "mewtwo-mega-x",
+    "speciesId": "150"
+  },
+  {
+    "id": "10044",
+    "identifier": "mewtwo-mega-y",
+    "speciesId": "150"
+  },
+  {
+    "id": "10045",
+    "identifier": "ampharos-mega",
+    "speciesId": "181"
+  },
+  {
+    "id": "10046",
+    "identifier": "scizor-mega",
+    "speciesId": "212"
+  },
+  {
+    "id": "10047",
+    "identifier": "heracross-mega",
+    "speciesId": "214"
+  },
+  {
+    "id": "10048",
+    "identifier": "houndoom-mega",
+    "speciesId": "229"
+  },
+  {
+    "id": "10049",
+    "identifier": "tyranitar-mega",
+    "speciesId": "248"
+  },
+  {
+    "id": "10050",
+    "identifier": "blaziken-mega",
+    "speciesId": "257"
+  },
+  {
+    "id": "10051",
+    "identifier": "gardevoir-mega",
+    "speciesId": "282"
+  },
+  {
+    "id": "10052",
+    "identifier": "mawile-mega",
+    "speciesId": "303"
+  },
+  {
+    "id": "10053",
+    "identifier": "aggron-mega",
+    "speciesId": "306"
+  },
+  {
+    "id": "10054",
+    "identifier": "medicham-mega",
+    "speciesId": "308"
+  },
+  {
+    "id": "10055",
+    "identifier": "manectric-mega",
+    "speciesId": "310"
+  },
+  {
+    "id": "10056",
+    "identifier": "banette-mega",
+    "speciesId": "354"
+  },
+  {
+    "id": "10057",
+    "identifier": "absol-mega",
+    "speciesId": "359"
+  },
+  {
+    "id": "10058",
+    "identifier": "garchomp-mega",
+    "speciesId": "445"
+  },
+  {
+    "id": "10059",
+    "identifier": "lucario-mega",
+    "speciesId": "448"
+  },
+  {
+    "id": "10060",
+    "identifier": "abomasnow-mega",
+    "speciesId": "460"
+  },
+  {
+    "id": "10061",
+    "identifier": "floette-eternal",
+    "speciesId": "670"
+  },
+  {
+    "id": "10062",
+    "identifier": "latias-mega",
+    "speciesId": "380"
+  },
+  {
+    "id": "10063",
+    "identifier": "latios-mega",
+    "speciesId": "381"
+  },
+  {
+    "id": "10064",
+    "identifier": "swampert-mega",
+    "speciesId": "260"
+  },
+  {
+    "id": "10065",
+    "identifier": "sceptile-mega",
+    "speciesId": "254"
+  },
+  {
+    "id": "10066",
+    "identifier": "sableye-mega",
+    "speciesId": "302"
+  },
+  {
+    "id": "10067",
+    "identifier": "altaria-mega",
+    "speciesId": "334"
+  },
+  {
+    "id": "10068",
+    "identifier": "gallade-mega",
+    "speciesId": "475"
+  },
+  {
+    "id": "10069",
+    "identifier": "audino-mega",
+    "speciesId": "531"
+  },
+  {
+    "id": "10070",
+    "identifier": "sharpedo-mega",
+    "speciesId": "319"
+  },
+  {
+    "id": "10071",
+    "identifier": "slowbro-mega",
+    "speciesId": "80"
+  },
+  {
+    "id": "10072",
+    "identifier": "steelix-mega",
+    "speciesId": "208"
+  },
+  {
+    "id": "10073",
+    "identifier": "pidgeot-mega",
+    "speciesId": "18"
+  },
+  {
+    "id": "10074",
+    "identifier": "glalie-mega",
+    "speciesId": "362"
+  },
+  {
+    "id": "10075",
+    "identifier": "diancie-mega",
+    "speciesId": "719"
+  },
+  {
+    "id": "10076",
+    "identifier": "metagross-mega",
+    "speciesId": "376"
+  },
+  {
+    "id": "10077",
+    "identifier": "kyogre-primal",
+    "speciesId": "382"
+  },
+  {
+    "id": "10078",
+    "identifier": "groudon-primal",
+    "speciesId": "383"
+  },
+  {
+    "id": "10079",
+    "identifier": "rayquaza-mega",
+    "speciesId": "384"
+  },
+  {
+    "id": "10080",
+    "identifier": "pikachu-rock-star",
+    "speciesId": "25"
+  },
+  {
+    "id": "10081",
+    "identifier": "pikachu-belle",
+    "speciesId": "25"
+  },
+  {
+    "id": "10082",
+    "identifier": "pikachu-pop-star",
+    "speciesId": "25"
+  },
+  {
+    "id": "10083",
+    "identifier": "pikachu-phd",
+    "speciesId": "25"
+  },
+  {
+    "id": "10084",
+    "identifier": "pikachu-libre",
+    "speciesId": "25"
+  },
+  {
+    "id": "10085",
+    "identifier": "pikachu-cosplay",
+    "speciesId": "25"
+  },
+  {
+    "id": "10086",
+    "identifier": "hoopa-unbound",
+    "speciesId": "720"
+  },
+  {
+    "id": "10087",
+    "identifier": "camerupt-mega",
+    "speciesId": "323"
+  },
+  {
+    "id": "10088",
+    "identifier": "lopunny-mega",
+    "speciesId": "428"
+  },
+  {
+    "id": "10089",
+    "identifier": "salamence-mega",
+    "speciesId": "373"
+  },
+  {
+    "id": "10090",
+    "identifier": "beedrill-mega",
+    "speciesId": "15"
+  },
+  {
+    "id": "10091",
+    "identifier": "rattata-alola",
+    "speciesId": "19"
+  },
+  {
+    "id": "10092",
+    "identifier": "raticate-alola",
+    "speciesId": "20"
+  },
+  {
+    "id": "10093",
+    "identifier": "raticate-totem-alola",
+    "speciesId": "20"
+  },
+  {
+    "id": "10094",
+    "identifier": "pikachu-original-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10095",
+    "identifier": "pikachu-hoenn-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10096",
+    "identifier": "pikachu-sinnoh-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10097",
+    "identifier": "pikachu-unova-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10098",
+    "identifier": "pikachu-kalos-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10099",
+    "identifier": "pikachu-alola-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10100",
+    "identifier": "raichu-alola",
+    "speciesId": "26"
+  },
+  {
+    "id": "10101",
+    "identifier": "sandshrew-alola",
+    "speciesId": "27"
+  },
+  {
+    "id": "10102",
+    "identifier": "sandslash-alola",
+    "speciesId": "28"
+  },
+  {
+    "id": "10103",
+    "identifier": "vulpix-alola",
+    "speciesId": "37"
+  },
+  {
+    "id": "10104",
+    "identifier": "ninetales-alola",
+    "speciesId": "38"
+  },
+  {
+    "id": "10105",
+    "identifier": "diglett-alola",
+    "speciesId": "50"
+  },
+  {
+    "id": "10106",
+    "identifier": "dugtrio-alola",
+    "speciesId": "51"
+  },
+  {
+    "id": "10107",
+    "identifier": "meowth-alola",
+    "speciesId": "52"
+  },
+  {
+    "id": "10108",
+    "identifier": "persian-alola",
+    "speciesId": "53"
+  },
+  {
+    "id": "10109",
+    "identifier": "geodude-alola",
+    "speciesId": "74"
+  },
+  {
+    "id": "10110",
+    "identifier": "graveler-alola",
+    "speciesId": "75"
+  },
+  {
+    "id": "10111",
+    "identifier": "golem-alola",
+    "speciesId": "76"
+  },
+  {
+    "id": "10112",
+    "identifier": "grimer-alola",
+    "speciesId": "88"
+  },
+  {
+    "id": "10113",
+    "identifier": "muk-alola",
+    "speciesId": "89"
+  },
+  {
+    "id": "10114",
+    "identifier": "exeggutor-alola",
+    "speciesId": "103"
+  },
+  {
+    "id": "10115",
+    "identifier": "marowak-alola",
+    "speciesId": "105"
+  },
+  {
+    "id": "10116",
+    "identifier": "greninja-battle-bond",
+    "speciesId": "658"
+  },
+  {
+    "id": "10117",
+    "identifier": "greninja-ash",
+    "speciesId": "658"
+  },
+  {
+    "id": "10118",
+    "identifier": "zygarde-10-power-construct",
+    "speciesId": "718"
+  },
+  {
+    "id": "10119",
+    "identifier": "zygarde-50-power-construct",
+    "speciesId": "718"
+  },
+  {
+    "id": "10120",
+    "identifier": "zygarde-complete",
+    "speciesId": "718"
+  },
+  {
+    "id": "10121",
+    "identifier": "gumshoos-totem",
+    "speciesId": "735"
+  },
+  {
+    "id": "10122",
+    "identifier": "vikavolt-totem",
+    "speciesId": "738"
+  },
+  {
+    "id": "10123",
+    "identifier": "oricorio-pom-pom",
+    "speciesId": "741"
+  },
+  {
+    "id": "10124",
+    "identifier": "oricorio-pau",
+    "speciesId": "741"
+  },
+  {
+    "id": "10125",
+    "identifier": "oricorio-sensu",
+    "speciesId": "741"
+  },
+  {
+    "id": "10126",
+    "identifier": "lycanroc-midnight",
+    "speciesId": "745"
+  },
+  {
+    "id": "10127",
+    "identifier": "wishiwashi-school",
+    "speciesId": "746"
+  },
+  {
+    "id": "10128",
+    "identifier": "lurantis-totem",
+    "speciesId": "754"
+  },
+  {
+    "id": "10129",
+    "identifier": "salazzle-totem",
+    "speciesId": "758"
+  },
+  {
+    "id": "10130",
+    "identifier": "minior-orange-meteor",
+    "speciesId": "774"
+  },
+  {
+    "id": "10131",
+    "identifier": "minior-yellow-meteor",
+    "speciesId": "774"
+  },
+  {
+    "id": "10132",
+    "identifier": "minior-green-meteor",
+    "speciesId": "774"
+  },
+  {
+    "id": "10133",
+    "identifier": "minior-blue-meteor",
+    "speciesId": "774"
+  },
+  {
+    "id": "10134",
+    "identifier": "minior-indigo-meteor",
+    "speciesId": "774"
+  },
+  {
+    "id": "10135",
+    "identifier": "minior-violet-meteor",
+    "speciesId": "774"
+  },
+  {
+    "id": "10136",
+    "identifier": "minior-red",
+    "speciesId": "774"
+  },
+  {
+    "id": "10137",
+    "identifier": "minior-orange",
+    "speciesId": "774"
+  },
+  {
+    "id": "10138",
+    "identifier": "minior-yellow",
+    "speciesId": "774"
+  },
+  {
+    "id": "10139",
+    "identifier": "minior-green",
+    "speciesId": "774"
+  },
+  {
+    "id": "10140",
+    "identifier": "minior-blue",
+    "speciesId": "774"
+  },
+  {
+    "id": "10141",
+    "identifier": "minior-indigo",
+    "speciesId": "774"
+  },
+  {
+    "id": "10142",
+    "identifier": "minior-violet",
+    "speciesId": "774"
+  },
+  {
+    "id": "10143",
+    "identifier": "mimikyu-busted",
+    "speciesId": "778"
+  },
+  {
+    "id": "10144",
+    "identifier": "mimikyu-totem-disguised",
+    "speciesId": "778"
+  },
+  {
+    "id": "10145",
+    "identifier": "mimikyu-totem-busted",
+    "speciesId": "778"
+  },
+  {
+    "id": "10146",
+    "identifier": "kommo-o-totem",
+    "speciesId": "784"
+  },
+  {
+    "id": "10147",
+    "identifier": "magearna-original",
+    "speciesId": "801"
+  },
+  {
+    "id": "10148",
+    "identifier": "pikachu-partner-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10149",
+    "identifier": "marowak-totem",
+    "speciesId": "105"
+  },
+  {
+    "id": "10150",
+    "identifier": "ribombee-totem",
+    "speciesId": "743"
+  },
+  {
+    "id": "10151",
+    "identifier": "rockruff-own-tempo",
+    "speciesId": "744"
+  },
+  {
+    "id": "10152",
+    "identifier": "lycanroc-dusk",
+    "speciesId": "745"
+  },
+  {
+    "id": "10153",
+    "identifier": "araquanid-totem",
+    "speciesId": "752"
+  },
+  {
+    "id": "10154",
+    "identifier": "togedemaru-totem",
+    "speciesId": "777"
+  },
+  {
+    "id": "10155",
+    "identifier": "necrozma-dusk",
+    "speciesId": "800"
+  },
+  {
+    "id": "10156",
+    "identifier": "necrozma-dawn",
+    "speciesId": "800"
+  },
+  {
+    "id": "10157",
+    "identifier": "necrozma-ultra",
+    "speciesId": "800"
+  },
+  {
+    "id": "10158",
+    "identifier": "pikachu-starter",
+    "speciesId": "25"
+  },
+  {
+    "id": "10159",
+    "identifier": "eevee-starter",
+    "speciesId": "133"
+  },
+  {
+    "id": "10160",
+    "identifier": "pikachu-world-cap",
+    "speciesId": "25"
+  },
+  {
+    "id": "10161",
+    "identifier": "meowth-galar",
+    "speciesId": "52"
+  },
+  {
+    "id": "10162",
+    "identifier": "ponyta-galar",
+    "speciesId": "77"
+  },
+  {
+    "id": "10163",
+    "identifier": "rapidash-galar",
+    "speciesId": "78"
+  },
+  {
+    "id": "10164",
+    "identifier": "slowpoke-galar",
+    "speciesId": "79"
+  },
+  {
+    "id": "10165",
+    "identifier": "slowbro-galar",
+    "speciesId": "80"
+  },
+  {
+    "id": "10166",
+    "identifier": "farfetchd-galar",
+    "speciesId": "83"
+  },
+  {
+    "id": "10167",
+    "identifier": "weezing-galar",
+    "speciesId": "110"
+  },
+  {
+    "id": "10168",
+    "identifier": "mr-mime-galar",
+    "speciesId": "122"
+  },
+  {
+    "id": "10169",
+    "identifier": "articuno-galar",
+    "speciesId": "144"
+  },
+  {
+    "id": "10170",
+    "identifier": "zapdos-galar",
+    "speciesId": "145"
+  },
+  {
+    "id": "10171",
+    "identifier": "moltres-galar",
+    "speciesId": "146"
+  },
+  {
+    "id": "10172",
+    "identifier": "slowking-galar",
+    "speciesId": "199"
+  },
+  {
+    "id": "10173",
+    "identifier": "corsola-galar",
+    "speciesId": "222"
+  },
+  {
+    "id": "10174",
+    "identifier": "zigzagoon-galar",
+    "speciesId": "263"
+  },
+  {
+    "id": "10175",
+    "identifier": "linoone-galar",
+    "speciesId": "264"
+  },
+  {
+    "id": "10176",
+    "identifier": "darumaka-galar",
+    "speciesId": "554"
+  },
+  {
+    "id": "10177",
+    "identifier": "darmanitan-galar-standard",
+    "speciesId": "555"
+  },
+  {
+    "id": "10178",
+    "identifier": "darmanitan-galar-zen",
+    "speciesId": "555"
+  },
+  {
+    "id": "10179",
+    "identifier": "yamask-galar",
+    "speciesId": "562"
+  },
+  {
+    "id": "10180",
+    "identifier": "stunfisk-galar",
+    "speciesId": "618"
+  },
+  {
+    "id": "10181",
+    "identifier": "zygarde-10",
+    "speciesId": "718"
+  },
+  {
+    "id": "10182",
+    "identifier": "cramorant-gulping",
+    "speciesId": "845"
+  },
+  {
+    "id": "10183",
+    "identifier": "cramorant-gorging",
+    "speciesId": "845"
+  },
+  {
+    "id": "10184",
+    "identifier": "toxtricity-low-key",
+    "speciesId": "849"
+  },
+  {
+    "id": "10185",
+    "identifier": "eiscue-noice",
+    "speciesId": "875"
+  },
+  {
+    "id": "10186",
+    "identifier": "indeedee-female",
+    "speciesId": "876"
+  },
+  {
+    "id": "10187",
+    "identifier": "morpeko-hangry",
+    "speciesId": "877"
+  },
+  {
+    "id": "10188",
+    "identifier": "zacian-crowned",
+    "speciesId": "888"
+  },
+  {
+    "id": "10189",
+    "identifier": "zamazenta-crowned",
+    "speciesId": "889"
+  },
+  {
+    "id": "10190",
+    "identifier": "eternatus-eternamax",
+    "speciesId": "890"
+  },
+  {
+    "id": "10191",
+    "identifier": "urshifu-rapid-strike",
+    "speciesId": "892"
+  },
+  {
+    "id": "10192",
+    "identifier": "zarude-dada",
+    "speciesId": "893"
+  },
+  {
+    "id": "10193",
+    "identifier": "calyrex-ice",
+    "speciesId": "898"
+  },
+  {
+    "id": "10194",
+    "identifier": "calyrex-shadow",
+    "speciesId": "898"
+  },
+  {
+    "id": "10195",
+    "identifier": "venusaur-gmax",
+    "speciesId": "3"
+  },
+  {
+    "id": "10196",
+    "identifier": "charizard-gmax",
+    "speciesId": "6"
+  },
+  {
+    "id": "10197",
+    "identifier": "blastoise-gmax",
+    "speciesId": "9"
+  },
+  {
+    "id": "10198",
+    "identifier": "butterfree-gmax",
+    "speciesId": "12"
+  },
+  {
+    "id": "10199",
+    "identifier": "pikachu-gmax",
+    "speciesId": "25"
+  },
+  {
+    "id": "10200",
+    "identifier": "meowth-gmax",
+    "speciesId": "52"
+  },
+  {
+    "id": "10201",
+    "identifier": "machamp-gmax",
+    "speciesId": "68"
+  },
+  {
+    "id": "10202",
+    "identifier": "gengar-gmax",
+    "speciesId": "94"
+  },
+  {
+    "id": "10203",
+    "identifier": "kingler-gmax",
+    "speciesId": "99"
+  },
+  {
+    "id": "10204",
+    "identifier": "lapras-gmax",
+    "speciesId": "131"
+  },
+  {
+    "id": "10205",
+    "identifier": "eevee-gmax",
+    "speciesId": "133"
+  },
+  {
+    "id": "10206",
+    "identifier": "snorlax-gmax",
+    "speciesId": "143"
+  },
+  {
+    "id": "10207",
+    "identifier": "garbodor-gmax",
+    "speciesId": "569"
+  },
+  {
+    "id": "10208",
+    "identifier": "melmetal-gmax",
+    "speciesId": "809"
+  },
+  {
+    "id": "10209",
+    "identifier": "rillaboom-gmax",
+    "speciesId": "812"
+  },
+  {
+    "id": "10210",
+    "identifier": "cinderace-gmax",
+    "speciesId": "815"
+  },
+  {
+    "id": "10211",
+    "identifier": "inteleon-gmax",
+    "speciesId": "818"
+  },
+  {
+    "id": "10212",
+    "identifier": "corviknight-gmax",
+    "speciesId": "823"
+  },
+  {
+    "id": "10213",
+    "identifier": "orbeetle-gmax",
+    "speciesId": "826"
+  },
+  {
+    "id": "10214",
+    "identifier": "drednaw-gmax",
+    "speciesId": "834"
+  },
+  {
+    "id": "10215",
+    "identifier": "coalossal-gmax",
+    "speciesId": "839"
+  },
+  {
+    "id": "10216",
+    "identifier": "flapple-gmax",
+    "speciesId": "841"
+  },
+  {
+    "id": "10217",
+    "identifier": "appletun-gmax",
+    "speciesId": "842"
+  },
+  {
+    "id": "10218",
+    "identifier": "sandaconda-gmax",
+    "speciesId": "844"
+  },
+  {
+    "id": "10219",
+    "identifier": "toxtricity-amped-gmax",
+    "speciesId": "849"
+  },
+  {
+    "id": "10220",
+    "identifier": "centiskorch-gmax",
+    "speciesId": "851"
+  },
+  {
+    "id": "10221",
+    "identifier": "hatterene-gmax",
+    "speciesId": "858"
+  },
+  {
+    "id": "10222",
+    "identifier": "grimmsnarl-gmax",
+    "speciesId": "861"
+  },
+  {
+    "id": "10223",
+    "identifier": "alcremie-gmax",
+    "speciesId": "869"
+  },
+  {
+    "id": "10224",
+    "identifier": "copperajah-gmax",
+    "speciesId": "879"
+  },
+  {
+    "id": "10225",
+    "identifier": "duraludon-gmax",
+    "speciesId": "884"
+  },
+  {
+    "id": "10226",
+    "identifier": "urshifu-single-strike-gmax",
+    "speciesId": "892"
+  },
+  {
+    "id": "10227",
+    "identifier": "urshifu-rapid-strike-gmax",
+    "speciesId": "892"
+  },
+  {
+    "id": "10228",
+    "identifier": "toxtricity-low-key-gmax",
+    "speciesId": "849"
+  },
+  {
+    "id": "10229",
+    "identifier": "growlithe-hisui",
+    "speciesId": "58"
+  },
+  {
+    "id": "10230",
+    "identifier": "arcanine-hisui",
+    "speciesId": "59"
+  },
+  {
+    "id": "10231",
+    "identifier": "voltorb-hisui",
+    "speciesId": "100"
+  },
+  {
+    "id": "10232",
+    "identifier": "electrode-hisui",
+    "speciesId": "101"
+  },
+  {
+    "id": "10233",
+    "identifier": "typhlosion-hisui",
+    "speciesId": "157"
+  },
+  {
+    "id": "10234",
+    "identifier": "qwilfish-hisui",
+    "speciesId": "211"
+  },
+  {
+    "id": "10235",
+    "identifier": "sneasel-hisui",
+    "speciesId": "215"
+  },
+  {
+    "id": "10236",
+    "identifier": "samurott-hisui",
+    "speciesId": "503"
+  },
+  {
+    "id": "10237",
+    "identifier": "lilligant-hisui",
+    "speciesId": "549"
+  },
+  {
+    "id": "10238",
+    "identifier": "zorua-hisui",
+    "speciesId": "570"
+  },
+  {
+    "id": "10239",
+    "identifier": "zoroark-hisui",
+    "speciesId": "571"
+  },
+  {
+    "id": "10240",
+    "identifier": "braviary-hisui",
+    "speciesId": "628"
+  },
+  {
+    "id": "10241",
+    "identifier": "sliggoo-hisui",
+    "speciesId": "705"
+  },
+  {
+    "id": "10242",
+    "identifier": "goodra-hisui",
+    "speciesId": "706"
+  },
+  {
+    "id": "10243",
+    "identifier": "avalugg-hisui",
+    "speciesId": "713"
+  },
+  {
+    "id": "10244",
+    "identifier": "decidueye-hisui",
+    "speciesId": "724"
+  },
+  {
+    "id": "10245",
+    "identifier": "dialga-origin",
+    "speciesId": "483"
+  },
+  {
+    "id": "10246",
+    "identifier": "palkia-origin",
+    "speciesId": "484"
+  },
+  {
+    "id": "10247",
+    "identifier": "basculin-white-striped",
+    "speciesId": "550"
+  },
+  {
+    "id": "10248",
+    "identifier": "basculegion-female",
+    "speciesId": "902"
+  },
+  {
+    "id": "10249",
+    "identifier": "enamorus-therian",
+    "speciesId": "905"
+  },
+  {
+    "id": "10250",
+    "identifier": "tauros-paldea-combat-breed",
+    "speciesId": "128"
+  },
+  {
+    "id": "10251",
+    "identifier": "tauros-paldea-blaze-breed",
+    "speciesId": "128"
+  },
+  {
+    "id": "10252",
+    "identifier": "tauros-paldea-aqua-breed",
+    "speciesId": "128"
+  },
+  {
+    "id": "10253",
+    "identifier": "wooper-paldea",
+    "speciesId": "194"
+  },
+  {
+    "id": "10254",
+    "identifier": "oinkologne-female",
+    "speciesId": "916"
+  },
+  {
+    "id": "10255",
+    "identifier": "dudunsparce-three-segment",
+    "speciesId": "982"
+  },
+  {
+    "id": "10256",
+    "identifier": "palafin-hero",
+    "speciesId": "964"
+  },
+  {
+    "id": "10257",
+    "identifier": "maushold-family-of-three",
+    "speciesId": "925"
+  },
+  {
+    "id": "10258",
+    "identifier": "tatsugiri-droopy",
+    "speciesId": "978"
+  },
+  {
+    "id": "10259",
+    "identifier": "tatsugiri-stretchy",
+    "speciesId": "978"
+  },
+  {
+    "id": "10260",
+    "identifier": "squawkabilly-blue-plumage",
+    "speciesId": "931"
+  },
+  {
+    "id": "10261",
+    "identifier": "squawkabilly-yellow-plumage",
+    "speciesId": "931"
+  },
+  {
+    "id": "10262",
+    "identifier": "squawkabilly-white-plumage",
+    "speciesId": "931"
+  },
+  {
+    "id": "10263",
+    "identifier": "gimmighoul-roaming",
+    "speciesId": "999"
+  },
+  {
+    "id": "10264",
+    "identifier": "koraidon-limited-build",
+    "speciesId": "1007"
+  },
+  {
+    "id": "10265",
+    "identifier": "koraidon-sprinting-build",
+    "speciesId": "1007"
+  },
+  {
+    "id": "10266",
+    "identifier": "koraidon-swimming-build",
+    "speciesId": "1007"
+  },
+  {
+    "id": "10267",
+    "identifier": "koraidon-gliding-build",
+    "speciesId": "1007"
+  },
+  {
+    "id": "10268",
+    "identifier": "miraidon-low-power-mode",
+    "speciesId": "1008"
+  },
+  {
+    "id": "10269",
+    "identifier": "miraidon-drive-mode",
+    "speciesId": "1008"
+  },
+  {
+    "id": "10270",
+    "identifier": "miraidon-aquatic-mode",
+    "speciesId": "1008"
+  },
+  {
+    "id": "10271",
+    "identifier": "miraidon-glide-mode",
+    "speciesId": "1008"
+  },
+  {
+    "id": "10272",
+    "identifier": "ursaluna-bloodmoon",
+    "speciesId": "901"
+  },
+  {
+    "id": "10273",
+    "identifier": "ogerpon-wellspring-mask",
+    "speciesId": "1017"
+  },
+  {
+    "id": "10274",
+    "identifier": "ogerpon-hearthflame-mask",
+    "speciesId": "1017"
+  },
+  {
+    "id": "10275",
+    "identifier": "ogerpon-cornerstone-mask",
+    "speciesId": "1017"
+  },
+  {
+    "id": "10276",
+    "identifier": "terapagos-terastal",
+    "speciesId": "1024"
+  },
+  {
+    "id": "10277",
+    "identifier": "terapagos-stellar",
+    "speciesId": "1024"
+  },
+  {
+    "id": "10278",
+    "identifier": "clefable-mega",
+    "speciesId": "36"
+  },
+  {
+    "id": "10279",
+    "identifier": "victreebel-mega",
+    "speciesId": "71"
+  },
+  {
+    "id": "10280",
+    "identifier": "starmie-mega",
+    "speciesId": "121"
+  },
+  {
+    "id": "10281",
+    "identifier": "dragonite-mega",
+    "speciesId": "149"
+  },
+  {
+    "id": "10282",
+    "identifier": "meganium-mega",
+    "speciesId": "154"
+  },
+  {
+    "id": "10283",
+    "identifier": "feraligatr-mega",
+    "speciesId": "160"
+  },
+  {
+    "id": "10284",
+    "identifier": "skarmory-mega",
+    "speciesId": "227"
+  },
+  {
+    "id": "10285",
+    "identifier": "froslass-mega",
+    "speciesId": "478"
+  },
+  {
+    "id": "10286",
+    "identifier": "emboar-mega",
+    "speciesId": "500"
+  },
+  {
+    "id": "10287",
+    "identifier": "excadrill-mega",
+    "speciesId": "530"
+  },
+  {
+    "id": "10288",
+    "identifier": "scolipede-mega",
+    "speciesId": "545"
+  },
+  {
+    "id": "10289",
+    "identifier": "scrafty-mega",
+    "speciesId": "560"
+  },
+  {
+    "id": "10290",
+    "identifier": "eelektross-mega",
+    "speciesId": "604"
+  },
+  {
+    "id": "10291",
+    "identifier": "chandelure-mega",
+    "speciesId": "609"
+  },
+  {
+    "id": "10292",
+    "identifier": "chesnaught-mega",
+    "speciesId": "652"
+  },
+  {
+    "id": "10293",
+    "identifier": "delphox-mega",
+    "speciesId": "655"
+  },
+  {
+    "id": "10294",
+    "identifier": "greninja-mega",
+    "speciesId": "658"
+  },
+  {
+    "id": "10295",
+    "identifier": "pyroar-mega",
+    "speciesId": "668"
+  },
+  {
+    "id": "10296",
+    "identifier": "floette-mega",
+    "speciesId": "670"
+  },
+  {
+    "id": "10297",
+    "identifier": "malamar-mega",
+    "speciesId": "687"
+  },
+  {
+    "id": "10298",
+    "identifier": "barbaracle-mega",
+    "speciesId": "689"
+  },
+  {
+    "id": "10299",
+    "identifier": "dragalge-mega",
+    "speciesId": "691"
+  },
+  {
+    "id": "10300",
+    "identifier": "hawlucha-mega",
+    "speciesId": "701"
+  },
+  {
+    "id": "10301",
+    "identifier": "zygarde-mega",
+    "speciesId": "718"
+  },
+  {
+    "id": "10302",
+    "identifier": "drampa-mega",
+    "speciesId": "780"
+  },
+  {
+    "id": "10303",
+    "identifier": "falinks-mega",
+    "speciesId": "870"
+  },
+  {
+    "id": "10304",
+    "identifier": "raichu-mega-x",
+    "speciesId": "26"
+  },
+  {
+    "id": "10305",
+    "identifier": "raichu-mega-y",
+    "speciesId": "26"
+  },
+  {
+    "id": "10306",
+    "identifier": "chimecho-mega",
+    "speciesId": "358"
+  },
+  {
+    "id": "10307",
+    "identifier": "absol-mega-z",
+    "speciesId": "359"
+  },
+  {
+    "id": "10308",
+    "identifier": "staraptor-mega",
+    "speciesId": "398"
+  },
+  {
+    "id": "10309",
+    "identifier": "garchomp-mega-z",
+    "speciesId": "445"
+  },
+  {
+    "id": "10310",
+    "identifier": "lucario-mega-z",
+    "speciesId": "448"
+  },
+  {
+    "id": "10311",
+    "identifier": "heatran-mega",
+    "speciesId": "485"
+  },
+  {
+    "id": "10312",
+    "identifier": "darkrai-mega",
+    "speciesId": "491"
+  },
+  {
+    "id": "10313",
+    "identifier": "golurk-mega",
+    "speciesId": "623"
+  },
+  {
+    "id": "10314",
+    "identifier": "meowstic-male-mega",
+    "speciesId": "678"
+  },
+  {
+    "id": "10315",
+    "identifier": "crabominable-mega",
+    "speciesId": "740"
+  },
+  {
+    "id": "10316",
+    "identifier": "golisopod-mega",
+    "speciesId": "768"
+  },
+  {
+    "id": "10317",
+    "identifier": "magearna-mega",
+    "speciesId": "801"
+  },
+  {
+    "id": "10318",
+    "identifier": "magearna-original-mega",
+    "speciesId": "801"
+  },
+  {
+    "id": "10319",
+    "identifier": "zeraora-mega",
+    "speciesId": "807"
+  },
+  {
+    "id": "10320",
+    "identifier": "scovillain-mega",
+    "speciesId": "952"
+  },
+  {
+    "id": "10321",
+    "identifier": "glimmora-mega",
+    "speciesId": "970"
+  },
+  {
+    "id": "10322",
+    "identifier": "tatsugiri-curly-mega",
+    "speciesId": "978"
+  },
+  {
+    "id": "10323",
+    "identifier": "tatsugiri-droopy-mega",
+    "speciesId": "978"
+  },
+  {
+    "id": "10324",
+    "identifier": "tatsugiri-stretchy-mega",
+    "speciesId": "978"
+  },
+  {
+    "id": "10325",
+    "identifier": "baxcalibur-mega",
+    "speciesId": "998"
+  },
+  {
+    "id": "10326",
+    "identifier": "meowstic-female-mega",
+    "speciesId": "678"
+  }
+]

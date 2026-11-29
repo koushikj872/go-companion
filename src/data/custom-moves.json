@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "lastUpdated": "2026-11-29",
+  "description": "Day-zero and custom move overrides. Moves listed here take precedence over Game Master data.",
+  "moves": [
+    {
+      "id": "MOONBLAST_PLUS",
+      "name": "Moonblast +",
+      "type": "fairy",
+      "power": 160,
+      "energyDelta": -100,
+      "durationMs": 4000,
+      "damageWindowStartMs": 2300,
+      "damageWindowEndMs": 3800,
+      "chargeBars": 1,
+      "moveType": "charged",
+      "isElite": false,
+      "isLegacy": false,
+      "isSpecial": true,
+      "learnMethods": ["Mega Evolution"],
+      "specialCondition": {
+        "badge": "Plus Move (+)",
+        "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+        "isAdventureEffect": true
+      }
+    },
+    {
+      "id": "FELL_STINGER_PLUS",
+      "name": "Fell Stinger +",
+      "type": "bug",
+      "power": 140,
+      "energyDelta": -100,
+      "durationMs": 2000,
+      "damageWindowStartMs": 1600,
+      "damageWindowEndMs": 1800,
+      "chargeBars": 3,
+      "moveType": "charged",
+      "isElite": false,
+      "isLegacy": false,
+      "isSpecial": true,
+      "learnMethods": ["Mega Evolution"],
+      "specialCondition": {
+        "badge": "Plus Move (+)",
+        "condition": "Mega Evolution exclusive. Scales in power from 140 to 182 across Mega Levels 1–4.",
+        "isAdventureEffect": true
+      }
+    },
+    {
+      "id": "DARK_PULSE_PLUS",
+      "name": "Dark Pulse +",
+      "type": "dark",
+      "power": 150,
+      "energyDelta": -100,
+      "durationMs": 2000,
+      "damageWindowStartMs": 1200,
+      "damageWindowEndMs": 2000,
+      "chargeBars": 2,
+      "moveType": "charged",
+      "isElite": false,
+      "isLegacy": false,
+      "isSpecial": true,
+      "learnMethods": ["Mega Evolution"],
+      "specialCondition": {
+        "badge": "Plus Move (+)",
+        "condition": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
+        "isAdventureEffect": true
+      }
+    }
+  ],
+  "pokemonOverrides": [
+    {
+      "pokemonId": "CLEFABLE",
+      "form": "MEGA",
+      "chargedMoveIds": ["MOONBLAST_PLUS"],
+      "specialMoveIds": ["MOONBLAST_PLUS"]
+    },
+    {
+      "pokemonId": "BEEDRILL",
+      "form": "MEGA",
+      "chargedMoveIds": ["FELL_STINGER_PLUS"],
+      "specialMoveIds": ["FELL_STINGER_PLUS"]
+    },
+    {
+      "pokemonId": "HOUNDOOM",
+      "form": "MEGA",
+      "chargedMoveIds": ["DARK_PULSE_PLUS"],
+      "specialMoveIds": ["DARK_PULSE_PLUS"],
+      "customPlusMove": {
+        "moveId": "DARK_PULSE_PLUS",
+        "name": "Dark Pulse +",
+        "type": "dark",
+        "basePower": 150,
+        "combatPower": 150,
+        "energyDelta": -100,
+        "durationMs": 2000,
+        "damageWindowStartMs": 1200,
+        "damageWindowEndMs": 2000,
+        "baseMoveName": "Dark Pulse",
+        "baseMovePower": 150,
+        "adventureEffect": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
+        "raidEffect": "Dark-type burst making Mega Houndoom a premier Dark attacker",
+        "powersByLevel": {
+          "1": 150,
+          "2": 165,
+          "3": 180,
+          "4": 195
+        },
+        "specialCondition": {
+          "badge": "Plus Move (+)",
+          "condition": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
+          "isAdventureEffect": true
+        }
+      }
+    }
+  ]
+}

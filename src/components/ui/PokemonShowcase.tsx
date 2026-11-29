@@ -1,0 +1,301 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Pokemon } from "@/lib/data/types";
+import { TypeBadge } from "@/components/ui/TypeBadge";
+import { formatFormName } from "@/components/ui/FormSelect";
+import { cn } from "@/lib/utils";
+
+const POKEAPI_SPRITE_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
+const POKEAPI_SPRITE_SHINY = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny";
+const POKEAPI_ICON_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
+
+interface PokemonShowcaseProps {
+  pokemon: Pokemon;
+  allForms: Pokemon[];
+  prev?: Pokemon | null;
+  next?: Pokemon | null;
+  perfectCP50: number;
+  bestMovesetStr: string;
+}
+
+export function PokemonShowcase({
+  pokemon,
+  allForms,
+  prev,
+  next,
+  perfectCP50,
+  bestMovesetStr,
+}: PokemonShowcaseProps) {
+  const router = useRouter();
+  const [isShiny, setIsShiny] = useState(false);
+  const [tocOpen, setTocOpen] = useState(false);
+  const [imgFallback, setImgFallback] = useState(false);
+
+  const fallbackSprite = `${POKEAPI_SPRITE_BASE}/${pokemon.pokedexNumber}.png`;
+  const normalSprite = pokemon.customSpriteUrl || fallbackSprite;
+  const shinySprite = pokemon.customSpriteUrl
+    ? pokemon.customSpriteUrl.replace("/official-artwork/", "/official-artwork/shiny/")
+    : `${POKEAPI_SPRITE_SHINY}/${pokemon.pokedexNumber}.png`;
+
+  const currentSprite = imgFallback ? fallbackSprite : isShiny ? shinySprite : normalSprite;
+
+  const weaknesses = (pokemon.typeMatchups?.weaknesses || [])
+    .map((w: { type: string }) => w.type.charAt(0).toUpperCase() + w.type.slice(1))
+    .join(", ");
+
+  const typeNames = pokemon.types
+    .map((t) => t.charAt(0).toUpperCase() + t.slice(1))
+    .join("- and ") + "-type";
+
+  return (
+    <div className="space-y-4">
+      {/* 1. Header with Name & Number */}
+      <div className="flex items-center justify-between">
+        <h1 className="text-3xl font-extrabold text-white tracking-tight capitalize flex items-center gap-2 flex-wrap">
+          {pokemon.name}
+          {pokemon.isShadow && (
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+              Shadow
+            </span>
+          )}
+          {pokemon.isGigantamax && (
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-pink-500/20 text-pink-300 border border-pink-500/40">
+              Gigantamax
+            </span>
+          )}
+          {pokemon.isDynamax && !pokemon.isGigantamax && (
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+              Dynamax
+            </span>
+          )}
+        </h1>
+        <span className="text-sm font-mono text-gray-400 font-bold">
+          #{pokemon.pokedexNumber.toString().padStart(3, "0")}
+        </span>
+      </div>
+
+      {/* 2. Previous & Next Navigation Bar */}
+      <div className="grid grid-cols-2 gap-2">
+        {prev ? (
+          <Link
+            href={`/pokedex/${prev.id}`}
+            className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all text-xs font-semibold text-gray-300 hover:text-white"
+          >
+            <span className="text-gray-400 text-sm">&lsaquo;</span>
+            <div className="relative w-6 h-6 shrink-0">
+              <Image
+                src={`${POKEAPI_ICON_BASE}/${prev.pokedexNumber}.png`}
+                alt={prev.name}
+                fill
+                className="object-contain"
+                sizes="24px"
+              />
+            </div>
+            <span className="truncate">{prev.name}</span>
+          </Link>
+        ) : (
+          <div className="bg-white/2 rounded-xl border border-white/5" />
+        )}
+
+        {next ? (
+          <Link
+            href={`/pokedex/${next.id}`}
+            className="flex items-center justify-end gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all text-xs font-semibold text-gray-300 hover:text-white text-right"
+          >
+            <span className="truncate">{next.name}</span>
+            <div className="relative w-6 h-6 shrink-0">
+              <Image
+                src={`${POKEAPI_ICON_BASE}/${next.pokedexNumber}.png`}
+                alt={next.name}
+                fill
+                className="object-contain"
+                sizes="24px"
+              />
+            </div>
+            <span className="text-gray-400 text-sm">&rsaquo;</span>
+          </Link>
+        ) : (
+          <div className="bg-white/2 rounded-xl border border-white/5" />
+        )}
+      </div>
+
+      {/* 3. Main Pokémon Showcase Box */}
+      <div className="relative rounded-2xl bg-gradient-to-b from-slate-900/90 via-slate-950/90 to-slate-900/90 border border-white/10 overflow-hidden shadow-2xl backdrop-blur-xl">
+        {/* Subtle radial glow */}
+        <div
+          className={cn(
+            "absolute inset-0 bg-radial from-amber-500/10 via-transparent to-transparent pointer-events-none",
+            pokemon.isShadow && "from-purple-600/20"
+          )}
+        />
+
+        {/* Top Form Selection Dropdown */}
+        {allForms.length > 1 && (
+          <div className="p-3 border-b border-white/10 bg-black/20 flex items-center justify-between gap-2 relative z-10">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="relative w-6 h-6 shrink-0">
+                <Image
+                  src={normalSprite}
+                  alt={pokemon.name}
+                  fill
+                  className="object-contain"
+                  sizes="24px"
+                />
+              </div>
+              <span className="text-xs font-bold text-gray-200 truncate">
+                {pokemon.name}
+              </span>
+            </div>
+
+            <select
+              value={pokemon.id}
+              onChange={(e) => {
+                if (e.target.value && e.target.value !== pokemon.id) {
+                  router.push(`/pokedex/${e.target.value}`);
+                }
+              }}
+              className="bg-slate-900/90 border border-white/20 text-white text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-yellow-400 cursor-pointer max-w-[160px]"
+            >
+              {allForms.map((f) => (
+                <option key={f.id} value={f.id} className="bg-slate-900 text-white">
+                  {formatFormName(f.form, f.id)}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* Central Model Showcase */}
+        <div className="relative p-6 flex flex-col items-center justify-center min-h-[300px]">
+          {/* Floating Action Controls */}
+          {/* Left Controls */}
+          <div className="absolute left-4 top-4 flex flex-col gap-2 z-10">
+            <span
+              title="Sunny / Clear Weather Active"
+              className="w-8 h-8 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-xs text-yellow-300 shadow cursor-default"
+            >
+              ☀️
+            </span>
+            <span
+              title="Sound / Cry"
+              className="w-8 h-8 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-xs text-gray-400 shadow cursor-default"
+            >
+              🔊
+            </span>
+          </div>
+
+          {/* Right Controls */}
+          <div className="absolute right-4 top-4 flex flex-col gap-2 z-10">
+            <button
+              type="button"
+              onClick={() => {
+                setImgFallback(false);
+                setIsShiny(!isShiny);
+              }}
+              title={isShiny ? "View Normal Artwork" : "View Shiny Artwork"}
+              className={cn(
+                "w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all shadow cursor-pointer",
+                isShiny
+                  ? "bg-amber-400 text-slate-950 border-yellow-300 shadow-yellow-500/30 ring-2 ring-yellow-400/50 scale-105"
+                  : "bg-black/40 text-gray-300 border-white/15 hover:border-white/30 hover:text-white"
+              )}
+            >
+              ✨
+            </button>
+            <span
+              title="Poké Ball Registered"
+              className="w-8 h-8 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-xs text-red-400 shadow cursor-default"
+            >
+              ⚪
+            </span>
+          </div>
+
+          {/* Central Sprite */}
+          <div className="relative w-64 h-64 my-2">
+            <Image
+              src={currentSprite}
+              alt={`${pokemon.name} artwork`}
+              fill
+              onError={() => {
+                if (!imgFallback) setImgFallback(true);
+              }}
+              className={cn(
+                "object-contain drop-shadow-2xl transition-all duration-300",
+                pokemon.isShadow && "filter drop-shadow-[0_0_40px_rgba(168,85,247,0.7)]",
+                (pokemon.isDynamax || pokemon.isGigantamax) && "filter drop-shadow-[0_0_36px_rgba(244,63,94,0.6)]"
+              )}
+              priority
+              sizes="256px"
+            />
+          </div>
+
+          {/* Type Badges Centered Below Artwork */}
+          <div className="flex items-center gap-2 mt-2">
+            {pokemon.types.map((t) => (
+              <TypeBadge key={t} type={t} size="sm" variant="solid" />
+            ))}
+          </div>
+        </div>
+
+        {/* Collapsible Table of Contents Bar */}
+        <div className="border-t border-white/10 bg-black/20">
+          <button
+            type="button"
+            onClick={() => setTocOpen(!tocOpen)}
+            className="w-full px-4 py-2.5 flex items-center justify-between text-xs font-bold text-gray-300 hover:text-white transition-all cursor-pointer"
+          >
+            <span className="flex items-center gap-2">
+              <span>☰</span>
+              <span>Table of contents</span>
+            </span>
+            <span className="text-gray-400 font-mono text-[10px]">
+              {tocOpen ? "▲" : "▼"}
+            </span>
+          </button>
+
+          {tocOpen && (
+            <div className="px-4 pb-3 pt-1 space-y-1.5 text-xs text-gray-400 border-t border-white/5 bg-slate-950/40">
+              <a href="#moveset" className="block hover:text-yellow-400 transition-colors">
+                • Best Raid Moveset &amp; Simulation
+              </a>
+              <a href="#stats" className="block hover:text-yellow-400 transition-colors">
+                • Base Stats &amp; CP Multipliers
+              </a>
+              <a href="#weaknesses" className="block hover:text-yellow-400 transition-colors">
+                • Type Weaknesses &amp; Resistances
+              </a>
+              <a href="#evolution" className="block hover:text-yellow-400 transition-colors">
+                • Evolutionary Family
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 4. Description Summary Paragraph */}
+      <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-xs text-gray-300 leading-relaxed">
+        <p>
+          <strong className="text-white font-semibold">{pokemon.name}</strong> is a{" "}
+          <strong className="text-white">{typeNames}</strong> Pokémon in Pokémon GO. At level 50,{" "}
+          {pokemon.name} has a maximum CP of{" "}
+          <strong className="text-white font-mono">{perfectCP50.toLocaleString()}</strong>.
+          {weaknesses && (
+            <>
+              {" "}It is weak to <strong className="text-white">{weaknesses}-type attacks</strong>.
+            </>
+          )}
+          {bestMovesetStr && (
+            <>
+              {" "}The best raid moveset for {pokemon.name} is{" "}
+              <strong className="text-yellow-400 font-semibold">{bestMovesetStr}</strong>.
+            </>
+          )}
+        </p>
+      </div>
+    </div>
+  );
+}

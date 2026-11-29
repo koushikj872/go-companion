@@ -1,0 +1,6 @@
+1. node scripts/fetch-data.mjs                          # PokeMiners Game Master
+2. node scripts/fetch-pvpoke-moves.mjs                 # PvPoke Game Master  
+3. node scripts/fetch-gameinfo-move-changes.mjs        # Move changes (new moves, buffs/nerfs, who-learns-what)
+4. node scripts/detect-mega-plus-changes.mjs           # Cross-reference: PvPoke extraChargedMoves + gameinfo.io changes
+5. node scripts/generate-data.mjs                      # Regenerate pokemon.json + moves.json
+6. Restart website server                              # npm run start
