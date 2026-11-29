@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { ALL_TYPES, PokemonType } from "@/lib/types/game";
 
 const GENERATIONS = [
@@ -21,6 +20,12 @@ interface PokedexFilterBarProps {
   selectedGen?: number;
   includeShadow: boolean;
   includeMax: boolean;
+  onQueryChange: (value: string) => void;
+  onTypeChange: (value: PokemonType | undefined) => void;
+  onGenChange: (value: number | undefined) => void;
+  onShadowChange: (value: boolean) => void;
+  onMaxChange: (value: boolean) => void;
+  onReset: () => void;
 }
 
 export function PokedexFilterBar({
@@ -29,11 +34,17 @@ export function PokedexFilterBar({
   selectedGen,
   includeShadow,
   includeMax,
+  onQueryChange,
+  onTypeChange,
+  onGenChange,
+  onShadowChange,
+  onMaxChange,
+  onReset,
 }: PokedexFilterBarProps) {
-  const formRef = useRef<HTMLFormElement>(null);
+  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax);
 
   return (
-    <form ref={formRef} className="card mb-8" method="GET" action="/pokedex">
+    <div className="card mb-8">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
           <label htmlFor="q" className="block text-sm font-medium text-gray-300 mb-1">
@@ -44,7 +55,8 @@ export function PokedexFilterBar({
             name="q"
             type="search"
             placeholder="Name or # (e.g. charizard, gmax, shadow)"
-            defaultValue={query}
+            value={query}
+            onChange={(e) => onQueryChange(e.target.value.trim().toLowerCase())}
             className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus-ring focus:border-yellow-400"
           />
         </div>
@@ -56,8 +68,8 @@ export function PokedexFilterBar({
           <select
             id="type"
             name="type"
-            defaultValue={selectedType ?? ""}
-            onChange={() => formRef.current?.requestSubmit()}
+            value={selectedType ?? ""}
+            onChange={(e) => onTypeChange((e.target.value || undefined) as PokemonType | undefined)}
             className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400 cursor-pointer"
           >
             <option value="" className="bg-slate-900 text-white">
@@ -78,8 +90,8 @@ export function PokedexFilterBar({
           <select
             id="gen"
             name="gen"
-            defaultValue={selectedGen?.toString() ?? ""}
-            onChange={() => formRef.current?.requestSubmit()}
+            value={selectedGen?.toString() ?? ""}
+            onChange={(e) => onGenChange(e.target.value ? parseInt(e.target.value, 10) : undefined)}
             className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400 cursor-pointer"
           >
             <option value="" className="bg-slate-900 text-white">
@@ -94,16 +106,17 @@ export function PokedexFilterBar({
         </div>
 
         <div className="flex items-end gap-2">
-          <button type="submit" className="btn-primary w-full sm:w-auto cursor-pointer">
+          <button type="button" onClick={onReset} className="btn-primary w-full sm:w-auto cursor-pointer">
             Filter
           </button>
-          {(query || selectedType || selectedGen || includeShadow || includeMax) && (
-            <a
-              href="/pokedex"
-              className="btn-secondary text-xs px-3 py-2.5 text-center"
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="btn-secondary text-xs px-3 py-2.5 text-center cursor-pointer"
             >
               Reset
-            </a>
+            </button>
           )}
         </div>
       </div>
@@ -115,8 +128,8 @@ export function PokedexFilterBar({
               type="checkbox"
               name="shadow"
               value="1"
-              defaultChecked={includeShadow}
-              onChange={() => formRef.current?.requestSubmit()}
+              checked={includeShadow}
+              onChange={(e) => onShadowChange(e.target.checked)}
               className="rounded bg-white/10 border-white/20 text-purple-400 focus:ring-purple-400/50 cursor-pointer"
             />
             <span>Include Shadow forms</span>
@@ -127,18 +140,18 @@ export function PokedexFilterBar({
               type="checkbox"
               name="max"
               value="1"
-              defaultChecked={includeMax}
-              onChange={() => formRef.current?.requestSubmit()}
-              className="rounded bg-white/10 border-white/20 text-rose-400 focus:ring-rose-400/50 cursor-pointer"
+              checked={includeMax}
+              onChange={(e) => onMaxChange(e.target.checked)}
+              className="rounded bg-white/10 border-white/20 text-rose-400 focus:ring-purple-400/50 cursor-pointer"
             />
-            <span>Include Dynamax &amp; Gigantamax forms</span>
+            <span>Include Dynamax & Gigantamax forms</span>
           </label>
         </div>
 
         <span className="text-[11px] text-gray-500 font-mono">
-          Shadows, Dynamax &amp; Gigantamax hidden from default browse; always searchable
+          Shadows, Dynamax & Gigantamax hidden from default browse; always searchable
         </span>
       </div>
-    </form>
+    </div>
   );
 }

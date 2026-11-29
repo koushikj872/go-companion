@@ -10,9 +10,10 @@ build/
 dist/
 
 # Generated data (regenerate with scripts)
+# NOTE: public/data/processed/*.json and public/data/pvp/** ARE tracked on purpose.
+# They are required at build time for `output: "export"` deployments and are
+# refreshed by the daily data-sync workflow.
 scripts/out/
-public/data/processed/pokemon.json
-public/data/processed/moves.json
 src/data/processed/pokemon.json
 src/data/processed/moves.json
 

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Pokemon } from "@/lib/data/types";
+import { Pokemon, PokemonFormSummary } from "@/lib/data/types";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { formatFormName } from "@/components/ui/FormSelect";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ const POKEAPI_ICON_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/mas
 
 interface PokemonShowcaseProps {
   pokemon: Pokemon;
-  allForms: Pokemon[];
+  allForms: PokemonFormSummary[];
   prev?: Pokemon | null;
   next?: Pokemon | null;
   perfectCP50: number;

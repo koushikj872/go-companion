@@ -115,7 +115,7 @@ export function getPvpLeagueData(leagueKey: string): PvpLeagueData | null {
   if (!isValidPvpLeague(key)) return null;
   if (_cache.has(key)) return _cache.get(key)!;
 
-  const filePath = join(process.cwd(), "scripts", "out", "pvpoke", key, "overall.json");
+  const filePath = join(process.cwd(), "public", "data", "pvp", key, "overall.json");
   if (!existsSync(filePath)) return null;
 
   const raw = JSON.parse(readFileSync(filePath, "utf8")) as PvpLeagueData;

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function BestDefendersPage() {
   const allPokemon = getAllPokemon();
-  
+
   const defenders = allPokemon
     .filter(p => p.pokedexNumber > 0)
     .map(p => ({
@@ -85,7 +85,7 @@ export default function BestDefendersPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {allPokemon
+                  {(allPokemon ?? [])
                     .filter(p => p.pokedexNumber > 0)
                     .map(p => ({
                       ...p,

@@ -6,14 +6,16 @@ import { Pokemon, Move } from "@/lib/data/types";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
+import { useGameData } from "@/lib/data/use-game-data";
 import {
   computeRaidAttackers,
   getTierBadgeStyle,
 } from "@/lib/data/raid-tiering";
 
 interface RaidAttackerRankingsProps {
-  pokemonList: Pokemon[];
-  movesList: Move[];
+  /** Optional server-provided data. When omitted the data is fetched in the browser. */
+  pokemonList?: Pokemon[];
+  movesList?: Move[];
   initialType?: string;
 }
 
@@ -33,7 +35,12 @@ export function RaidAttackerRankings({
   movesList,
   initialType = "all",
 }: RaidAttackerRankingsProps) {
-  const movesMap = useMemo(() => new Map(movesList.map((m) => [m.id, m])), [movesList]);
+  const { pokemon: fetchedPokemon, moves: fetchedMoves, loading } = useGameData();
+
+  const effectivePokemon = pokemonList ?? fetchedPokemon ?? [];
+  const effectiveMoves = movesList ?? fetchedMoves ?? [];
+
+  const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
 
   const normalizedInitialType =
     initialType === "all" || ALL_TYPES.includes(initialType as PokemonType)
@@ -59,7 +66,7 @@ export function RaidAttackerRankings({
 
   const rankedAttackers = useMemo(
     () =>
-      computeRaidAttackers(pokemonList, movesMap, {
+      computeRaidAttackers(effectivePokemon, movesMap, {
         selectedType,
         weather,
         partySize,
@@ -76,7 +83,7 @@ export function RaidAttackerRankings({
         sortBy,
       }),
     [
-      pokemonList,
+      effectivePokemon,
       movesMap,
       selectedType,
       weather,
@@ -97,6 +104,12 @@ export function RaidAttackerRankings({
 
   return (
     <div className="space-y-6">
+      {loading && !pokemonList && (
+        <div className="card text-center py-12 text-gray-400 text-sm">
+          Loading Pokémon data…
+        </div>
+      )}
+
       {/* Simulation Controls Bar */}
       <div className="card space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">

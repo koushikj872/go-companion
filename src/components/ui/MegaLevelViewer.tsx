@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Pokemon, MegaLevelPerk, MegaPlusMove } from "@/lib/data/types";
+import { Pokemon, PokemonFormSummary, MegaLevelPerk, MegaPlusMove } from "@/lib/data/types";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { getCP } from "@/lib/data/cp-multipliers";
 import { cn } from "@/lib/utils";
 
 interface MegaLevelViewerProps {
   pokemon: Pokemon;
-  allForms?: Pokemon[];
+  allForms?: PokemonFormSummary[];
 }
 
 export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps) {
@@ -45,6 +45,14 @@ export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps
   const levels = megaData.levels || [];
   const currentPerk = levels.find((l) => l.level === selectedLevel) || levels[levels.length - 1];
   const plusMove = currentForm.megaData?.plusMove || megaData.plusMove;
+
+  // Defensive: a partially populated megaData object must never crash a page.
+  const cooldownDays = currentPerk?.cooldownDays;
+  const bypassEnergyCost = currentPerk?.bypassEnergyCost ?? 0;
+  const catchCandyBonus = currentPerk?.catchCandyBonus ?? 0;
+  const catchXpBonus = currentPerk?.catchXpBonus ?? 0;
+  const xlCandyChanceBonus = currentPerk?.xlCandyChanceBonus ?? 0;
+  const plusMoveMultiplier = currentPerk?.plusMoveMultiplier ?? 1;
 
   // Calculate dynamic CP based on Mega Level
   // Standard Level 50 and Level 51 (Best Buddy)
@@ -178,10 +186,10 @@ export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps
             <span>⏱️</span> Rest Period
           </dt>
           <dd className="text-xl font-bold font-mono text-white">
-            {currentPerk.cooldownDays === 1 ? "24 Hours" : `${currentPerk.cooldownDays} Days`}
+            {cooldownDays === undefined ? "—" : cooldownDays === 1 ? "24 Hours" : `${cooldownDays} Days`}
           </dd>
           <span className="text-[10px] text-gray-500 font-mono">
-            {currentPerk.bypassEnergyCost} Energy bypass cost
+            {bypassEnergyCost} Energy bypass cost
           </span>
         </div>
 
@@ -191,7 +199,7 @@ export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps
             <span>🍬</span> Catch Candy Bonus
           </dt>
           <dd className="text-xl font-bold font-mono text-pink-400">
-            +{currentPerk.catchCandyBonus} Candy
+            +{catchCandyBonus} Candy
           </dd>
           <span className="text-[10px] text-gray-500 font-mono">
             Same-type catches
@@ -204,10 +212,10 @@ export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps
             <span>✨</span> Catch XP Bonus
           </dt>
           <dd className="text-xl font-bold font-mono text-blue-400">
-            +{currentPerk.catchXpBonus} XP
+            +{catchXpBonus} XP
           </dd>
           <span className="text-[10px] text-gray-500 font-mono">
-            {currentPerk.catchXpBonus > 0 ? "Boosted encounter XP" : "Standard XP"}
+            {catchXpBonus > 0 ? "Boosted encounter XP" : "Standard XP"}
           </span>
         </div>
 
@@ -217,7 +225,7 @@ export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps
             <span>💎</span> XL Candy Chance
           </dt>
           <dd className="text-xl font-bold font-mono text-purple-400">
-            +{currentPerk.xlCandyChanceBonus}%
+            +{xlCandyChanceBonus}%
           </dd>
           <span className="text-[10px] text-gray-500 font-mono">
             High-tier XL drop rate
@@ -302,7 +310,7 @@ export function MegaLevelViewer({ pokemon, allForms = [] }: MegaLevelViewerProps
             <div className="flex items-center gap-2 self-start sm:self-auto">
               <span className="text-xs text-gray-400">Tier {selectedLevel} Scaling:</span>
               <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-yellow-300 border border-yellow-400/40">
-                {(currentPerk.plusMoveMultiplier * 100).toFixed(0)}% ({currentPerk.plusMoveMultiplier}x)
+                {(plusMoveMultiplier * 100).toFixed(0)}% ({plusMoveMultiplier}x)
               </span>
             </div>
           </div>

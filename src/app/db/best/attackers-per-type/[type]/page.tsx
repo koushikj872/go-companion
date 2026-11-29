@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getAllPokemon, getAllMoves } from "@/lib/data/loaders.server";
 import { RaidAttackerRankings } from "@/components/ui/RaidAttackerRankings";
 import { ALL_TYPES, PokemonType } from "@/lib/types/game";
 
@@ -30,8 +29,6 @@ export default async function BestAttackersByTypePage({ params }: Props) {
   if (!ALL_TYPES.includes(type as PokemonType)) notFound();
 
   const label = type.charAt(0).toUpperCase() + type.slice(1);
-  const allPokemon = getAllPokemon();
-  const allMoves = getAllMoves();
 
   return (
     <div className="container-main py-8 space-y-6">
@@ -61,11 +58,7 @@ export default async function BestAttackersByTypePage({ params }: Props) {
         </div>
       </div>
 
-      <RaidAttackerRankings
-        pokemonList={allPokemon}
-        movesList={allMoves}
-        initialType={type}
-      />
+      <RaidAttackerRankings initialType={type} />
     </div>
   );
 }

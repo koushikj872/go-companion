@@ -16,6 +16,13 @@ import { join } from "node:path";
 const ROOT = process.cwd();
 const IN_DIR = join(ROOT, "scripts", "out", "pvpoke-raw");
 const OUT_DIR = join(ROOT, "scripts", "out", "pvpoke");
+/**
+ * The "overall" rankings are the only ones consumed by the website. They are
+ * mirrored into public/ so that they are (a) committed to the repository and
+ * (b) available at build time for `output: "export"` deployments, where the
+ * `scripts/` folder is not guaranteed to be present.
+ */
+const PUBLIC_PVP_DIR = join(ROOT, "public", "data", "pvp");
 const GM_PATH = join(ROOT, "src", "data", "GAME_MASTER.json");
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -494,6 +501,14 @@ function convertCategory(leagueKey, leagueName, cpCap, category, roleMaps) {
     pokemon,
   };
   writeFileSync(join(outDir, `${category}.json`), JSON.stringify(converted));
+
+  // Mirror the "overall" rankings into public/ for static hosting.
+  if (category === "overall") {
+    const publicDir = join(PUBLIC_PVP_DIR, leagueKey);
+    mkdirSync(publicDir, { recursive: true });
+    writeFileSync(join(publicDir, "overall.json"), JSON.stringify(converted));
+  }
+
   return { count: pokemon.length, unmatchedTypeCount };
 }
 

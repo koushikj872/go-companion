@@ -1361,6 +1361,12 @@ async function main() {
           if (!p.megaData) p.megaData = {};
           p.megaData.hasSuperMax = true;
           p.megaData.maxMegaLevel = 4;
+          // The Mega Level perks are required by the UI. Custom overrides create
+          // a partial megaData object, so make sure the levels array is present.
+          if (!p.megaData.levels || p.megaData.levels.length === 0) {
+            const isLegendaryOverride = [150, 380, 381, 382, 383, 384, 719].includes(p.pokedexNumber);
+            p.megaData.levels = getMegaLevels(isLegendaryOverride);
+          }
           p.megaData.plusMove = override.customPlusMove;
           if (!p.specialMoveIds) p.specialMoveIds = [];
           if (!p.specialMoveIds.includes(override.customPlusMove.moveId)) p.specialMoveIds.push(override.customPlusMove.moveId);
@@ -2317,7 +2323,14 @@ async function main() {
   for (const p of pokemon) {
     if (p.isMega) {
       // Skip if megaData already set by post-GM injection (e.g. Mega Clefable not yet in Game Master)
-      if (p.megaData) continue;
+      if (p.megaData) {
+        // ...but guarantee the level perks exist, otherwise the Mega level UI breaks.
+        if (!p.megaData.levels || p.megaData.levels.length === 0) {
+          const isLegendaryExisting = [150, 380, 381, 382, 383, 384, 719].includes(p.pokedexNumber);
+          p.megaData.levels = getMegaLevels(isLegendaryExisting);
+        }
+        continue;
+      }
       const isLegendary = [150, 380, 381, 382, 383, 384, 719].includes(p.pokedexNumber);
       const plusMove = plusMovesCatalog.get(p.form);
       const hasSuperMax = !!plusMove;

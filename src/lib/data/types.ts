@@ -157,6 +157,28 @@ export interface MegaEvolutionData {
   plusMove?: MegaPlusMove;
 }
 
+/**
+ * Slimmed-down representation of a Pokémon form.
+ *
+ * The detail page embeds every form of a species into the client component
+ * payload. Passing the full `Pokemon` objects would add ~20 KB to each of the
+ * ~2,000 prerendered pages, so only the fields actually used by the form
+ * switcher / Mega viewer are included here.
+ */
+export interface PokemonFormSummary {
+  id: string;
+  name: string;
+  form: string;
+  isMega: boolean;
+  isShadow: boolean;
+  isDynamax: boolean;
+  isGigantamax: boolean;
+  baseAttack: number;
+  baseDefense: number;
+  baseStamina: number;
+  megaData?: MegaEvolutionData;
+}
+
 export interface Move {
   id: string;
   name: string;

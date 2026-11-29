@@ -1,4 +1,5 @@
 import { Pokemon, Move } from "@/lib/data/types";
+import { BASE_PATH } from "@/lib/base-path";
 
 let _pokemonCache: Pokemon[] | null = null;
 let _movesCache: Move[] | null = null;
@@ -6,7 +7,9 @@ let _pokemonById: Map<string, Pokemon> | null = null;
 let _movesById: Map<string, Move> | null = null;
 
 async function loadJson<T>(path: string): Promise<T> {
-  const res = await fetch(path, { cache: "force-cache" });
+  // `path` is relative to the site root, so it must include the base path
+  // (e.g. "/go-companion/data/processed/pokemon.json").
+  const res = await fetch(`${BASE_PATH}${path}`, { cache: "force-cache" });
   if (!res.ok) throw new Error(`Failed to load ${path}`);
   return res.json();
 }

@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { getAllPokemon, getAllMoves } from "@/lib/data/loaders.server";
 import { DynamaxAttackerRankings } from "@/components/ui/DynamaxAttackerRankings";
 
 export const metadata: Metadata = {
@@ -10,9 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function DynamaxAttackersPage() {
-  const allPokemon = getAllPokemon();
-  const allMoves = getAllMoves();
-
   return (
     <div className="container-main py-8 space-y-8">
       <section className="card bg-gradient-to-br from-rose-950/30 via-slate-900/80 to-slate-950 border-rose-500/30">
@@ -36,7 +32,7 @@ export default function DynamaxAttackersPage() {
         </div>
       </section>
 
-      <DynamaxAttackerRankings pokemonList={allPokemon} movesList={allMoves} />
+      <DynamaxAttackerRankings />
     </div>
   );
 }

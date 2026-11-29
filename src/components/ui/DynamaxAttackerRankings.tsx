@@ -6,14 +6,16 @@ import { Pokemon, Move } from "@/lib/data/types";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { ALL_TYPES, WeatherCondition } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
+import { useGameData } from "@/lib/data/use-game-data";
 import {
   computeMaxBattleAttackers,
   getTierBadgeStyle,
 } from "@/lib/data/raid-tiering";
 
 interface DynamaxAttackerRankingsProps {
-  pokemonList: Pokemon[];
-  movesList: Move[];
+  /** Optional server-provided data. When omitted the data is fetched in the browser. */
+  pokemonList?: Pokemon[];
+  movesList?: Move[];
 }
 
 const WEATHER_OPTIONS: Array<{ id: WeatherCondition | "none"; label: string; icon: string }> = [
@@ -31,7 +33,12 @@ export function DynamaxAttackerRankings({
   pokemonList,
   movesList,
 }: DynamaxAttackerRankingsProps) {
-  const movesMap = useMemo(() => new Map(movesList.map((m) => [m.id, m])), [movesList]);
+  const { pokemon: fetchedPokemon, moves: fetchedMoves, loading } = useGameData();
+
+  const effectivePokemon = pokemonList ?? fetchedPokemon ?? [];
+  const effectiveMoves = movesList ?? fetchedMoves ?? [];
+
+  const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
 
   const [selectedType, setSelectedType] = useState<string>("all");
   const [maxMoveLevel, setMaxMoveLevel] = useState<1 | 2 | 3>(3);
@@ -43,7 +50,7 @@ export function DynamaxAttackerRankings({
 
   const ranked = useMemo(
     () =>
-      computeMaxBattleAttackers(pokemonList, movesMap, {
+      computeMaxBattleAttackers(effectivePokemon, movesMap, {
         selectedType,
         maxMoveLevel,
         weather,
@@ -53,7 +60,7 @@ export function DynamaxAttackerRankings({
         searchQuery,
       }),
     [
-      pokemonList,
+      effectivePokemon,
       movesMap,
       selectedType,
       maxMoveLevel,
@@ -67,6 +74,11 @@ export function DynamaxAttackerRankings({
 
   return (
     <div className="space-y-6">
+      {loading && !pokemonList && (
+        <div className="card text-center py-12 text-gray-400 text-sm">
+          Loading Pokémon data…
+        </div>
+      )}
       <div className="card space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div>

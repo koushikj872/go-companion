@@ -1,6 +1,5 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { getAllPokemon, getAllMoves } from "@/lib/data/loaders.server";
 import { RaidAttackerRankings } from "@/components/ui/RaidAttackerRankings";
 import { SearchInput, LanguageSelector } from "@/components/ui/SharedComponents";
 
@@ -10,9 +9,6 @@ export const metadata: Metadata = {
 };
 
 export default function BestAttackersPage() {
-  const allPokemon = getAllPokemon();
-  const allMoves = getAllMoves();
-
   return (
     <div className="flex flex-col min-h-screen bg-slate-950 text-white">
       <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-white/10">
@@ -57,7 +53,7 @@ export default function BestAttackersPage() {
 
         <section className="py-8">
           <div className="container-main">
-            <RaidAttackerRankings pokemonList={allPokemon} movesList={allMoves} />
+            <RaidAttackerRankings />
           </div>
         </section>
       </main>

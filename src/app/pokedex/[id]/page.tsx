@@ -16,7 +16,7 @@ import { TypeMatchupChart } from "@/components/ui/TypeMatchupChart";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { getCP } from "@/lib/data/cp-multipliers";
 import { computeRaidAttackers } from "@/lib/data/raid-tiering";
-import { Move } from "@/lib/data/types";
+import { Move, PokemonFormSummary } from "@/lib/data/types";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -24,6 +24,14 @@ interface Props {
 
 const POKEAPI_SPRITE_BASE =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
+
+/**
+ * Static export requires every dynamic route to enumerate its own paths.
+ * One entry per Pokémon form (regular, shadow, mega, dynamax, ...).
+ */
+export function generateStaticParams() {
+  return getAllPokemon().map((p) => ({ id: p.id }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await params;
@@ -54,6 +62,23 @@ export default async function PokemonDetailPage({ params }: Props) {
 
   // All forms sharing this Pokédex number
   const allForms = allPokemon.filter((p) => p.pokedexNumber === pokemon.pokedexNumber);
+
+  // Only a slim summary of each form is sent to the client components. Passing
+  // the full objects would add ~20 KB to every one of the ~2,000 prerendered
+  // Pokémon pages.
+  const formSummaries: PokemonFormSummary[] = allForms.map((f) => ({
+    id: f.id,
+    name: f.name,
+    form: f.form,
+    isMega: f.isMega,
+    isShadow: f.isShadow,
+    isDynamax: f.isDynamax,
+    isGigantamax: !!f.isGigantamax,
+    baseAttack: f.baseAttack,
+    baseDefense: f.baseDefense,
+    baseStamina: f.baseStamina,
+    megaData: f.megaData,
+  }));
 
   // Previous / Next base species for top showcase navigation
   const baseByDex = new Map<number, typeof allPokemon[number]>();
@@ -90,6 +115,17 @@ export default async function PokemonDetailPage({ params }: Props) {
     .map((mid) => movesMap.get(mid))
     .filter((m): m is Move => !!m);
   const relatedMaxForms = allForms.filter((f) => f.isDynamax || f.isGigantamax);
+
+  // The moveset analyzer only ever looks at this Pokémon's own moves, so only
+  // those are sent to the client instead of the complete move list.
+  const relevantMoveIds = new Set<string>([
+    ...pokemon.fastMoveIds,
+    ...pokemon.chargedMoveIds,
+    ...pokemon.eliteFastMoveIds,
+    ...pokemon.eliteChargedMoveIds,
+    ...(pokemon.specialMoveIds || []),
+  ]);
+  const relevantMoves = allMoves.filter((m) => relevantMoveIds.has(m.id));
 
   // Best raid moveset string using shared calibrated raid engine
   const simInput = pokemon.isDynamax || pokemon.isGigantamax
@@ -136,7 +172,7 @@ export default async function PokemonDetailPage({ params }: Props) {
         <div className="lg:col-span-1 space-y-6">
           <PokemonShowcase
             pokemon={pokemon}
-            allForms={allForms}
+            allForms={formSummaries}
             prev={prev}
             next={next}
             perfectCP50={perfectCP50}
@@ -190,7 +226,7 @@ export default async function PokemonDetailPage({ params }: Props) {
         <div className="lg:col-span-2 space-y-8">
           {/* Interactive Moveset Analyzer */}
           <section id="moveset">
-            <MovesetAnalyzer pokemon={pokemon} moves={allMoves} />
+            <MovesetAnalyzer pokemon={pokemon} moves={relevantMoves} />
           </section>
 
           {/* Base Stats & Max CP */}
@@ -244,7 +280,7 @@ export default async function PokemonDetailPage({ params }: Props) {
           {/* Interactive Mega Levels (1-4) & Plus Moves */}
           {hasMegaSection && (
             <section id="mega">
-              <MegaLevelViewer pokemon={pokemon} allForms={allForms} />
+              <MegaLevelViewer pokemon={pokemon} allForms={formSummaries} />
             </section>
           )}
 
