@@ -36,7 +36,7 @@ export function DynamaxAttackerRankings({
   const { pokemon: fetchedPokemon, moves: fetchedMoves, loading } = useGameData();
 
   const [selectedType, setSelectedType] = useState<string>("all");
-  const [maxMoveLevel, setMaxMoveLevel] = useState<1 | 2 | 3>(1);
+  const [maxMoveLevel, setMaxMoveLevel] = useState<1 | 2 | 3>(3);
   const [weather, setWeather] = useState<WeatherCondition | "none">("none");
   const [includeGigantamax, setIncludeGigantamax] = useState<boolean>(true);
   const [includeDynamax, setIncludeDynamax] = useState<boolean>(true);

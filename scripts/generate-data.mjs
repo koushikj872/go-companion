@@ -2082,6 +2082,24 @@ async function main() {
     "sprigatito", "floragato", "meowscarada",
     "fuecoco", "crocalor", "skeledirge",
     "quaxly", "quaxwell", "quaquaval",
+    // G-Max forms NOT yet released in Pokémon GO (per Bulbapedia availability)
+    // Released G-Max: venusaur, charizard, blastoise, gengar, toxtricity, lapras, kingler,
+    //   snorlax, machamp, rillaboom, cinderace, inteleon, grimmsnarl, garbodor, duraludon,
+    //   butterfree, pikachu, meowth (18 total per Bulbapedia)
+    "eevee-gmax",
+    "corviknight-gmax",
+    "orbeetle-gmax",
+    "drednaw-gmax",
+    "coalossal-gmax",
+    "flapple-gmax",
+    "appletun-gmax",
+    "sandaconda-gmax",
+    "centiskorch-gmax",
+    "hatterene-gmax",
+    "alcremie-gmax",
+    "copperajah-gmax",
+    "urshifu-rapid_strike_gmax",
+    "urshifu-single_strike_gmax",
     // Add more unreleased form IDs here as discovered
   ]);
   for (const p of pokemon) {
