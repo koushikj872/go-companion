@@ -36,7 +36,7 @@ export function DynamaxAttackerRankings({
   const { pokemon: fetchedPokemon, moves: fetchedMoves, loading } = useGameData();
 
   const [selectedType, setSelectedType] = useState<string>("all");
-  const [maxMoveLevel, setMaxMoveLevel] = useState<1 | 2 | 3>(3);
+  const [maxMoveLevel, setMaxMoveLevel] = useState<1 | 2 | 3>(1);
   const [weather, setWeather] = useState<WeatherCondition | "none">("none");
   const [includeGigantamax, setIncludeGigantamax] = useState<boolean>(true);
   const [includeDynamax, setIncludeDynamax] = useState<boolean>(true);
@@ -362,7 +362,7 @@ export function DynamaxAttackerRankings({
                         <TypeBadge type={row.maxMove.type} size="xs" variant="pill" />
                         <span className="font-bold text-white text-xs">{row.maxMove.name}</span>
                       </div>
-                      {row.fastMove && (
+                      {row.fastMove && !row.isGmax && (
                         <span className="text-[11px] text-gray-400">
                           via <span className="text-gray-200">{row.fastMove.name}</span>
                         </span>

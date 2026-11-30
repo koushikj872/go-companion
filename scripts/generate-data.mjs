@@ -2078,15 +2078,24 @@ async function main() {
   // but G-Max Melmetal is NOT released in Pokémon GO.
   const UNRELEASED_FORMS = new Set([
     "melmetal-gmax",
+    // Gen 9 starters - unreleased in Pokémon GO as of Nov 2026
+    "sprigatito", "floragato", "meowscarada",
+    "fuecoco", "crocalor", "skeledirge",
+    "quaxly", "quaxwell", "quaquaval",
     // Add more unreleased form IDs here as discovered
   ]);
   for (const p of pokemon) {
     if (UNRELEASED_FORMS.has(p.id)) {
       p.releaseStatus = "unreleased";
       p.releaseDate = undefined;
+    } else {
+      // Mark shadow/dynamax/gmax clones of unreleased base species as unreleased too
+      const baseId = p.id.split("-")[0];
+      if (UNRELEASED_FORMS.has(baseId) && p.id !== baseId) {
+        p.releaseStatus = "unreleased";
+        p.releaseDate = undefined;
+      }
     }
-    // Dynamax and Gigantamax clones inherit releaseStatus from base Pokemon
-    // via spread, so only override specific unreleased forms above.
   }
 
   // 3. Build Mega Evolution & Super Max Level (Level 4) + Plus Moves System
