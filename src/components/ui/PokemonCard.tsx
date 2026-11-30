@@ -42,6 +42,11 @@ export function PokemonCard({ pokemon, variant = "default", showStats = false }:
           <div className="flex items-center gap-1.5 flex-wrap">
             <p className="font-medium truncate">#{pokemon.pokedexNumber.toString().padStart(3, "0")} {pokemon.name}</p>
             <FormBadge form={pokemon.form} id={pokemon.id} />
+            {pokemon.releaseStatus === "unreleased" && (
+              <span className="badge bg-red-500/20 text-red-400 text-[10px] border border-red-500/30" title="Unreleased in Pokémon GO">
+                Unreleased
+              </span>
+            )}
           </div>
           <div className="flex gap-1 mt-1">
             {pokemon.types.map((t) => <TypeBadge key={t} type={t} size="sm" variant="pill" />)}
@@ -78,6 +83,11 @@ export function PokemonCard({ pokemon, variant = "default", showStats = false }:
       </div>
 
       <FormBadges pokemon={pokemon} />
+      {pokemon.releaseStatus === "unreleased" && (
+        <span className="badge bg-red-500/20 text-red-400 text-[10px] border border-red-500/30" title="Unreleased in Pokémon GO">
+          Unreleased
+        </span>
+      )}
 
       <h3 className="text-lg font-bold capitalize mb-2">{pokemon.name}</h3>
 

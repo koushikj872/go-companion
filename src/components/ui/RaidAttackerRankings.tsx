@@ -37,11 +37,6 @@ export function RaidAttackerRankings({
 }: RaidAttackerRankingsProps) {
   const { pokemon: fetchedPokemon, moves: fetchedMoves, loading } = useGameData();
 
-  const effectivePokemon = pokemonList ?? fetchedPokemon ?? [];
-  const effectiveMoves = movesList ?? fetchedMoves ?? [];
-
-  const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
-
   const normalizedInitialType =
     initialType === "all" || ALL_TYPES.includes(initialType as PokemonType)
       ? initialType
@@ -63,6 +58,18 @@ export function RaidAttackerRankings({
   const [sortBy, setSortBy] = useState<"edps" | "dps" | "tdo" | "ttw" | "faints" | "er" | "cp">("edps");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showSettings, setShowSettings] = useState<boolean>(false);
+  const [showUnreleased, setShowUnreleased] = useState<boolean>(false);
+
+  const effectivePokemon = useMemo(
+    () =>
+      (pokemonList ?? fetchedPokemon ?? []).filter(
+        (p) => showUnreleased || p.releaseStatus === "released"
+      ),
+    [pokemonList, fetchedPokemon, showUnreleased]
+  );
+  const effectiveMoves = movesList ?? fetchedMoves ?? [];
+
+  const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
 
   const rankedAttackers = useMemo(
     () =>

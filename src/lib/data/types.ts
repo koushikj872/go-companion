@@ -77,6 +77,8 @@ export interface Pokemon {
   chargedMoveIds: string[];
   eliteFastMoveIds: string[];
   eliteChargedMoveIds: string[];
+  releaseStatus: "released" | "unreleased" | "upcoming" | "unknown";
+  releaseDate?: string;
   isShadowEligible: boolean;
   isMegaEligible: boolean;
   isDynamaxEligible: boolean;
@@ -91,6 +93,8 @@ export interface Pokemon {
     gmaxMoveId?: string;
     gmaxMoveName?: string;
     gmaxMoveType?: PokemonType;
+    gmaxMovePower?: { 1: number; 2: number; 3: number };
+    maxMovePower?: { 1: number; 2: number; 3: number };
     availableMaxMoveIds: string[];
   };
   maxCP: number;

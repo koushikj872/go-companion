@@ -35,18 +35,25 @@ export function DynamaxAttackerRankings({
 }: DynamaxAttackerRankingsProps) {
   const { pokemon: fetchedPokemon, moves: fetchedMoves, loading } = useGameData();
 
-  const effectivePokemon = pokemonList ?? fetchedPokemon ?? [];
-  const effectiveMoves = movesList ?? fetchedMoves ?? [];
-
-  const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
-
   const [selectedType, setSelectedType] = useState<string>("all");
   const [maxMoveLevel, setMaxMoveLevel] = useState<1 | 2 | 3>(3);
   const [weather, setWeather] = useState<WeatherCondition | "none">("none");
   const [includeGigantamax, setIncludeGigantamax] = useState<boolean>(true);
   const [includeDynamax, setIncludeDynamax] = useState<boolean>(true);
+  const [showUnreleased, setShowUnreleased] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<"damage" | "tank" | "cp">("damage");
   const [searchQuery, setSearchQuery] = useState<string>("");
+
+  const effectivePokemon = useMemo(
+    () =>
+      (pokemonList ?? fetchedPokemon ?? []).filter(
+        (p) => showUnreleased || p.releaseStatus === "released"
+      ),
+    [pokemonList, fetchedPokemon, showUnreleased]
+  );
+  const effectiveMoves = movesList ?? fetchedMoves ?? [];
+
+  const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
 
   const ranked = useMemo(
     () =>
@@ -220,6 +227,18 @@ export function DynamaxAttackerRankings({
               <span>⚡ Include Dynamax &amp; Crowned/Eternatus</span>
             </label>
           </div>
+
+          <div className="flex items-end pb-1">
+            <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer hover:text-white">
+              <input
+                type="checkbox"
+                checked={showUnreleased}
+                onChange={(e) => setShowUnreleased(e.target.checked)}
+                className="rounded bg-white/10 border-white/20 text-red-500"
+              />
+              <span>❓ Show unreleased Pokémon</span>
+            </label>
+          </div>
         </div>
       </div>
 
@@ -291,6 +310,11 @@ export function DynamaxAttackerRankings({
                           <p className="font-bold text-white group-hover:text-rose-300 transition-colors">
                             {p.name}
                           </p>
+                          {p.releaseStatus === "unreleased" && (
+                            <span className="text-[9px] px-1.5 py-0.2 rounded font-bold bg-red-500/20 text-red-400 border border-red-500/40">
+                              Unreleased
+                            </span>
+                          )}
                           {p.isGigantamax ? (
                             <span className="text-[10px] px-1.5 py-0.2 rounded font-bold bg-pink-500/20 text-pink-300 border border-pink-500/40">
                               G-Max

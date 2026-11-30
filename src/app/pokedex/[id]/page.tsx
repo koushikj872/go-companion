@@ -91,12 +91,19 @@ export default async function PokemonDetailPage({ params }: Props) {
 
   // Gather moves (ensuring Mega Plus Move isn't shown on non-Megas)
   // Include elite moves so they display with their ★ badge (e.g. Meteor Mash on Metagross)
+  // For Gigantamax Pokemon: only the species-specific G-Max Move is usable
+  // as the attacking Max Move; regular charged moves don't apply.
   const allFastMoveIds = Array.from(
     new Set([...(pokemon.fastMoveIds || []), ...(pokemon.eliteFastMoveIds || [])])
   );
-  const allChargedMoveIds = Array.from(
-    new Set([...(pokemon.chargedMoveIds || []), ...(pokemon.eliteChargedMoveIds || [])])
-  );
+  let allChargedMoveIds: string[];
+  if (pokemon.isGigantamax && pokemon.maxBattleData?.gmaxMoveId) {
+    allChargedMoveIds = [pokemon.maxBattleData.gmaxMoveId];
+  } else {
+    allChargedMoveIds = Array.from(
+      new Set([...(pokemon.chargedMoveIds || []), ...(pokemon.eliteChargedMoveIds || [])])
+    );
+  }
   const fastMoves = getMovesByIds(allFastMoveIds);
   const chargedMoves = getMovesByIds(allChargedMoveIds).filter((m) => {
     if (!pokemon.isMega && (m.id.endsWith("_PLUS") || m.id.endsWith("_PLUS_PLUS"))) {
@@ -128,7 +135,7 @@ export default async function PokemonDetailPage({ params }: Props) {
   // those are sent to the client instead of the complete move list.
   const relevantMoveIds = new Set<string>([
     ...pokemon.fastMoveIds,
-    ...pokemon.chargedMoveIds,
+    ...allChargedMoveIds,
     ...pokemon.eliteFastMoveIds,
     ...pokemon.eliteChargedMoveIds,
     ...(pokemon.specialMoveIds || []),
@@ -173,6 +180,11 @@ export default async function PokemonDetailPage({ params }: Props) {
         </span>
         <span>/</span>
         <span className="text-white">{pokemon.name}</span>
+        {pokemon.releaseStatus === "unreleased" && (
+          <span className="text-red-400 text-xs font-bold border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 rounded ml-2" title="Unreleased in Pokémon GO">
+            Unreleased
+          </span>
+        )}
       </nav>
 
       <div className="grid lg:grid-cols-3 gap-8 items-start">
@@ -234,7 +246,7 @@ export default async function PokemonDetailPage({ params }: Props) {
         <div className="lg:col-span-2 space-y-8">
           {/* Interactive Moveset Analyzer */}
           <section id="moveset">
-            <MovesetAnalyzer pokemon={pokemon} moves={relevantMoves} />
+            <MovesetAnalyzer pokemon={pokemon} moves={relevantMoves} maxBattleData={pokemon.maxBattleData} />
           </section>
 
           {/* Base Stats & Max CP */}

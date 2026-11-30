@@ -929,6 +929,8 @@ function parsePokemonSettings(data, nationalDexMap, existing, templateId, numeri
     chargedMoveIds: chargedMoves, 
     eliteFastMoveIds: eliteFastMoves, 
     eliteChargedMoveIds: eliteChargedMoves, 
+    releaseStatus: "released",
+    releaseDate: undefined,
     isShadowEligible: !!ps.shadow, 
     isMegaEligible: isMegaFinal || !!(ps.tempEvoOverrides && ps.tempEvoOverrides.length > 0), 
     isDynamaxEligible: isDynamaxFinal, 
@@ -1167,6 +1169,8 @@ async function main() {
           chargedMoveIds: (ps.cinematicMoves ?? []).map(resolveMoveId),
           eliteFastMoveIds: (ps.eliteQuickMoves ?? []).map(resolveMoveId),
           eliteChargedMoveIds: (ps.eliteCinematicMoves ?? []).map(resolveMoveId),
+          releaseStatus: "released",
+          releaseDate: undefined,
           isShadowEligible: false,
           isMegaEligible: isMega || evoSuffix === "PRIMAL",
           isDynamaxEligible: false,
@@ -1306,6 +1310,8 @@ async function main() {
           plusMove: rm.customPlusMove,
         }
       } : {}),
+      releaseStatus: "released",
+      releaseDate: undefined,
       isShadowEligible: false,
       isMegaEligible: true,
       isDynamaxEligible: false,
@@ -1932,20 +1938,29 @@ async function main() {
       maxAttackType = "dragon";
     }
 
+    // Max Move base power by level (from Bulbapedia Max Move (GO))
+    const MAX_MOVE_POWER = { 1: 250, 2: 300, 3: 350 };
+    const GMAX_MOVE_POWER = { 1: 350, 2: 400, 3: 450 };
+
     if (gmaxMoveObj) {
+      // Gigantamax: species-specific G-Max Move only, NO generic type-based Max Moves
       return {
-        maxAttackMoveId,
-        maxAttackType,
+        maxAttackMoveId: gmaxMoveObj.id,
+        maxAttackType: gmaxMoveObj.type,
         gmaxMoveId: gmaxMoveObj.id,
         gmaxMoveName: gmaxMoveObj.name,
         gmaxMoveType: gmaxMoveObj.type,
-        availableMaxMoveIds: Array.from(new Set([gmaxMoveObj.id, ...maxMovesFromFast])),
+        gmaxMovePower: GMAX_MOVE_POWER,
+        maxMovePower: null, // Gigantamax does not use standard Max Moves
+        availableMaxMoveIds: [gmaxMoveObj.id], // Only the G-Max move, not generic Max Moves
       };
     }
 
     return {
       maxAttackMoveId,
       maxAttackType,
+      maxMovePower: MAX_MOVE_POWER,
+      gmaxMovePower: null, // Dynamax does not use G-Max moves
       availableMaxMoveIds: Array.from(new Set([maxAttackMoveId, ...maxMovesFromFast])),
     };
   }
@@ -2055,6 +2070,24 @@ async function main() {
   }
   pokemon.push(...dynamaxAndGmaxPokemon);
   console.log(`Generated ${dynamaxAndGmaxPokemon.length} Dynamax & Gigantamax forms (${dynamaxAndGmaxPokemon.filter(x => x.isGigantamax).length} G-Max).`);
+
+  // -----------------------------------------------------------------------
+  // Release status overrides for known unreleased forms
+  // -----------------------------------------------------------------------
+  // Melmetal is released (evolve from Meltan via 400 candies from Mystery Box),
+  // but G-Max Melmetal is NOT released in Pokémon GO.
+  const UNRELEASED_FORMS = new Set([
+    "melmetal-gmax",
+    // Add more unreleased form IDs here as discovered
+  ]);
+  for (const p of pokemon) {
+    if (UNRELEASED_FORMS.has(p.id)) {
+      p.releaseStatus = "unreleased";
+      p.releaseDate = undefined;
+    }
+    // Dynamax and Gigantamax clones inherit releaseStatus from base Pokemon
+    // via spread, so only override specific unreleased forms above.
+  }
 
   // 3. Build Mega Evolution & Super Max Level (Level 4) + Plus Moves System
   const MEGA_PLUS_MOVE_METADATA = {

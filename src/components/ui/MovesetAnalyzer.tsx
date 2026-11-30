@@ -9,6 +9,13 @@ import { cn } from "@/lib/utils";
 interface MovesetAnalyzerProps {
   pokemon: Pokemon;
   moves: Move[];
+  maxBattleData?: {
+    gmaxMoveId?: string;
+    gmaxMoveName?: string;
+    gmaxMoveType?: PokemonType;
+    gmaxMovePower?: { 1: number; 2: number; 3: number };
+    maxMovePower?: { 1: number; 2: number; 3: number };
+  };
 }
 
 interface MovesetCombo {
@@ -76,7 +83,7 @@ function makeFallbackMove(id: string): Move {
   };
 }
 
-export function MovesetAnalyzer({ pokemon, moves }: MovesetAnalyzerProps) {
+export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyzerProps) {
   const movesMap = useMemo(() => new Map(moves.map((m) => [m.id, m])), [moves]);
 
   // Simulation settings state
@@ -349,6 +356,8 @@ export function MovesetAnalyzer({ pokemon, moves }: MovesetAnalyzerProps) {
 
   if (allCombos.length === 0) return null;
 
+  const gmaxPower = maxBattleData?.gmaxMovePower;
+
   return (
     <div id="moveset" className="space-y-6">
       {/* 1. Header with Title & Quick Controls */}
@@ -404,6 +413,40 @@ export function MovesetAnalyzer({ pokemon, moves }: MovesetAnalyzerProps) {
           })}
         </div>
       </div>
+
+      {/* G-Max Move Info (Gigantamax only) */}
+      {pokemon.isGigantamax && maxBattleData?.gmaxMoveId && gmaxPower && (
+        <div className="card border-amber-500/30 bg-gradient-to-b from-amber-500/5 via-transparent to-transparent">
+          <div className="p-4">
+            <h3 className="text-sm font-bold text-amber-300 mb-2 flex items-center gap-2">
+              <span>✦</span>
+              <span>G-Max Move (Species-Locked)</span>
+            </h3>
+            <div className="flex items-center justify-between mb-3">
+              <div>
+                <p className="text-xl font-bold text-white">{maxBattleData.gmaxMoveName}</p>
+                <p className="text-xs text-gray-400">
+                  {maxBattleData.gmaxMoveType} • Base power by level
+                </p>
+              </div>
+              <div className="flex gap-2">
+                {[1, 2, 3].map((lvl) => (
+                  <span
+                    key={lvl}
+                    className="text-xs font-mono px-2 py-1 rounded bg-white/5 border border-white/10 text-center min-w-[48px]"
+                  >
+                    L{lvl}: {gmaxPower[lvl as 1 | 2 | 3]}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <p className="text-xs text-gray-400">
+              Gigantamax Pokémon use their unique G-Max Move instead of standard type-based Max Moves.
+              This move cannot be changed with a Fast TM — it is inherent to the species.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Toolbar Row: Filter by move, Pagination, Settings */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
