@@ -51,6 +51,10 @@ export function DynamaxAttackerRankings({
       ),
     [pokemonList, fetchedPokemon, showUnreleased]
   );
+  const gmaxCount = useMemo(
+    () => effectivePokemon.filter((p) => p.isGigantamax).length,
+    [effectivePokemon]
+  );
   const effectiveMoves = movesList ?? fetchedMoves ?? [];
 
   const movesMap = useMemo(() => new Map(effectiveMoves.map((m) => [m.id, m])), [effectiveMoves]);
@@ -212,7 +216,7 @@ export function DynamaxAttackerRankings({
                 onChange={(e) => setIncludeGigantamax(e.target.checked)}
                 className="rounded bg-white/10 border-white/20 text-pink-500"
               />
-              <span>🌋 Include Gigantamax (34 forms)</span>
+              <span>🌋 Include Gigantamax ({gmaxCount} forms)</span>
             </label>
           </div>
 

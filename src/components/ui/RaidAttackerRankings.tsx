@@ -386,7 +386,17 @@ export function RaidAttackerRankings({
                   onChange={(e) => setIncludeUnavailable(e.target.checked)}
                   className="rounded bg-white/10 border-white/20 text-yellow-400"
                 />
-                <span>Include Unreleased / Form-Change Only</span>
+                <span>Include Form-Change Only (Eternamax, Crowned, Ultra…)</span>
+              </label>
+
+              <label className="flex items-center gap-2 cursor-pointer hover:text-white">
+                <input
+                  type="checkbox"
+                  checked={showUnreleased}
+                  onChange={(e) => setShowUnreleased(e.target.checked)}
+                  className="rounded bg-white/10 border-white/20 text-red-400"
+                />
+                <span>Show Unreleased Pokémon</span>
               </label>
             </div>
           </div>

@@ -6,10 +6,16 @@ let _movesCache: Move[] | null = null;
 let _pokemonById: Map<string, Pokemon> | null = null;
 let _movesById: Map<string, Move> | null = null;
 
+const BUILD_VERSION = process.env.NEXT_PUBLIC_BUILD_ID || "1";
+
 async function loadJson<T>(path: string): Promise<T> {
   // `path` is relative to the site root, so it must include the base path
-  // (e.g. "/go-companion/data/processed/pokemon.json").
-  const res = await fetch(`${BASE_PATH}${path}`, { cache: "force-cache" });
+  // (e.g. "/go-companion/data/processed/pokemon.json"). Append build version
+  // and use `no-cache` so deployments never serve stale cached datasets.
+  const sep = path.includes("?") ? "&" : "?";
+  const res = await fetch(`${BASE_PATH}${path}${sep}v=${encodeURIComponent(BUILD_VERSION)}`, {
+    cache: "no-cache",
+  });
   if (!res.ok) throw new Error(`Failed to load ${path}`);
   return res.json();
 }

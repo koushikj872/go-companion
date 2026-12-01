@@ -5,7 +5,7 @@ import { Pokemon } from "@/lib/data/types";
 import { PokemonType } from "@/lib/types/game";
 import { PokemonCard } from "@/components/ui/PokemonCard";
 import { PokedexFilterBar } from "@/components/ui/PokedexFilterBar";
-import { BASE_PATH } from "@/lib/base-path";
+import { getAllPokemon } from "@/lib/data/loaders";
 
 /**
  * Client-side Pokédex browser.
@@ -40,11 +40,7 @@ export function PokedexBrowser() {
     setReady(true);
 
     let cancelled = false;
-    fetch(`${BASE_PATH}/data/processed/pokemon.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json();
-      })
+    getAllPokemon()
       .then((data: Pokemon[]) => {
         if (!cancelled) setPokemon(data);
       })
