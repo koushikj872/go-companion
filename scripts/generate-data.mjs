@@ -1942,6 +1942,27 @@ async function main() {
     const MAX_MOVE_POWER = { 1: 250, 2: 300, 3: 350 };
     const GMAX_MOVE_POWER = { 1: 350, 2: 400, 3: 450 };
 
+    // Special Max Attackers: Crowned Zacian, Crowned Zamazenta, Eternatus
+    // These use signature Max Moves only, NOT generic type-based Max Moves from fast moves.
+    // Without this, they appear under wrong types (e.g. Zacian in Flying from Air Slash,
+    // Eternatus in Poison from Poison Jab).
+    const isSpecialMaxAttacker =
+      fid.includes("zacian_crowned_sword") ||
+      fid.includes("zamazenta_crowned_shield") ||
+      fid === "eternatus" ||
+      fid === "eternatus-eternatus_eternamax";
+
+    if (isSpecialMaxAttacker) {
+      return {
+        maxAttackMoveId,
+        maxAttackType,
+        ...(fid === "eternatus" || fid === "eternatus-eternatus_eternamax"
+          ? { gmaxMovePower: GMAX_MOVE_POWER, maxMovePower: null }
+          : { maxMovePower: MAX_MOVE_POWER, gmaxMovePower: null }),
+        availableMaxMoveIds: [maxAttackMoveId], // Only signature move
+      };
+    }
+
     if (gmaxMoveObj) {
       // Gigantamax: species-specific G-Max Move only, NO generic type-based Max Moves
       return {

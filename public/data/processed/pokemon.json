@@ -167654,9 +167654,7 @@
       },
       "gmaxMovePower": null,
       "availableMaxMoveIds": [
-        "VN_BM_060",
-        "VN_BM_018",
-        "VN_BM_010"
+        "VN_BM_060"
       ]
     }
   },
@@ -167847,9 +167845,7 @@
       },
       "gmaxMovePower": null,
       "availableMaxMoveIds": [
-        "VN_BM_061",
-        "VN_BM_018",
-        "VN_BM_007"
+        "VN_BM_061"
       ]
     }
   },
@@ -168035,16 +168031,14 @@
     "maxBattleData": {
       "maxAttackMoveId": "VN_BM_062",
       "maxAttackType": "dragon",
-      "maxMovePower": {
-        "1": 250,
-        "2": 300,
-        "3": 350
+      "gmaxMovePower": {
+        "1": 350,
+        "2": 400,
+        "3": 450
       },
-      "gmaxMovePower": null,
+      "maxMovePower": null,
       "availableMaxMoveIds": [
-        "VN_BM_062",
-        "VN_BM_012",
-        "VN_BM_008"
+        "VN_BM_062"
       ]
     }
   },
