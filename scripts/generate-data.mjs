@@ -2099,10 +2099,8 @@ async function main() {
   // but G-Max Melmetal is NOT released in Pokémon GO.
   const UNRELEASED_FORMS = new Set([
     "melmetal-gmax",
-    // Gen 9 starters - unreleased in Pokémon GO as of Nov 2026
-    "sprigatito", "floragato", "meowscarada",
-    "fuecoco", "crocalor", "skeledirge",
-    "quaxly", "quaxwell", "quaquaval",
+    // Dynamax Toxel - Toxel base is released but Dynamax form is NOT in Pokemon GO
+    "toxel-dynamax",
     // G-Max forms NOT yet released in Pokémon GO (per Bulbapedia availability)
     // Released G-Max: venusaur, charizard, blastoise, gengar, toxtricity, lapras, kingler,
     //   snorlax, machamp, rillaboom, cinderace, inteleon, grimmsnarl, garbodor, duraludon,
