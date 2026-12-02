@@ -5,189 +5,270 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm1.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 637,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Charmander",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm4.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 560,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Squirtle",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm7.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 540,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Chikorita",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm152.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 534,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Cyndaquil",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm155.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 560,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Totodile",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm158.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 646,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Treecko",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm252.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 601,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Torchic",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm255.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 624,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Mudkip",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm258.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 644,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Turtwig",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm387.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 678,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Chimchar",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm390.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 547,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Piplup",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm393.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 614,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Snivy",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm495.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 485,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Tepig",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm498.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 618,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Oshawott",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm501.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 597,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Chespin",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm650.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 626,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Fennekin",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm653.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 587,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Froakie",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm656.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 567,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Rowlet",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm722.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 604,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Litten",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm725.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 591,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Popplio",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm728.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 645,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Grookey",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm810.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 620,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Scorbunny",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm813.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 627,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Sobble",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm816.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 627,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Sprigatito",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm906.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 579,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Fuecoco",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm909.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 644,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Quaxly",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm912.icon.png",
       "hatch_distance": 1,
-      "rarity_tier": 4
+      "rarity_tier": 8,
+      "max_cp": 614,
+      "is_regional": false,
+      "is_gift": false
     }
   ],
   "2 km Eggs": [
@@ -196,49 +277,70 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm239.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 689,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Magby",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm240.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 756,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Azurill",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm298.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 208,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Yamper",
       "shiny_available": false,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm835.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 450,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Swablu",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm333.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 470,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Vulpix",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 504,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Larvesta",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm636.icon.png",
       "hatch_distance": 2,
-      "rarity_tier": 5
+      "rarity_tier": 10,
+      "max_cp": 855,
+      "is_regional": false,
+      "is_gift": false
     }
   ],
   "5 km Eggs": [
@@ -247,49 +349,70 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fMALE.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 1396,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Indeedee (Female)",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm876.fFEMALE.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 1370,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Snom",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm872.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 302,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Munchlax",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm446.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 1081,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Flittle",
       "shiny_available": false,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm955.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 401,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Lickitung",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm108.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 806,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Larvesta",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm636.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 5
+      "rarity_tier": 10,
+      "max_cp": 855,
+      "is_regional": false,
+      "is_gift": false
     }
   ],
   "5 km Eggs (Adventure Sync Rewards)": [
@@ -298,21 +421,30 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 0
+      "rarity_tier": null,
+      "max_cp": 281,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Happiny",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm440.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 0
+      "rarity_tier": null,
+      "max_cp": 212,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Maschiff",
       "shiny_available": false,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm942.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": 0
+      "rarity_tier": null,
+      "max_cp": 799,
+      "is_regional": false,
+      "is_gift": false
     }
   ],
   "7 km Eggs (From Friend Gifts)": [
@@ -321,49 +453,70 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm52.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 591,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Galarian Zigzagoon",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm263.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 290,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Galarian Darumaka",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm554.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 823,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Galarian Stunfisk",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm618.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 1235,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Galarian Corsola",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm222.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 855,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Alolan Geodude",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm74.fALOLA.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 739,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Alolan Diglett",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm50.fALOLA.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 389,
+      "is_regional": false,
+      "is_gift": true
     }
   ],
   "7 km Eggs (From Route Gift)": [
@@ -372,35 +525,50 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm222.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 855,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Galarian Slowpoke",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm79.fGALARIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 700,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Hisuian Sneasel",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm215.fHISUIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 1172,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Hisuian Growlithe",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm58.fHISUIAN.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 755,
+      "is_regional": false,
+      "is_gift": true
     },
     {
       "name": "Basculin (White Striped)",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm550.fWHITE_STRIPED.icon.png",
       "hatch_distance": 7,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 1194,
+      "is_regional": false,
+      "is_gift": true
     }
   ],
   "10 km Eggs": [
@@ -409,42 +577,60 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm935.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 418,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Tinkatink",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm957.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 491,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Honedge",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm679.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 794,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Dratini",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm147.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 574,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Goomy",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm704.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 557,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Larvesta",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm636.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 5
+      "rarity_tier": 10,
+      "max_cp": 855,
+      "is_regional": false,
+      "is_gift": false
     }
   ],
   "10 km Eggs (Adventure Sync Rewards)": [
@@ -453,21 +639,30 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm443.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 0
+      "rarity_tier": null,
+      "max_cp": 635,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Drampa",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm780.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 0
+      "rarity_tier": null,
+      "max_cp": 1665,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Frigibax",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": 0
+      "rarity_tier": null,
+      "max_cp": 712,
+      "is_regional": false,
+      "is_gift": false
     }
   ],
   "12 km Eggs": [
@@ -476,42 +671,60 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm551.icon.png",
       "hatch_distance": 12,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 592,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Vullaby",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm629.icon.png",
       "hatch_distance": 12,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 726,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Shroodle",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm944.icon.png",
       "hatch_distance": 12,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 531,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Pancham",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm674.icon.png",
       "hatch_distance": 12,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 850,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Salandit",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm757.icon.png",
       "hatch_distance": 12,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 641,
+      "is_regional": false,
+      "is_gift": false
     },
     {
       "name": "Varoom",
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm965.icon.png",
       "hatch_distance": 12,
-      "rarity_tier": 1
+      "rarity_tier": 2,
+      "max_cp": 650,
+      "is_regional": false,
+      "is_gift": false
     }
   ]
 }

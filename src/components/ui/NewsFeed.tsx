@@ -16,6 +16,9 @@ const NEWS_PRIORITY_CATEGORIES = new Set([
   "Event",
   "Research",
   "Timed Research",
+  "Max Battles",
+  "Raid Day",
+  "Choose Your Path",
 ]);
 
 function formatDate(ms: number | null): string {

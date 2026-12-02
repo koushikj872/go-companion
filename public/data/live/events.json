@@ -1,1278 +1,1809 @@
-{
-  "Max Battles": [
-    {
-      "title": "Max Battle Day",
-      "article_url": "https://leekduck.com/events/max-battle-day-december-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Max Battles",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2026-12-05T14:00:00",
-      "end_time": "2026-12-05T17:00:00",
-      "description": "The Max Battle Day event will take place on December 5, 2026 from 2 pm to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "Max Battle Day",
-      "article_url": "https://leekduck.com/events/max-battle-day-january-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Max Battles",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-01-23T14:00:00",
-      "end_time": "2027-01-23T17:00:00",
-      "description": "The Max Battle Day event will take place on January 23, 2027 from 2 pm to 5 pm. Stay tuned for more details."
-    }
-  ],
-  "Community Day": [
-    {
-      "title": "December Community Day 2026",
-      "article_url": "https://leekduck.com/events/december-communityday2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-12-december-communityday2026/december-2026-community-day.jpg",
-      "category": "Community Day",
-      "details": {
-        "bonuses": [
-          "1-hour Lures*",
-          "1/2 Hatch Distance when Eggs are placed into Incubators during the event period",
-          "2x Catch Candy",
-          "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
-          "2x Stardust for catching Pokémon",
-          "2x XP for catching Pokémon",
-          "3-hour Incense**",
-          "Increased Spawns",
-          "Trades made will require 50% less Stardust*",
-          "Up to two Special Trades can be made per day*"
-        ],
-        "features": [
-          {
-            "name": "Bisharp",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_625_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Kingambit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm983.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Pawniard",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png",
-            "shiny_available": false
-          }
-        ],
-        "spawns": [
-          {
-            "name": "Alolan Vulpix",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Deino",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Frigibax",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Gible",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Grookey",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Lechonk",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Nickit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Pawniard",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Piplup",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Scorbunny",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Sobble",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Tinkatink",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Vulpix",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Zorua",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png",
-            "shiny_available": true
-          }
-        ],
-        "shiny": [
-          {
-            "name": "Alolan Ninetales",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_038_61_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Alolan Vulpix",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Arctibax",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm997.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Baxcalibur",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm998.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Bisharp",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_625_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Cinderace",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm815.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Deino",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Drizzile",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm817.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Empoleon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_395_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Frigibax",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Gabite",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_444_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Garchomp",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_445_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Gible",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Grookey",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Hydreigon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_635_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Inteleon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm818.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Kingambit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm983.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Lechonk",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Nickit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Ninetales",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_038_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Oinkologne",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm916.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Pawniard",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Piplup",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Prinplup",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_394_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Raboot",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm814.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Rillaboom",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm812.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Scorbunny",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Sobble",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Thievul",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm828.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Thwackey",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm811.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Tinkatink",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Tinkaton",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm959.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Tinkatuff",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm958.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Vulpix",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00_shiny.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Zoroark",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm571.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Zorua",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.s.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Zweilous",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_634_00_shiny.png",
-            "shiny_available": true
-          }
-        ],
-        "moves": [
-          {
-            "name": "Alolan Ninetales",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_038_61.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Alolan Vulpix",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Arctibax",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm997.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Baxcalibur",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm998.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Bisharp",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_625_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Cinderace",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm815.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Deino",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Drizzile",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm817.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Empoleon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_395_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Frigibax",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Gabite",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_444_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Garchomp",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_445_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Gible",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Grookey",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Hydreigon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_635_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Inteleon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm818.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Kingambit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm983.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Lechonk",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Nickit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Ninetales",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_038_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Oinkologne",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm916.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Pawniard",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Piplup",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Prinplup",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_394_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Raboot",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm814.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Rillaboom",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm812.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Scorbunny",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Sobble",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Thievul",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm828.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Thwackey",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm811.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Tinkatink",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Tinkaton",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm959.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Tinkatuff",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm958.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Vulpix",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Zoroark",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm571.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Zorua",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Zweilous",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_634_00.png",
-            "shiny_available": false
-          }
-        ]
-      },
-      "is_local_time": true,
-      "start_time": "2026-12-12T14:00:00",
-      "end_time": "2026-12-13T17:00:00",
-      "description": "Pokémon from Community Days in 2026 return for an end of the year celebration!\nThe year is nearly behind us, which means it’s time to reflect on all the fun everyone had during this year’s Community Days. If you missed any, now’s your chance to catch up!\nThe last Community Day of 2026 will take place over two days— Saturday, December 12, 2026, and Sunday, December 13, 2026, from 2:00 p.m. to 5:00 p.m. local time.\nNote: The only difference between Day 1 and Day 2 are the Pokémon appearing more frequently in the wild."
-    },
-    {
-      "title": "January Community Day Classic",
-      "article_url": "https://leekduck.com/events/january-communitydayclassic2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
-      "category": "Community Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-01-02T14:00:00",
-      "end_time": "2027-01-02T17:00:00",
-      "description": "The January Community Day Classic event will take place on January 2, 2027 from 2 pm to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "January Community Day",
-      "article_url": "https://leekduck.com/events/january-communityday2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
-      "category": "Community Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-01-16T14:00:00",
-      "end_time": "2027-01-16T17:00:00",
-      "description": "The January Community Day event will take place on January 16, 2027 from 2 pm to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "February Community Day",
-      "article_url": "https://leekduck.com/events/february-communityday2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
-      "category": "Community Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-02-06T14:00:00",
-      "end_time": "2027-02-06T17:00:00",
-      "description": "The February Community Day event will take place on February 6, 2027 from 2 pm to 5 pm. Stay tuned for more details."
-    }
-  ],
-  "Event": [
-    {
-      "title": "Minior Showers: Geminids 2026",
-      "article_url": "https://leekduck.com/events/minior-showers-geminids-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
-      "category": "Event",
-      "details": {
-        "bonuses": [
-          "Increased Stardust for catching Minior",
-          "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
-        ],
-        "features": [
-          {
-            "name": "Minior (Blue Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_011_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Green Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_010_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Indigo Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_012_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Orange Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_008_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Red Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_007_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Violet Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_013_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Yellow Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_009_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ],
-        "spawns": [
-          {
-            "name": "Minior (Meteor Form)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ]
-      },
-      "is_local_time": true,
-      "start_time": "2026-12-11T17:00:00",
-      "end_time": "2026-12-16T23:59:00",
-      "description": "Explore by starlight during the Geminids meteor shower for a chance to encounter Minior in Pokémon GO!\nThis Minior Shower runs from December 11, 2026 at 5:00 p.m. to December 16, 2026 at 11:59 p.m. local time."
-    },
-    {
-      "title": "Hatch Day",
-      "article_url": "https://leekduck.com/events/hatch-day-december-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Event",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2026-12-26T11:00:00",
-      "end_time": "2026-12-26T17:00:00",
-      "description": "The Hatch Day event will take place on December 26, 2026 from 11 am to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "Minior Showers: Eta Aquariids 2027",
-      "article_url": "https://leekduck.com/events/minior-showers-eta-aquariids-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
-      "category": "Event",
-      "details": {
-        "bonuses": [
-          "Increased Stardust for catching Minior",
-          "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
-        ],
-        "features": [
-          {
-            "name": "Minior (Blue Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_011_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Green Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_010_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Indigo Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_012_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Orange Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_008_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Red Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_007_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Violet Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_013_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Yellow Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_009_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ],
-        "spawns": [
-          {
-            "name": "Minior (Meteor Form)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ]
-      },
-      "is_local_time": true,
-      "start_time": "2027-05-03T17:00:00",
-      "end_time": "2027-05-08T23:59:00",
-      "description": "Explore by starlight during the Eta Aquariids meteor shower for a chance to encounter Minior in Pokémon GO!\nThis Minior Shower runs from May 3, 2027 at 5:00 p.m. to May 8, 2027 at 11:59 p.m. local time."
-    },
-    {
-      "title": "Minior Showers: Southern Delta Aquariids 2027",
-      "article_url": "https://leekduck.com/events/minior-showers-southern-delta-aquariids-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
-      "category": "Event",
-      "details": {
-        "bonuses": [
-          "Increased Stardust for catching Minior",
-          "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
-        ],
-        "features": [
-          {
-            "name": "Minior (Blue Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_011_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Green Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_010_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Indigo Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_012_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Orange Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_008_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Red Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_007_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Violet Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_013_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Yellow Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_009_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ],
-        "spawns": [
-          {
-            "name": "Minior (Meteor Form)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ]
-      },
-      "is_local_time": true,
-      "start_time": "2027-07-28T17:00:00",
-      "end_time": "2027-08-02T23:59:00",
-      "description": "Explore by starlight during the Southern Delta Aquariids meteor shower for a chance to encounter Minior in Pokémon GO!\nThis Minior Shower runs from July 28, 2027 at 5:00 p.m. to August 2, 2027 at 11:59 p.m. local time."
-    },
-    {
-      "title": "Minior Showers: Perseids 2027",
-      "article_url": "https://leekduck.com/events/minior-showers-perseids-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
-      "category": "Event",
-      "details": {
-        "bonuses": [
-          "Increased Stardust for catching Minior",
-          "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day"
-        ],
-        "features": [
-          {
-            "name": "Minior (Blue Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_011_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Green Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_010_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Indigo Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_012_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Orange Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_008_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Red Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_007_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Violet Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_013_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Minior (Yellow Core)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_009_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ],
-        "spawns": [
-          {
-            "name": "Minior (Meteor Form)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/poke_capture_0774_000_uk_n_00000000_f_n.png",
-            "shiny_available": false
-          }
-        ]
-      },
-      "is_local_time": true,
-      "start_time": "2027-08-10T17:00:00",
-      "end_time": "2027-08-15T23:59:00",
-      "description": "Explore by starlight during the Perseids meteor shower for a chance to encounter Minior in Pokémon GO!\nThis Minior Shower runs from August 10, 2027 at 5:00 p.m. to August 15, 2027 at 11:59 p.m. local time."
-    }
-  ],
-  "Raid Battles": [
-    {
-      "title": "Shadow Tornadus (Incarnate Forme) in Shadow Raids",
-      "article_url": "https://leekduck.com/events/shadow-tornadus-incarnate-forme-in-shadow-raids-november-16-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/tornadus.jpg",
-      "category": "Raid Battles",
-      "details": {
-        "raids": [
+[
+  {
+    "eventID": "shadow-tornadus-incarnate-forme-in-shadow-raids-november-16-2026",
+    "name": "Shadow Tornadus (Incarnate Forme) in Shadow Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/shadow-tornadus-incarnate-forme-in-shadow-raids-november-16-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/tornadus.jpg",
+    "start": "2026-11-16T06:00:00.000",
+    "end": "2026-12-01T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
           {
             "name": "Tornadus (Incarnate)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_641_11.png",
-            "shiny_available": false
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_641_11.png",
+            "canBeShiny": false
           }
-        ]
+        ],
+        "shinies": []
       },
-      "is_local_time": true,
-      "start_time": "2026-11-16T06:00:00",
-      "end_time": "2026-12-01T22:00:00",
-      "description": "Shadow Tornadus (Incarnate Forme) will appear in five-star Shadow Raids every weekend from November 16, 2026 to December 1, 2026."
-    },
-    {
-      "title": "Deoxys (Normal, Defense, Attack, and Speed Formes) in 5-star Raid Battles",
-      "article_url": "https://leekduck.com/events/deoxys-normal-defense-attack-speed-formes-in-5-star-raid-battles-november-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/deoxys-all-formes.jpg",
-      "category": "Raid Battles",
-      "details": {
-        "raids": [
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "deoxys-normal-defense-attack-speed-formes-in-5-star-raid-battles-november-2026",
+    "name": "Deoxys (Normal, Defense, Attack, and Speed Formes) in 5-star Raid Battles",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/deoxys-normal-defense-attack-speed-formes-in-5-star-raid-battles-november-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/deoxys-all-formes.jpg",
+    "start": "2026-11-25T06:00:00.000",
+    "end": "2026-12-01T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
           {
-            "name": "Deoxys (Attack)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_12.png",
-            "shiny_available": true
+            "name": "Deoxys (Normal)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_11.png",
+            "canBeShiny": true
           },
           {
             "name": "Deoxys (Defense)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_13.png",
-            "shiny_available": true
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_13.png",
+            "canBeShiny": true
           },
           {
-            "name": "Deoxys (Normal)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_11.png",
-            "shiny_available": true
+            "name": "Deoxys (Attack)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_12.png",
+            "canBeShiny": true
           },
           {
             "name": "Deoxys (Speed)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_14.png",
-            "shiny_available": true
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_14.png",
+            "canBeShiny": true
           }
         ],
-        "shiny": [
+        "shinies": [
           {
-            "name": "Deoxys (Attack)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_12_shiny.png",
-            "shiny_available": true
+            "name": "Deoxys (Normal)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_11_shiny.png"
           },
           {
             "name": "Deoxys (Defense)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_13_shiny.png",
-            "shiny_available": true
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_13_shiny.png"
           },
           {
-            "name": "Deoxys (Normal)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_11_shiny.png",
-            "shiny_available": true
+            "name": "Deoxys (Attack)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_12_shiny.png"
           },
           {
             "name": "Deoxys (Speed)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_14_shiny.png",
-            "shiny_available": true
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_386_14_shiny.png"
           }
         ]
       },
-      "is_local_time": true,
-      "start_time": "2026-11-25T06:00:00",
-      "end_time": "2026-12-01T22:00:00",
-      "description": "Deoxys (Normal), Deoxys (Defense), Deoxys (Attack), and Deoxys (Speed) will be in five-star raid battles from November 25, 2026 to December 1, 2026.\nRaid bosses change at 6:00 a.m. local time.\nThere will also be a Raid Hour featuring Deoxys (Normal, Defense, Attack, and Speed Formes) from 6:00 p.m. to 7:00 p.m. local time on November 25."
-    },
-    {
-      "title": "Mega Metagross in Mega Raids",
-      "article_url": "https://leekduck.com/events/mega-metagross-in-mega-raids-november-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
-      "category": "Raid Battles",
-      "details": {
-        "raids": [
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "mega-metagross-in-mega-raids-november-2026",
+    "name": "Mega Metagross in Mega Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/mega-metagross-in-mega-raids-november-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+    "start": "2026-11-25T06:00:00.000",
+    "end": "2026-12-01T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
           {
             "name": "Mega Metagross",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm376.fMEGA.icon.png",
-            "shiny_available": true
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm376.fMEGA.icon.png",
+            "canBeShiny": true
           }
         ],
-        "shiny": [
-          {
-            "name": "Mega Metagross",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm376.fMEGA.s.icon.png",
-            "shiny_available": true
-          },
+        "shinies": [
           {
             "name": "Metagross",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_376_00_shiny.png",
-            "shiny_available": true
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_376_00_shiny.png"
+          },
+          {
+            "name": "Mega Metagross",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm376.fMEGA.s.icon.png"
           }
         ]
       },
-      "is_local_time": true,
-      "start_time": "2026-11-25T06:00:00",
-      "end_time": "2026-12-01T22:00:00",
-      "description": "Mega Metagross will be in Mega Raids from November 25, 2026 at 6 am to December 1, 2026 at 10 pm local time.\nRaid bosses change at 6:00 a.m. local time."
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
     }
-  ],
-  "GO Battle League": [
-    {
-      "title": "Master League and Mega Catch Cup: Great League Edition | Twilight Trails",
-      "article_url": "https://leekduck.com/events/gbl-twilight-trails_master-league_mega-catch-cup-great-league-edition/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg",
-      "category": "GO Battle League",
-      "details": {},
-      "is_local_time": false,
-      "start_time": 1795554000,
-      "end_time": 1796158800,
-      "description": "The Master League and Mega Catch Cup: Great League Edition will run from November 24, 2026, at 1:00 p.m. to December 1, 2026, at 1:00 p.m. PT.\nTrainers will also receive 4× Stardust from win rewards (this does not include end-of-set rewards).\n- All Pokémon are eligible.\n- Pokémon must be at or below 1,500 CP to enter.\n- Mega-Evolved Pokémon are allowed.\n- Only Pokémon caught during the Twilight Trails Season are eligible.*\n- Mythical Pokémon are not eligible.\n*Pokémon must be caught between September 8, 2026, at 1:00 p.m. and December 1, 2026, at 1:00 p.m. PST."
+  },
+  {
+    "eventID": "raidhour20261202",
+    "name": "Regidrago Raid Hour",
+    "eventType": "raid-hour",
+    "heading": "Raid Hour",
+    "link": "https://leekduck.com/events/raidhour20261202/",
+    "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+    "start": "2026-12-02T18:00:00.000",
+    "end": "2026-12-02T19:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
     }
-  ],
-  "Raid Day": [
-    {
-      "title": "Raid Day",
-      "article_url": "https://leekduck.com/events/raid-day-december-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Raid Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2026-12-19T14:00:00",
-      "end_time": "2026-12-19T17:00:00",
-      "description": "The Raid Day event will take place on December 19, 2026 from 2 pm to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "Super Mega Raid Day",
-      "article_url": "https://leekduck.com/events/super-mega-raid-day-january-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Raid Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-01-09T14:00:00",
-      "end_time": "2027-01-09T17:00:00",
-      "description": "The Super Mega Raid Day event will take place on January 9, 2027 from 2 pm to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "Super Mega Raid Day",
-      "article_url": "https://leekduck.com/events/super-mega-raid-day-january-30-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Raid Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-01-30T14:00:00",
-      "end_time": "2027-01-30T17:00:00",
-      "description": "The Super Mega Raid Day event will take place on January 30, 2027 from 2 pm to 5 pm. Stay tuned for more details."
-    },
-    {
-      "title": "Raid Day",
-      "article_url": "https://leekduck.com/events/raid-day-february-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Raid Day",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-02-13T14:00:00",
-      "end_time": "2027-02-13T17:00:00",
-      "description": "The Raid Day event will take place on February 13, 2027 from 2 pm to 5 pm. Stay tuned for more details."
+  },
+  {
+    "eventID": "pokemonspotlighthour2026-12-03",
+    "name": "Wimpod Spotlight Hour",
+    "eventType": "pokemon-spotlight-hour",
+    "heading": "Pokémon Spotlight Hour",
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-03/",
+    "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
+    "start": "2026-12-03T18:00:00.000",
+    "end": "2026-12-03T19:00:00.000",
+    "extraData": {
+      "spotlight": {
+        "name": "Wimpod",
+        "canBeShiny": true,
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm767.icon.png",
+        "bonus": "2× Transfer Candy",
+        "list": [
+          {
+            "name": "Wimpod",
+            "canBeShiny": true,
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm767.icon.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
     }
-  ],
-  "Season": [
-    {
-      "title": "Twilight Trails",
-      "article_url": "https://leekduck.com/events/season-24-twilight-trails/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-09-08-season-24-twilight-trails/season-24-twilight-trails.jpg",
-      "category": "Season",
-      "details": {
-        "bonuses": [
-          "2× Daily Adventure Incense duration",
-          "Increased XP and Stardust from hatching Eggs",
-          "Increased limits on opening Gifts, receiving Gifts from PokéStop and Gym Photo Discs, and storing Gifts",
-          "One additional Candy for trading Pokémon",
-          "One guaranteed Candy XL when trading Pokémon for Trainers level 31 and above"
+  },
+  {
+    "eventID": "gigantamax-inteleon-max-battle-day-2026",
+    "name": "Gigantamax Inteleon Max Battle Day",
+    "eventType": "max-battles",
+    "heading": "Max Battles",
+    "link": "https://leekduck.com/events/gigantamax-inteleon-max-battle-day-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/gigantamax-inteleon-max-battle-day.jpg",
+    "start": "2026-12-05T14:00:00.000",
+    "end": "2026-12-05T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "tropical-paradise-2026",
+    "name": "Tropical Paradise",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/tropical-paradise-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/tropical-paradise-2026.jpg",
+    "start": "2026-12-01T10:00:00.000",
+    "end": "2026-12-07T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "max-mondays-2026-12-07",
+    "name": "Dynamax Deino during Max Monday",
+    "eventType": "max-mondays",
+    "heading": "Max Mondays",
+    "link": "https://leekduck.com/events/max-mondays-2026-12-07/",
+    "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
+    "start": "2026-12-07T06:00:00.000",
+    "end": "2026-12-07T21:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1",
+    "name": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2026-12-01T13:00:00.000-0800",
+    "end": "2026-12-08T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "mega-slowbro-in-mega-raids-december-2026",
+    "name": "Mega Slowbro in Mega Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/mega-slowbro-in-mega-raids-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+    "start": "2026-12-02T06:00:00.000",
+    "end": "2026-12-08T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Mega Slowbro",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_080_51.png",
+            "canBeShiny": true
+          }
         ],
-        "features": [
+        "shinies": [
           {
-            "name": "Azelf",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_482_00.png",
-            "shiny_available": true
+            "name": "Slowbro",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_080_00_shiny.png"
           },
           {
-            "name": "Mabosstiff",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm943.icon.png",
-            "shiny_available": false
-          },
+            "name": "Mega Slowbro",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_080_51_shiny.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "regidrago-in-5-star-raid-battles-december-2026",
+    "name": "Regidrago in 5-star Raid Battles",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/regidrago-in-5-star-raid-battles-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/regidrago.jpg",
+    "start": "2026-12-02T06:00:00.000",
+    "end": "2026-12-08T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
           {
-            "name": "Maschiff",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/Maschiff.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Mesprit",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_481_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Rhyhorn",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_111_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Sizzlipede",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pm850.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Sneasel",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_215_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Uxie",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop_dmax/pokemon_icon_480_00.png",
-            "shiny_available": true
+            "name": "Regidrago",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.icon.png",
+            "canBeShiny": true
           }
         ],
-        "eggs": [
+        "shinies": [
           {
-            "name": "Azurill",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_298_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Bagon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_371_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Budew",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_406_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Drampa",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm780.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Dratini",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_147_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Druddigon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_621_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Elekid",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_239_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Fidough",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm926.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Galarian Corsola",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm222.fGALARIAN.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Galarian Meowth",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_052_31.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Galarian Slowpoke",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_079_31.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Galarian Stunfisk",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_618_31.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Galarian Zigzagoon",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_263_31.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Hisuian Sneasel",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm215.fHISUIAN.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Honedge",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_679_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Impidimp",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm859.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Indeedee (Female)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm876.fFEMALE.icon.png?v2",
-            "shiny_available": true
-          },
-          {
-            "name": "Indeedee (Male)",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm876.fMALE.icon.png?v2",
-            "shiny_available": true
-          },
-          {
-            "name": "Larvesta",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm636.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Magby",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_240_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Maschiff",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/Maschiff.png",
-            "shiny_available": false
-          },
-          {
-            "name": "Mime Jr.",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_439_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Munchlax",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_446_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Sableye",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_302_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Sizzlipede",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm850.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Snom",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm872.icon.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Tyrogue",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_236_00.png",
-            "shiny_available": true
+            "name": "Regidrago",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.s.icon.png"
           }
         ]
       },
-      "is_local_time": true,
-      "start_time": "2026-09-08T10:00:00",
-      "end_time": "2026-12-01T10:00:00",
-      "description": "Welcome to Pokémon GO: Twilight Trails!\nIn Pokémon GO, Seasons are periods of time that feature new events, Pokémon debuts, and surprises that all follow a certain theme. As the Seasons change, you may find different Pokémon appearing in your area and hatching from Eggs. Make sure to explore during each in-game Season to collect and train as many different Pokémon as you can! You’ll also enjoy special bonuses as you do."
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
     }
-  ],
-  "GO Pass": [
-    {
-      "title": "GO Pass: November",
-      "article_url": "https://leekduck.com/events/go-pass-november-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-11-03-go-pass-november-2026/go-pass-november-2026.jpg",
-      "category": "GO Pass",
-      "details": {
+  },
+  {
+    "eventID": "raidhour20261209",
+    "name": "Unannounced Raid Hour",
+    "eventType": "raid-hour",
+    "heading": "Raid Hour",
+    "link": "https://leekduck.com/events/raidhour20261209/",
+    "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+    "start": "2026-12-09T18:00:00.000",
+    "end": "2026-12-09T19:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemonspotlighthour2026-12-10",
+    "name": "Starly Spotlight Hour",
+    "eventType": "pokemon-spotlight-hour",
+    "heading": "Pokémon Spotlight Hour",
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-10/",
+    "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
+    "start": "2026-12-10T18:00:00.000",
+    "end": "2026-12-10T19:00:00.000",
+    "extraData": {
+      "spotlight": {
+        "name": "Starly",
+        "canBeShiny": true,
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png",
+        "bonus": "2× Catch Stardust",
+        "list": [
+          {
+            "name": "Starly",
+            "canBeShiny": true,
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_396_00.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "december-communityday2026",
+    "name": "December Community Day 2026",
+    "eventType": "community-day",
+    "heading": "Community Day",
+    "link": "https://leekduck.com/events/december-communityday2026/",
+    "image": "https://cdn.leekduck.com/assets/img/december-2026-community-day.jpg",
+    "start": "2026-12-12T14:00:00.000",
+    "end": "2026-12-13T17:00:00.000",
+    "extraData": {
+      "communityday": {
+        "spawns": [
+          {
+            "name": "Vulpix",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00.png"
+          },
+          {
+            "name": "Alolan Vulpix",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61.png"
+          },
+          {
+            "name": "Grookey",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.icon.png"
+          },
+          {
+            "name": "Scorbunny",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.icon.png"
+          },
+          {
+            "name": "Lechonk",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.icon.png"
+          },
+          {
+            "name": "Tinkatink",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.icon.png"
+          },
+          {
+            "name": "Piplup",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00.png"
+          },
+          {
+            "name": "Zorua",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.icon.png"
+          },
+          {
+            "name": "Pawniard",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00.png"
+          },
+          {
+            "name": "Sobble",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.icon.png"
+          },
+          {
+            "name": "Nickit",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.icon.png"
+          },
+          {
+            "name": "Frigibax",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.icon.png"
+          },
+          {
+            "name": "Gible",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00.png"
+          },
+          {
+            "name": "Deino",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00.png"
+          }
+        ],
         "bonuses": [
-          "2× Daily Adventure Incense duration",
-          "Hold 10 more Gifts in your Item Bag",
-          "Hold up to 20 more Gifts in your Item Bag",
-          "Increased XP and Stardust from hatching Eggs",
-          "One additional Candy for trading Pokémon",
-          "Open up to 40 Gifts per day",
-          "Open up to 50 Gifts per day",
-          "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs",
-          "Receive up to 150 Gifts per day from spinning PokéStop and Gym Photo Discs",
-          "Trainers level 31 and above will receive one guaranteed Candy XL when trading Pokémon"
-        ]
+          {
+            "text": "Increased Spawns",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/wildgrass.png"
+          },
+          {
+            "text": "2x XP for catching Pokémon",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/xp.png"
+          },
+          {
+            "text": "2x Stardust for catching Pokémon",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/stardust2x.png"
+          },
+          {
+            "text": "1/2 Hatch Distance when Eggs are placed into Incubators during the event period",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/eggdistance.png"
+          },
+          {
+            "text": "2x Catch Candy",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/candy.png"
+          },
+          {
+            "text": "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/candyxl.png"
+          },
+          {
+            "text": "3-hour Incense**",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/incense.png"
+          },
+          {
+            "text": "1-hour Lures*",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/lure.png"
+          },
+          {
+            "text": "Up to two Special Trades can be made per day*",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/trade.png"
+          },
+          {
+            "text": "Trades made will require 50% less Stardust*",
+            "image": "https://cdn.leekduck.com/assets/img/events/bonuses/stardust2x.png"
+          }
+        ],
+        "bonusDisclaimers": [
+          "* While most bonuses are only active on December 12 and 13 from 2:00 p.m. to 5:00 p.m. local time, these bonuses will be active from Saturday, December 12, at 9:00 a.m. to Sunday, December 13, at 9:00 p.m. local time.",
+          "** The three-hour Incense bonus excludes Daily Adventure Incense."
+        ],
+        "shinies": [
+          {
+            "name": "Vulpix",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_00_shiny.png"
+          },
+          {
+            "name": "Ninetales",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_038_00_shiny.png"
+          },
+          {
+            "name": "Alolan Vulpix",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_037_61_shiny.png"
+          },
+          {
+            "name": "Alolan Ninetales",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_038_61_shiny.png"
+          },
+          {
+            "name": "Grookey",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm810.s.icon.png"
+          },
+          {
+            "name": "Thwackey",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm811.s.icon.png"
+          },
+          {
+            "name": "Rillaboom",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm812.s.icon.png"
+          },
+          {
+            "name": "Scorbunny",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm813.s.icon.png"
+          },
+          {
+            "name": "Raboot",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm814.s.icon.png"
+          },
+          {
+            "name": "Cinderace",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm815.s.icon.png"
+          },
+          {
+            "name": "Lechonk",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm915.s.icon.png"
+          },
+          {
+            "name": "Oinkologne",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm916.s.icon.png"
+          },
+          {
+            "name": "Oinkologne",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm916.fFEMALE.s.icon.png"
+          },
+          {
+            "name": "Tinkatink",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm957.s.icon.png"
+          },
+          {
+            "name": "Tinkatuff",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm958.s.icon.png"
+          },
+          {
+            "name": "Tinkaton",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm959.s.icon.png"
+          },
+          {
+            "name": "Piplup",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_393_00_shiny.png"
+          },
+          {
+            "name": "Prinplup",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_394_00_shiny.png"
+          },
+          {
+            "name": "Empoleon",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_395_00_shiny.png"
+          },
+          {
+            "name": "Zorua",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm570.s.icon.png"
+          },
+          {
+            "name": "Zoroark",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm571.s.icon.png"
+          },
+          {
+            "name": "Pawniard",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_624_00_shiny.png"
+          },
+          {
+            "name": "Bisharp",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_625_00_shiny.png"
+          },
+          {
+            "name": "Kingambit",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm983.s.icon.png"
+          },
+          {
+            "name": "Sobble",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm816.s.icon.png"
+          },
+          {
+            "name": "Drizzile",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm817.s.icon.png"
+          },
+          {
+            "name": "Inteleon",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm818.s.icon.png"
+          },
+          {
+            "name": "Nickit",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm827.s.icon.png"
+          },
+          {
+            "name": "Thievul",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm828.s.icon.png"
+          },
+          {
+            "name": "Frigibax",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm996.s.icon.png"
+          },
+          {
+            "name": "Arctibax",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm997.s.icon.png"
+          },
+          {
+            "name": "Baxcalibur",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm998.s.icon.png"
+          },
+          {
+            "name": "Gible",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_443_00_shiny.png"
+          },
+          {
+            "name": "Gabite",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_444_00_shiny.png"
+          },
+          {
+            "name": "Garchomp",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_445_00_shiny.png"
+          },
+          {
+            "name": "Deino",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_633_00_shiny.png"
+          },
+          {
+            "name": "Zweilous",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_634_00_shiny.png"
+          },
+          {
+            "name": "Hydreigon",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_635_00_shiny.png"
+          }
+        ],
+        "specialresearch": []
       },
-      "is_local_time": true,
-      "start_time": "2026-11-03T10:00:00",
-      "end_time": "2026-12-01T10:00:00",
-      "description": "Earn PokéCoins and encounter Groudon in GO Pass: November!\nThe GO Pass and GO Pass Deluxe for November will be available from November 3, 2026 at 10:00 am to December 1, 2026 at 10:00 am local time."
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": true
+      }
     }
-  ],
-  "Timed Research": [
-    {
-      "title": "Pokémon GO and Duolingo Timed Research",
-      "article_url": "https://leekduck.com/events/duolingo-timed-research-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-11-17-duolingo-timed-research-2026/duolingo-timed-research-2026.jpg",
-      "category": "Timed Research",
-      "details": {
-        "research": [
+  },
+  {
+    "eventID": "pokemon-champions-celebration-event-2026",
+    "name": "Pokémon Champions Celebration Event 2026",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/pokemon-champions-celebration-event-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/pokemon-champions-celebration-event-2026.jpg",
+    "start": "2026-12-08T10:00:00.000",
+    "end": "2026-12-14T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "max-mondays-2026-12-14",
+    "name": "Dynamax Eevee during Max Monday",
+    "eventType": "max-mondays",
+    "heading": "Max Mondays",
+    "link": "https://leekduck.com/events/max-mondays-2026-12-14/",
+    "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
+    "start": "2026-12-14T06:00:00.000",
+    "end": "2026-12-14T21:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition",
+    "name": "Great League: Mega Edition and Mountain Cup: Great League Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2026-12-08T13:00:00.000-0800",
+    "end": "2026-12-15T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "mega-gengar-in-mega-raids-december-2026",
+    "name": "Mega Gengar in Mega Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/mega-gengar-in-mega-raids-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+    "start": "2026-12-09T06:00:00.000",
+    "end": "2026-12-15T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
           {
-            "name": "Chatot",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_441_00.png",
-            "shiny_available": true
+            "name": "Mega Gengar",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_094_51.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Gengar",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_094_00_shiny.png"
           },
           {
-            "name": "Lucario",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_448_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Meowth",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_052_00.png",
-            "shiny_available": true
-          },
-          {
-            "name": "Pikachu",
-            "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_025_00.png",
-            "shiny_available": true
+            "name": "Mega Gengar",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_094_51_shiny.png"
           }
         ]
       },
-      "is_local_time": true,
-      "start_time": "2026-11-17T10:00:00",
-      "end_time": "2026-12-31T23:59:00",
-      "description": "Pokémon GO and Duolingo are teaming up! Do at least one Duolingo lesson a day for seven days to earn an offer code for Timed Research in Pokémon GO. Complete the research to earn XP, Stardust, and encounters with Pikachu, Meowth, Chatot, and Lucario that have a Special Background.\nDuo’s Pokémon Party, the limited-time Duolingo quest, starts on Tuesday, November 17, 2026, at 10:00 a.m. JST (Monday, November 16, at 5:00 p.m. PST)."
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
     }
-  ],
-  "Research": [
-    {
-      "title": "adidas × Pokémon Timed Research",
-      "article_url": "https://leekduck.com/events/pokemon-x-adidas-2026/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/pokemon-x-adidas-2026.jpg",
-      "category": "Research",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2026-09-25T10:00:00",
-      "end_time": "2027-01-15T20:00:00",
-      "description": "Celebrate the adidas × Pokémon collection with Timed Research at participating adidas and retail stores worldwide!\nResearch is available starting September 25, 2026, at 10:00 a.m. local time, through January 15, 2027, at 8:00 p.m. local time."
+  },
+  {
+    "eventID": "pokemon-champions-celebration-5-star-raid-battles-december-2026",
+    "name": "Pokémon Champions Celebration 5-star Raid Battles",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/pokemon-champions-celebration-5-star-raid-battles-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2026-12-09T06:00:00.000",
+    "end": "2026-12-15T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Latias",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_380_00.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Latios",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_381_00.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Heatran",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_485_00.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Cobalion",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_638_00.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Terrakion",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_639_00.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Virizion",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_640_00.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Regieleki",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm894.icon.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Regidrago",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.icon.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Latias",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_380_00_shiny.png"
+          },
+          {
+            "name": "Latios",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_381_00_shiny.png"
+          },
+          {
+            "name": "Heatran",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_485_00_shiny.png"
+          },
+          {
+            "name": "Cobalion",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_638_00_shiny.png"
+          },
+          {
+            "name": "Terrakion",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_639_00_shiny.png"
+          },
+          {
+            "name": "Virizion",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_640_00_shiny.png"
+          },
+          {
+            "name": "Regieleki",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm894.s.icon.png"
+          },
+          {
+            "name": "Regidrago",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.s.icon.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
     }
-  ],
-  "Pokémon GO Tour": [
-    {
-      "title": "Pokémon GO Tour: Alola - Kaohsiung 2027",
-      "article_url": "https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Pokémon GO Tour",
-      "details": {},
-      "is_local_time": false,
-      "start_time": 1802966400,
-      "end_time": 1803225599,
-      "description": "Pokémon GO Tour returns in February 2027 to celebrate the Alola region from Pokémon Sun, Pokémon Moon, Pokémon Ultra Sun, and Pokémon Ultra Moon.\nDates: February 19–21, 2027 Location: Kaohsiung, Taiwan Event hours: To be announced\nJoin fellow Trainers for a real-world Pokémon GO Tour event with special in-person gameplay.\nTickets for the in-person experiences and the global in-game event will be available next Season, along with more event details. Stay tuned!\nRead the official announcement."
-    },
-    {
-      "title": "Pokémon GO Tour: Alola - Los Angeles 2027",
-      "article_url": "https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Pokémon GO Tour",
-      "details": {},
-      "is_local_time": false,
-      "start_time": 1803024000,
-      "end_time": 1803283199,
-      "description": "Pokémon GO Tour returns in February 2027 to celebrate the Alola region from Pokémon Sun, Pokémon Moon, Pokémon Ultra Sun, and Pokémon Ultra Moon.\nDates: February 19–21, 2027 Location: Los Angeles, California Event hours: To be announced\nJoin fellow Trainers for a real-world Pokémon GO Tour event with special in-person gameplay.\nTickets for the in-person experiences and the global in-game event will be available next Season, along with more event details. Stay tuned!\nRead the official announcement."
-    },
-    {
-      "title": "Pokémon GO Tour: Alola - Global 2027",
-      "article_url": "https://leekduck.com/events/pokemon-go-tour-alola-global-2027/",
-      "banner_url": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
-      "category": "Pokémon GO Tour",
-      "details": {},
-      "is_local_time": true,
-      "start_time": "2027-02-27T00:00:00",
-      "end_time": "2027-02-28T23:59:59",
-      "description": "Pokémon GO Tour returns in February 2027 to celebrate the Alola region from Pokémon Sun, Pokémon Moon, Pokémon Ultra Sun, and Pokémon Ultra Moon.\nDates: February 27–28, 2027 Location: Worldwide Event hours: To be announced\nTrainers around the world can join the global finale of Pokémon GO Tour 2027.\nTickets for the in-person experiences and the global in-game event will be available next Season, along with more event details. Stay tuned!\nRead the official announcement."
+  },
+  {
+    "eventID": "raidhour20261216",
+    "name": "Ho-Oh Raid Hour",
+    "eventType": "raid-hour",
+    "heading": "Raid Hour",
+    "link": "https://leekduck.com/events/raidhour20261216/",
+    "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+    "start": "2026-12-16T18:00:00.000",
+    "end": "2026-12-16T19:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
     }
-  ]
-}
+  },
+  {
+    "eventID": "minior-showers-geminids-2026",
+    "name": "Minior Showers: Geminids 2026",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/minior-showers-geminids-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
+    "start": "2026-12-11T17:00:00.000",
+    "end": "2026-12-16T23:59:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemonspotlighthour2026-12-17",
+    "name": "Bergmite Spotlight Hour",
+    "eventType": "pokemon-spotlight-hour",
+    "heading": "Pokémon Spotlight Hour",
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-17/",
+    "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
+    "start": "2026-12-17T18:00:00.000",
+    "end": "2026-12-17T19:00:00.000",
+    "extraData": {
+      "spotlight": {
+        "name": "Bergmite",
+        "canBeShiny": true,
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm712.icon.png",
+        "bonus": "2× Evolution XP",
+        "list": [
+          {
+            "name": "Bergmite",
+            "canBeShiny": true,
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm712.icon.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "clone-special-raid-day-2026",
+    "name": "Clone Special Raid Day",
+    "eventType": "raid-day",
+    "heading": "Raid Day",
+    "link": "https://leekduck.com/events/clone-special-raid-day-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-12-19-clone-special-raid-day-2026/clone-special-raid-day-2026.jpg",
+    "start": "2026-12-19T00:00:00.000",
+    "end": "2026-12-19T23:59:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "choose-your-path-daydream-destinations-2026-12-15",
+    "name": "Choose Your Path: Daydream Destinations (December 15, 2026)",
+    "eventType": "choose-your-path",
+    "heading": "Choose Your Path",
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2026-12-15/",
+    "image": "https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg",
+    "start": "2026-12-15T10:00:00.000",
+    "end": "2026-12-21T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "max-mondays-2026-12-21",
+    "name": "Dynamax Alolan Sandshrew during Max Monday",
+    "eventType": "max-mondays",
+    "heading": "Max Mondays",
+    "link": "https://leekduck.com/events/max-mondays-2026-12-21/",
+    "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
+    "start": "2026-12-21T06:00:00.000",
+    "end": "2026-12-21T21:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition",
+    "name": "Ultra League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition/",
+    "image": "https://cdn.leekduck.com/assets/img/events/go-battle-league-ultra-league-machamp-swampert.jpg",
+    "start": "2026-12-15T13:00:00.000-0800",
+    "end": "2026-12-22T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "ho-oh-in-5-star-raid-battles-december-2026",
+    "name": "Ho-Oh in 5-star Raid Battles",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/ho-oh-in-5-star-raid-battles-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/hooh.jpg",
+    "start": "2026-12-16T06:00:00.000",
+    "end": "2026-12-22T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Ho-Oh",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_250_00.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Ho-Oh",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_250_00_shiny.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "mega-skarmory-in-mega-raids-december-2026",
+    "name": "Mega Skarmory in Mega Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/mega-skarmory-in-mega-raids-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+    "start": "2026-12-16T06:00:00.000",
+    "end": "2026-12-22T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Mega Skarmory",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/Mega%20Skarmory.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Skarmory",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_227_00_shiny.png"
+          },
+          {
+            "name": "Mega Skarmory",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/Shiny%20Mega%20Skarmory.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "raidhour20261223",
+    "name": "Lugia Raid Hour",
+    "eventType": "raid-hour",
+    "heading": "Raid Hour",
+    "link": "https://leekduck.com/events/raidhour20261223/",
+    "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+    "start": "2026-12-23T18:00:00.000",
+    "end": "2026-12-23T19:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemonspotlighthour2026-12-24",
+    "name": "Delibird Spotlight Hour",
+    "eventType": "pokemon-spotlight-hour",
+    "heading": "Pokémon Spotlight Hour",
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-24/",
+    "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
+    "start": "2026-12-24T18:00:00.000",
+    "end": "2026-12-24T19:00:00.000",
+    "extraData": {
+      "spotlight": {
+        "name": "Delibird",
+        "canBeShiny": true,
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_225_00.png",
+        "bonus": "2× Catch XP",
+        "list": [
+          {
+            "name": "Delibird",
+            "canBeShiny": true,
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_225_00.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "hatch-day-december-2026",
+    "name": "Hatch Day",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/hatch-day-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2026-12-26T11:00:00.000",
+    "end": "2026-12-26T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "winter-holiday-2026",
+    "name": "Winter Holiday 2026",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/winter-holiday-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2026-12-22T10:00:00.000",
+    "end": "2026-12-28T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "max-mondays-2026-12-28",
+    "name": "Dynamax Magikarp during Max Monday",
+    "eventType": "max-mondays",
+    "heading": "Max Mondays",
+    "link": "https://leekduck.com/events/max-mondays-2026-12-28/",
+    "image": "https://cdn.leekduck.com/assets/img/events/max-battles-kanto.jpg",
+    "start": "2026-12-28T06:00:00.000",
+    "end": "2026-12-28T21:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition",
+    "name": "Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg",
+    "start": "2026-12-22T13:00:00.000-0800",
+    "end": "2026-12-29T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "lugia-in-5-star-raid-battles-december-2026",
+    "name": "Lugia in 5-star Raid Battles",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/lugia-in-5-star-raid-battles-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/lugia-raids.jpg",
+    "start": "2026-12-23T06:00:00.000",
+    "end": "2026-12-29T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Lugia",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_249_00.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Lugia",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_249_00_shiny.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "mega-glalie-in-mega-raids-december-2026",
+    "name": "Mega Glalie in Mega Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+    "start": "2026-12-23T06:00:00.000",
+    "end": "2026-12-29T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Mega Glalie",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm362.fMEGA.icon.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Glalie",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_362_00_shiny.png"
+          },
+          {
+            "name": "Mega Glalie",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm362.fMEGA.s.icon.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "raidhour20261230",
+    "name": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
+    "eventType": "raid-hour",
+    "heading": "Raid Hour",
+    "link": "https://leekduck.com/events/raidhour20261230/",
+    "image": "https://cdn.leekduck.com/assets/img/events/raidhour.jpg",
+    "start": "2026-12-30T18:00:00.000",
+    "end": "2026-12-30T19:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemonspotlighthour2026-12-31",
+    "name": "Plusle and Minun Spotlight Hour",
+    "eventType": "pokemon-spotlight-hour",
+    "heading": "Pokémon Spotlight Hour",
+    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/",
+    "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
+    "start": "2026-12-31T18:00:00.000",
+    "end": "2026-12-31T19:00:00.000",
+    "extraData": {
+      "spotlight": {
+        "name": "Plusle",
+        "canBeShiny": true,
+        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_311_00.png",
+        "bonus": "2× Catch Candy",
+        "list": [
+          {
+            "name": "Plusle",
+            "canBeShiny": true,
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_311_00.png"
+          },
+          {
+            "name": "Minun",
+            "canBeShiny": true,
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_312_00.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "duolingo-timed-research-2026",
+    "name": "Pokémon GO and Duolingo Timed Research",
+    "eventType": "timed-research",
+    "heading": "Timed Research",
+    "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/duolingo-timed-research-2026.jpg",
+    "start": "2026-11-17T10:00:00.000",
+    "end": "2026-12-31T23:59:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "january-communitydayclassic2027",
+    "name": "January Community Day Classic",
+    "eventType": "community-day",
+    "heading": "Community Day",
+    "link": "https://leekduck.com/events/january-communitydayclassic2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
+    "start": "2027-01-02T14:00:00.000",
+    "end": "2027-01-02T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "new-years-2027",
+    "name": "New Year's 2027",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/new-years-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2026-12-29T10:00:00.000",
+    "end": "2027-01-04T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "go-pass-december-2026",
+    "name": "GO Pass: December",
+    "eventType": "go-pass",
+    "heading": "GO Pass",
+    "link": "https://leekduck.com/events/go-pass-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/go-pass-december-2026.jpg",
+    "start": "2026-12-01T10:00:00.000",
+    "end": "2027-01-05T10:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2",
+    "name": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2026-12-29T13:00:00.000-0800",
+    "end": "2027-01-05T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "shadow-dialga-in-shadow-raids-december-2026",
+    "name": "Shadow Dialga in Shadow Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/shadow-dialga-in-shadow-raids-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/dialgaraids.jpg",
+    "start": "2026-12-02T06:00:00.000",
+    "end": "2027-01-05T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Dialga",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_483_00.png",
+            "canBeShiny": false
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Dialga",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_483_00_shiny.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "mega-falinks-in-mega-raids-december-2026",
+    "name": "Mega Falinks in Mega Raids",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/mega-default.jpg",
+    "start": "2026-12-30T06:00:00.000",
+    "end": "2027-01-05T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Mega Falinks",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm870.fMEGA.icon.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Falinks",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm870.s.icon.png"
+          },
+          {
+            "name": "Mega Falinks",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm870.fMEGA.s.icon.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026",
+    "name": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
+    "eventType": "raid-battles",
+    "heading": "Raid Battles",
+    "link": "https://leekduck.com/events/tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/tornadus-thundurus-landorus-go-tour.jpg",
+    "start": "2026-12-30T06:00:00.000",
+    "end": "2027-01-05T22:00:00.000",
+    "extraData": {
+      "raidbattles": {
+        "bosses": [
+          {
+            "name": "Tornadus (Therian)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_641_12.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Thundurus (Therian)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_642_12.png",
+            "canBeShiny": true
+          },
+          {
+            "name": "Landorus (Therian)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_645_12.png",
+            "canBeShiny": true
+          }
+        ],
+        "shinies": [
+          {
+            "name": "Tornadus (Therian)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_641_12_shiny.png"
+          },
+          {
+            "name": "Thundurus (Therian)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_642_12_shiny.png"
+          },
+          {
+            "name": "Landorus (Therian)",
+            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_645_12_shiny.png"
+          }
+        ]
+      },
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "super-mega-raid-day-january-2027",
+    "name": "Super Mega Raid Day",
+    "eventType": "raid-day",
+    "heading": "Raid Day",
+    "link": "https://leekduck.com/events/super-mega-raid-day-january-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-01-09T14:00:00.000",
+    "end": "2027-01-09T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition",
+    "name": "Great League: Mega Edition and Fighting Cup: Great League Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2027-01-05T13:00:00.000-0800",
+    "end": "2027-01-12T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemon-x-adidas-2026",
+    "name": "adidas × Pokémon Timed Research",
+    "eventType": "research",
+    "heading": "Research",
+    "link": "https://leekduck.com/events/pokemon-x-adidas-2026/",
+    "image": "https://cdn.leekduck.com/assets/img/events/pokemon-x-adidas-2026.jpg",
+    "start": "2026-09-25T10:00:00.000",
+    "end": "2027-01-15T20:00:00.000",
+    "extraData": {
+      "promocodes": [
+        "ADIDASxPOKEMON"
+      ],
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "january-communityday2027",
+    "name": "January Community Day",
+    "eventType": "community-day",
+    "heading": "Community Day",
+    "link": "https://leekduck.com/events/january-communityday2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
+    "start": "2027-01-16T14:00:00.000",
+    "end": "2027-01-16T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "choose-your-path-daydream-destinations-2027-01-12",
+    "name": "Choose Your Path: Daydream Destinations (January 12, 2027)",
+    "eventType": "choose-your-path",
+    "heading": "Choose Your Path",
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-12/",
+    "image": "https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg",
+    "start": "2027-01-12T10:00:00.000",
+    "end": "2027-01-18T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition",
+    "name": "Ultra League: Mega Edition and Jungle Cup: Great League Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition/",
+    "image": "https://cdn.leekduck.com/assets/img/events/go-battle-league-ultra-league-machamp-swampert.jpg",
+    "start": "2027-01-12T13:00:00.000-0800",
+    "end": "2027-01-19T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "max-battle-day-january-2027",
+    "name": "Max Battle Day",
+    "eventType": "max-battles",
+    "heading": "Max Battles",
+    "link": "https://leekduck.com/events/max-battle-day-january-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-01-23T14:00:00.000",
+    "end": "2027-01-23T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_master-league-mega-edition_master-league",
+    "name": "Master League: Mega Edition and Master League | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_master-league/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg",
+    "start": "2027-01-19T13:00:00.000-0800",
+    "end": "2027-01-26T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "super-mega-raid-day-january-30-2027",
+    "name": "Super Mega Raid Day",
+    "eventType": "raid-day",
+    "heading": "Raid Day",
+    "link": "https://leekduck.com/events/super-mega-raid-day-january-30-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-01-30T14:00:00.000",
+    "end": "2027-01-30T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "choose-your-path-daydream-destinations-2027-01-26",
+    "name": "Choose Your Path: Daydream Destinations (January 26, 2027)",
+    "eventType": "choose-your-path",
+    "heading": "Choose Your Path",
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-01-26/",
+    "image": "https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg",
+    "start": "2027-01-26T10:00:00.000",
+    "end": "2027-02-01T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3",
+    "name": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2027-01-26T13:00:00.000-0800",
+    "end": "2027-02-02T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "february-communityday2027",
+    "name": "February Community Day",
+    "eventType": "community-day",
+    "heading": "Community Day",
+    "link": "https://leekduck.com/events/february-communityday2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/cd-default.jpg",
+    "start": "2027-02-06T14:00:00.000",
+    "end": "2027-02-06T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_master-league",
+    "name": "Great League: Mega Edition and Master League | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_master-league/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2027-02-02T13:00:00.000-0800",
+    "end": "2027-02-09T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "raid-day-february-2027",
+    "name": "Raid Day",
+    "eventType": "raid-day",
+    "heading": "Raid Day",
+    "link": "https://leekduck.com/events/raid-day-february-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-02-13T14:00:00.000",
+    "end": "2027-02-13T17:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup",
+    "name": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup/",
+    "image": "https://cdn.leekduck.com/assets/img/events/go-battle-league-ultra-league-machamp-swampert.jpg",
+    "start": "2027-02-09T13:00:00.000-0800",
+    "end": "2027-02-16T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemon-go-tour-alola-kaohsiung-2027",
+    "name": "Pokémon GO Tour: Alola - Kaohsiung 2027",
+    "eventType": "pokemon-go-tour",
+    "heading": "Pokémon GO Tour",
+    "link": "https://leekduck.com/events/pokemon-go-tour-alola-kaohsiung-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-02-19T00:00:00.000+0800",
+    "end": "2027-02-21T23:59:59.000+0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "choose-your-path-daydream-destinations-2027-02-16",
+    "name": "Choose Your Path: Daydream Destinations (February 16, 2027)",
+    "eventType": "choose-your-path",
+    "heading": "Choose Your Path",
+    "link": "https://leekduck.com/events/choose-your-path-daydream-destinations-2027-02-16/",
+    "image": "https://cdn.leekduck.com/assets/img/events/choose-your-path-daydream-destinations-2026.jpg",
+    "start": "2027-02-16T10:00:00.000",
+    "end": "2027-02-21T20:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemon-go-tour-alola-los-angeles-2027",
+    "name": "Pokémon GO Tour: Alola - Los Angeles 2027",
+    "eventType": "pokemon-go-tour",
+    "heading": "Pokémon GO Tour",
+    "link": "https://leekduck.com/events/pokemon-go-tour-alola-los-angeles-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-02-19T00:00:00.000-0800",
+    "end": "2027-02-21T23:59:59.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup",
+    "name": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattleleague-master-key.jpg",
+    "start": "2027-02-16T13:00:00.000-0800",
+    "end": "2027-02-23T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "pokemon-go-tour-alola-global-2027",
+    "name": "Pokémon GO Tour: Alola - Global 2027",
+    "eventType": "pokemon-go-tour",
+    "heading": "Pokémon GO Tour",
+    "link": "https://leekduck.com/events/pokemon-go-tour-alola-global-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/events-default-img.jpg",
+    "start": "2027-02-27T00:00:00.000",
+    "end": "2027-02-28T23:59:59.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "season-25-daydream-destinations",
+    "name": "Daydream Destinations",
+    "eventType": "season",
+    "heading": "Season",
+    "link": "https://leekduck.com/events/season-25-daydream-destinations/",
+    "image": "https://cdn.leekduck.com/assets/img/season-25-daydream-destinations.jpg",
+    "start": "2026-12-01T10:00:00.000",
+    "end": "2027-03-01T10:00:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition",
+    "name": "Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition | Daydream Destinations",
+    "eventType": "go-battle-league",
+    "heading": "GO Battle League",
+    "link": "https://leekduck.com/events/gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition/",
+    "image": "https://cdn.leekduck.com/assets/img/events/gobattle-greatleague-key.jpg",
+    "start": "2027-02-23T13:00:00.000-0800",
+    "end": "2027-03-02T13:00:00.000-0800",
+    "extraData": {
+      "generic": {
+        "hasSpawns": false,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "minior-showers-eta-aquariids-2027",
+    "name": "Minior Showers: Eta Aquariids 2027",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/minior-showers-eta-aquariids-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
+    "start": "2027-05-03T17:00:00.000",
+    "end": "2027-05-08T23:59:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "minior-showers-southern-delta-aquariids-2027",
+    "name": "Minior Showers: Southern Delta Aquariids 2027",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/minior-showers-southern-delta-aquariids-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
+    "start": "2027-07-28T17:00:00.000",
+    "end": "2027-08-02T23:59:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  },
+  {
+    "eventID": "minior-showers-perseids-2027",
+    "name": "Minior Showers: Perseids 2027",
+    "eventType": "event",
+    "heading": "Event",
+    "link": "https://leekduck.com/events/minior-showers-perseids-2027/",
+    "image": "https://cdn.leekduck.com/assets/img/events/minior-showers-2026.jpg",
+    "start": "2027-08-10T17:00:00.000",
+    "end": "2027-08-15T23:59:00.000",
+    "extraData": {
+      "generic": {
+        "hasSpawns": true,
+        "hasFieldResearchTasks": false
+      }
+    }
+  }
+]

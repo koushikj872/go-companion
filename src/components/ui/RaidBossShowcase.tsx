@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { fetchLiveRaidBosses, LiveRaidBoss } from "@/lib/data/live";
+import { fetchLiveRaidSchedule, LiveRaidBoss, LiveRaidRotation } from "@/lib/data/live";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { cn } from "@/lib/utils";
 
@@ -15,18 +15,29 @@ const TIER_BADGES: Record<number, string> = {
   1: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
 };
 
+function formatRotationEnd(endMs: number | null): string | null {
+  if (!endMs) return null;
+  return new Date(endMs).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+  });
+}
+
 export function RaidBossShowcase() {
   const [bosses, setBosses] = useState<LiveRaidBoss[]>([]);
+  const [rotations, setRotations] = useState<LiveRaidRotation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedTier, setSelectedTier] = useState<string>("all");
+  const [shadowFilter, setShadowFilter] = useState<"all" | "regular" | "shadow">("all");
 
   useEffect(() => {
     let cancelled = false;
-    fetchLiveRaidBosses()
-      .then((list) => {
+    fetchLiveRaidSchedule()
+      .then((data) => {
         if (!cancelled) {
-          setBosses(list);
+          setBosses(data.bosses);
+          setRotations(data.rotations);
           setError(null);
         }
       })
@@ -53,12 +64,16 @@ export function RaidBossShowcase() {
   }, [bosses]);
 
   const sortedBosses = useMemo(() => {
-    const filtered =
-      selectedTier === "all"
-        ? bosses
-        : bosses.filter((b) => b.tierGroup === selectedTier);
-    return [...filtered].sort((a, b) => b.tier - a.tier || a.name.localeCompare(b.name));
-  }, [bosses, selectedTier]);
+    const filtered = bosses.filter((b) => {
+      if (selectedTier !== "all" && b.tierGroup !== selectedTier) return false;
+      if (shadowFilter === "regular" && b.isShadow) return false;
+      if (shadowFilter === "shadow" && !b.isShadow) return false;
+      return true;
+    });
+    return [...filtered].sort(
+      (a, b) => Number(a.isShadow) - Number(b.isShadow) || b.tier - a.tier || a.name.localeCompare(b.name)
+    );
+  }, [bosses, selectedTier, shadowFilter]);
 
   if (loading) {
     return (
@@ -88,7 +103,7 @@ export function RaidBossShowcase() {
             <p className="text-xs text-gray-400 mt-1">
               Catch CPs shown at Level 20 (normal) and Level 25 (Weather Boosted) • Data from{" "}
               <a
-                href="https://leekduck.com/boss/"
+                href="https://leekduck.com/raid-bosses/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-rose-400 hover:underline font-medium"
@@ -96,43 +111,91 @@ export function RaidBossShowcase() {
                 LeekDuck
               </a>
             </p>
+            {rotations.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {rotations.map((rot) => {
+                  const endLabel = formatRotationEnd(rot.endTime);
+                  return (
+                    <span
+                      key={`${rot.type}-${rot.slug}`}
+                      className={cn(
+                        "text-[11px] font-medium px-2 py-0.5 rounded border",
+                        rot.type === "shadow"
+                          ? "bg-violet-500/15 text-violet-300 border-violet-400/30"
+                          : "bg-sky-500/15 text-sky-300 border-sky-400/30"
+                      )}
+                    >
+                      {rot.type === "shadow" ? "Shadow: " : "Regular: "}
+                      {rot.title}
+                      {endLabel ? ` (ends ${endLabel})` : ""}
+                    </span>
+                  );
+                })}
+              </div>
+            )}
           </div>
           <Link href="/db/best/raid-attackers" className="btn-secondary text-xs shrink-0">
             View Best Raid Counters →
           </Link>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
-          <button
-            type="button"
-            onClick={() => setSelectedTier("all")}
-            className={cn(
-              "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
-              selectedTier === "all"
-                ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
-                : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
-            )}
-          >
-            All Tiers ({bosses.length})
-          </button>
-          {tierGroups.map(([group]) => {
-            const count = bosses.filter((b) => b.tierGroup === group).length;
-            return (
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
+          <div className="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelectedTier("all")}
+              className={cn(
+                "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
+                selectedTier === "all"
+                  ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
+                  : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+              )}
+            >
+              All Tiers ({bosses.length})
+            </button>
+            {tierGroups.map(([group]) => {
+              const count = bosses.filter((b) => b.tierGroup === group).length;
+              return (
+                <button
+                  key={group}
+                  type="button"
+                  onClick={() => setSelectedTier((cur) => (cur === group ? "all" : group))}
+                  className={cn(
+                    "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
+                    selectedTier === group
+                      ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
+                      : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+                  )}
+                >
+                  {group} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex gap-1">
+            {(
+              [
+                { key: "all", label: "All Types" },
+                { key: "regular", label: "Regular" },
+                { key: "shadow", label: "Shadow" },
+              ] as const
+            ).map((opt) => (
               <button
-                key={group}
+                key={opt.key}
                 type="button"
-                onClick={() => setSelectedTier((cur) => (cur === group ? "all" : group))}
+                onClick={() => setShadowFilter(opt.key)}
                 className={cn(
-                  "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
-                  selectedTier === group
-                    ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
-                    : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+                  "px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer",
+                  shadowFilter === opt.key
+                    ? "bg-violet-500/20 text-violet-300 border-violet-400/40"
+                    : "bg-white/5 text-gray-400 border-white/10 hover:bg-white/10"
                 )}
               >
-                {group} ({count})
+                {opt.label}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
 
