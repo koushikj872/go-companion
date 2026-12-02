@@ -638,7 +638,8 @@
       "SLUDGE_BOMB",
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "SLUDGE"
+      "SLUDGE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -845,7 +846,8 @@
       "SLUDGE_BOMB",
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "SLUDGE"
+      "SLUDGE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -1035,7 +1037,8 @@
       "SLUDGE_BOMB",
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "SLUDGE"
+      "SLUDGE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -1184,7 +1187,8 @@
       "SLUDGE_BOMB",
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "SLUDGE"
+      "SLUDGE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -1316,7 +1320,8 @@
       "SLUDGE_BOMB",
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "SLUDGE"
+      "SLUDGE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -1760,7 +1765,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
     "fastMoveIds": [
       "EMBER_FAST",
-      "FIRE_FANG_FAST"
+      "FIRE_FANG_FAST",
+      "SCRATCH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_PUNCH",
@@ -1866,7 +1872,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
     "fastMoveIds": [
       "EMBER_FAST",
-      "FIRE_FANG_FAST"
+      "FIRE_FANG_FAST",
+      "SCRATCH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -1961,7 +1968,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/5.png",
     "fastMoveIds": [
       "EMBER_FAST",
-      "FIRE_FANG_FAST"
+      "FIRE_FANG_FAST",
+      "SCRATCH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_PUNCH",
@@ -2067,13 +2075,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
     "fastMoveIds": [
       "FIRE_SPIN_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "EMBER_FAST",
+      "WING_ATTACK_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
       "DRAGON_CLAW",
       "OVERHEAT",
-      "AIR_CUTTER"
+      "AIR_CUTTER",
+      "BLAST_BURN",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST",
@@ -2304,13 +2317,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10034.png",
     "fastMoveIds": [
       "FIRE_SPIN_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "EMBER_FAST",
+      "WING_ATTACK_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
       "DRAGON_CLAW",
       "OVERHEAT",
-      "AIR_CUTTER"
+      "AIR_CUTTER",
+      "BLAST_BURN",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST",
@@ -2516,13 +2534,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10035.png",
     "fastMoveIds": [
       "FIRE_SPIN_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "EMBER_FAST",
+      "WING_ATTACK_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
       "DRAGON_CLAW",
       "OVERHEAT",
-      "AIR_CUTTER"
+      "AIR_CUTTER",
+      "BLAST_BURN",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST",
@@ -2734,13 +2757,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10196.png",
     "fastMoveIds": [
       "FIRE_SPIN_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "EMBER_FAST",
+      "WING_ATTACK_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
       "DRAGON_CLAW",
       "OVERHEAT",
-      "AIR_CUTTER"
+      "AIR_CUTTER",
+      "BLAST_BURN",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST",
@@ -2910,14 +2938,19 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
     "fastMoveIds": [
       "FIRE_SPIN_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "EMBER_FAST",
+      "WING_ATTACK_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "FIRE_BLAST",
       "DRAGON_CLAW",
       "OVERHEAT",
-      "AIR_CUTTER"
+      "AIR_CUTTER",
+      "BLAST_BURN",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST",
@@ -3071,13 +3104,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png",
     "fastMoveIds": [
       "FIRE_SPIN_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "EMBER_FAST",
+      "WING_ATTACK_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
       "DRAGON_CLAW",
       "OVERHEAT",
-      "AIR_CUTTER"
+      "AIR_CUTTER",
+      "BLAST_BURN",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST",
@@ -3515,7 +3553,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
     "fastMoveIds": [
       "WATER_GUN_FAST",
-      "BITE_FAST"
+      "BITE_FAST",
+      "WATERFALL_FAST"
     ],
     "chargedMoveIds": [
       "AQUA_JET",
@@ -3607,7 +3646,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
     "fastMoveIds": [
       "WATER_GUN_FAST",
-      "BITE_FAST"
+      "BITE_FAST",
+      "WATERFALL_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -3688,7 +3728,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/8.png",
     "fastMoveIds": [
       "WATER_GUN_FAST",
-      "BITE_FAST"
+      "BITE_FAST",
+      "WATERFALL_FAST"
     ],
     "chargedMoveIds": [
       "AQUA_JET",
@@ -3786,7 +3827,8 @@
       "FLASH_CANNON",
       "ICE_BEAM",
       "HYDRO_PUMP",
-      "SKULL_BASH"
+      "SKULL_BASH",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -3987,7 +4029,8 @@
       "FLASH_CANNON",
       "ICE_BEAM",
       "HYDRO_PUMP",
-      "SKULL_BASH"
+      "SKULL_BASH",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -4169,7 +4212,8 @@
       "FLASH_CANNON",
       "ICE_BEAM",
       "HYDRO_PUMP",
-      "SKULL_BASH"
+      "SKULL_BASH",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -4310,7 +4354,8 @@
       "FLASH_CANNON",
       "ICE_BEAM",
       "HYDRO_PUMP",
-      "SKULL_BASH"
+      "SKULL_BASH",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -4434,7 +4479,8 @@
       "FLASH_CANNON",
       "ICE_BEAM",
       "HYDRO_PUMP",
-      "SKULL_BASH"
+      "SKULL_BASH",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -5089,7 +5135,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "BUG_BUZZ",
@@ -5195,7 +5242,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10198.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "BUG_BUZZ",
@@ -5301,7 +5349,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -5392,7 +5441,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/12.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "BUG_BUZZ",
@@ -5859,13 +5909,15 @@
     "fastMoveIds": [
       "INFESTATION_FAST",
       "POISON_JAB_FAST",
-      "POISON_STING_FAST"
+      "POISON_STING_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "SLUDGE_BOMB",
       "AERIAL_ACE",
       "X_SCISSOR",
-      "FELL_STINGER"
+      "FELL_STINGER",
+      "DRILL_RUN"
     ],
     "eliteFastMoveIds": [
       "BUG_BITE_FAST"
@@ -6013,7 +6065,8 @@
     "fastMoveIds": [
       "INFESTATION_FAST",
       "POISON_JAB_FAST",
-      "POISON_STING_FAST"
+      "POISON_STING_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "SLUDGE_BOMB",
@@ -6021,6 +6074,7 @@
       "X_SCISSOR",
       "FELL_STINGER",
       "FELL_STINGER_PLUS",
+      "DRILL_RUN",
       "BEEDRILL_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [
@@ -6152,7 +6206,7 @@
         "name": "Fell Stinger +",
         "type": "bug",
         "basePower": 140,
-        "combatPower": 140,
+        "combatPower": 40,
         "energyDelta": -100,
         "durationMs": 2000,
         "damageWindowStartMs": 1600,
@@ -6194,14 +6248,16 @@
     "fastMoveIds": [
       "INFESTATION_FAST",
       "POISON_JAB_FAST",
-      "POISON_STING_FAST"
+      "POISON_STING_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "SLUDGE_BOMB",
       "AERIAL_ACE",
       "X_SCISSOR",
-      "FELL_STINGER"
+      "FELL_STINGER",
+      "DRILL_RUN"
     ],
     "eliteFastMoveIds": [
       "BUG_BITE_FAST"
@@ -6608,7 +6664,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "STEEL_WING_FAST"
+      "STEEL_WING_FAST",
+      "WING_ATTACK_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "HURRICANE",
@@ -6616,7 +6674,8 @@
       "BRAVE_BIRD",
       "FEATHER_DANCE",
       "HEAT_WAVE",
-      "TWISTER"
+      "TWISTER",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [
       "WING_ATTACK_FAST",
@@ -6751,7 +6810,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10073.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "STEEL_WING_FAST"
+      "STEEL_WING_FAST",
+      "WING_ATTACK_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "HURRICANE",
@@ -6759,7 +6820,8 @@
       "BRAVE_BIRD",
       "FEATHER_DANCE",
       "HEAT_WAVE",
-      "TWISTER"
+      "TWISTER",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [
       "WING_ATTACK_FAST",
@@ -6894,7 +6956,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/18.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "STEEL_WING_FAST"
+      "STEEL_WING_FAST",
+      "WING_ATTACK_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -6903,7 +6967,8 @@
       "BRAVE_BIRD",
       "FEATHER_DANCE",
       "HEAT_WAVE",
-      "TWISTER"
+      "TWISTER",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [
       "WING_ATTACK_FAST",
@@ -7520,7 +7585,8 @@
     "chargedMoveIds": [
       "AERIAL_ACE",
       "DRILL_PECK",
-      "SKY_ATTACK"
+      "SKY_ATTACK",
+      "TWISTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -7599,7 +7665,8 @@
       "DRILL_RUN",
       "SKY_ATTACK",
       "FLY",
-      "DRILL_PECK"
+      "DRILL_PECK",
+      "TWISTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -7678,7 +7745,8 @@
     "chargedMoveIds": [
       "WRAP",
       "POISON_FANG",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "GUNK_SHOT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -7763,7 +7831,8 @@
       "FRUSTRATION",
       "WRAP",
       "POISON_FANG",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "GUNK_SHOT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -7849,7 +7918,9 @@
       "DARK_PULSE",
       "SLUDGE_WAVE",
       "GUNK_SHOT",
-      "ACID_SPRAY"
+      "ACID_SPRAY",
+      "BRUTAL_SWING",
+      "WRAP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -7932,7 +8003,9 @@
       "DARK_PULSE",
       "SLUDGE_WAVE",
       "GUNK_SHOT",
-      "ACID_SPRAY"
+      "ACID_SPRAY",
+      "BRUTAL_SWING",
+      "WRAP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -8011,12 +8084,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "QUICK_ATTACK_FAST"
+      "QUICK_ATTACK_FAST",
+      "PRESENT_FAST"
     ],
     "chargedMoveIds": [
       "DISCHARGE",
       "THUNDERBOLT",
-      "WILD_CHARGE"
+      "WILD_CHARGE",
+      "SURF",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [
       "PRESENT_FAST"
@@ -8104,12 +8180,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10199.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "QUICK_ATTACK_FAST"
+      "QUICK_ATTACK_FAST",
+      "PRESENT_FAST"
     ],
     "chargedMoveIds": [
       "DISCHARGE",
       "THUNDERBOLT",
-      "WILD_CHARGE"
+      "WILD_CHARGE",
+      "SURF",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [
       "PRESENT_FAST"
@@ -8197,12 +8276,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "QUICK_ATTACK_FAST"
+      "QUICK_ATTACK_FAST",
+      "PRESENT_FAST"
     ],
     "chargedMoveIds": [
       "DISCHARGE",
       "THUNDERBOLT",
-      "WILD_CHARGE"
+      "WILD_CHARGE",
+      "SURF",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [
       "PRESENT_FAST"
@@ -8295,7 +8377,9 @@
       "WILD_CHARGE",
       "SKULL_BASH",
       "TRAILBLAZE",
-      "SURF"
+      "SURF",
+      "VOLT_TACKLE",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -8444,6 +8528,8 @@
       "SKULL_BASH",
       "TRAILBLAZE",
       "SURF",
+      "THUNDER",
+      "VOLT_TACKLE",
       "RAICHU_MEGA_X_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -8603,6 +8689,8 @@
       "SKULL_BASH",
       "TRAILBLAZE",
       "SURF",
+      "THUNDER",
+      "VOLT_TACKLE",
       "RAICHU_MEGA_Y_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -8762,7 +8850,8 @@
       "GRASS_KNOT",
       "TRAILBLAZE",
       "SURF",
-      "PSYSHOCK"
+      "PSYSHOCK",
+      "VOLT_TACKLE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -8914,7 +9003,9 @@
       "WILD_CHARGE",
       "SKULL_BASH",
       "TRAILBLAZE",
-      "SURF"
+      "SURF",
+      "VOLT_TACKLE",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -9003,7 +9094,8 @@
     "chargedMoveIds": [
       "DIG",
       "ROCK_SLIDE",
-      "SAND_TOMB"
+      "SAND_TOMB",
+      "ROCK_TOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -9288,7 +9380,8 @@
       "FRUSTRATION",
       "DIG",
       "ROCK_SLIDE",
-      "SAND_TOMB"
+      "SAND_TOMB",
+      "ROCK_TOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -9367,7 +9460,8 @@
       "EARTHQUAKE",
       "ROCK_TOMB",
       "BULLDOZE",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "NIGHT_SLASH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -9654,7 +9748,8 @@
       "EARTHQUAKE",
       "ROCK_TOMB",
       "BULLDOZE",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "NIGHT_SLASH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -10258,14 +10353,16 @@
       "POISON_JAB_FAST",
       "IRON_TAIL_FAST",
       "DOUBLE_KICK_FAST",
-      "POISON_STING_FAST"
+      "POISON_STING_FAST",
+      "FURY_CUTTER_FAST"
     ],
     "chargedMoveIds": [
       "EARTHQUAKE",
       "SLUDGE_WAVE",
       "MEGAHORN",
       "EARTH_POWER",
-      "SAND_TOMB"
+      "SAND_TOMB",
+      "AVALANCHE"
     ],
     "eliteFastMoveIds": [
       "FURY_CUTTER_FAST"
@@ -10354,7 +10451,8 @@
       "POISON_JAB_FAST",
       "IRON_TAIL_FAST",
       "DOUBLE_KICK_FAST",
-      "POISON_STING_FAST"
+      "POISON_STING_FAST",
+      "FURY_CUTTER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -10362,7 +10460,8 @@
       "SLUDGE_WAVE",
       "MEGAHORN",
       "EARTH_POWER",
-      "SAND_TOMB"
+      "SAND_TOMB",
+      "AVALANCHE"
     ],
     "eliteFastMoveIds": [
       "FURY_CUTTER_FAST"
@@ -10529,7 +10628,8 @@
       "CHARGE_BEAM_FAST",
       "ZEN_HEADBUTT_FAST",
       "CHARM_FAST",
-      "FAIRY_WIND_FAST"
+      "FAIRY_WIND_FAST",
+      "POUND_FAST"
     ],
     "chargedMoveIds": [
       "DAZZLING_GLEAM",
@@ -10537,7 +10637,8 @@
       "MOONBLAST",
       "METEOR_MASH",
       "SWIFT",
-      "DRAINING_KISS"
+      "DRAINING_KISS",
+      "MYSTICAL_FIRE"
     ],
     "eliteFastMoveIds": [
       "POUND_FAST"
@@ -10680,7 +10781,8 @@
       "MOONBLAST",
       "MOONBLAST_PLUS",
       "PSYCHIC",
-      "SWIFT"
+      "SWIFT",
+      "MYSTICAL_FIRE"
     ],
     "eliteFastMoveIds": [
       "POUND_FAST"
@@ -10752,25 +10854,25 @@
         "moveId": "MOONBLAST_PLUS",
         "name": "Moonblast +",
         "type": "fairy",
-        "basePower": 160,
-        "combatPower": 160,
+        "basePower": 192,
+        "combatPower": 80,
         "energyDelta": -100,
         "durationMs": 4000,
         "damageWindowStartMs": 2300,
         "damageWindowEndMs": 3800,
         "baseMoveName": "Moonblast",
         "baseMovePower": 160,
-        "adventureEffect": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+        "adventureEffect": "Mega Evolution exclusive. Scales in power from 192 to 249.6 across Mega Levels 1–4.",
         "raidEffect": "Massive Fairy-type burst making Mega Clefable a premier Fairy attacker",
         "powersByLevel": {
-          "1": 160,
-          "2": 176,
-          "3": 192,
-          "4": 208
+          "1": 192,
+          "2": 211.2,
+          "3": 230.4,
+          "4": 249.6
         },
         "specialCondition": {
           "badge": "Plus Move (+)",
-          "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+          "condition": "Mega Evolution exclusive. Scales in power from 192 to 249.6 across Mega Levels 1–4.",
           "isAdventureEffect": true
         }
       }
@@ -11194,7 +11296,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png",
     "fastMoveIds": [
       "FEINT_ATTACK_FAST",
-      "FIRE_SPIN_FAST"
+      "FIRE_SPIN_FAST",
+      "EMBER_FAST"
     ],
     "chargedMoveIds": [
       "HEAT_WAVE",
@@ -11202,7 +11305,10 @@
       "SOLAR_BEAM",
       "PSYSHOCK",
       "WEATHER_BALL_FIRE",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "FIRE_BLAST",
+      "FLAMETHROWER",
+      "ENERGY_BALL"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST"
@@ -11467,7 +11573,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/38.png",
     "fastMoveIds": [
       "FEINT_ATTACK_FAST",
-      "FIRE_SPIN_FAST"
+      "FIRE_SPIN_FAST",
+      "EMBER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -11476,7 +11583,10 @@
       "SOLAR_BEAM",
       "PSYSHOCK",
       "WEATHER_BALL_FIRE",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "FIRE_BLAST",
+      "FLAMETHROWER",
+      "ENERGY_BALL"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST"
@@ -11576,7 +11686,9 @@
       "DISARMING_VOICE",
       "GYRO_BALL",
       "DAZZLING_GLEAM",
-      "SWIFT"
+      "SWIFT",
+      "BODY_SLAM",
+      "PLAY_ROUGH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -11729,7 +11841,8 @@
     "chargedMoveIds": [
       "POISON_FANG",
       "AIR_CUTTER",
-      "SWIFT"
+      "SWIFT",
+      "SLUDGE_BOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -11825,7 +11938,8 @@
       "FRUSTRATION",
       "POISON_FANG",
       "AIR_CUTTER",
-      "SWIFT"
+      "SWIFT",
+      "SLUDGE_BOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -11919,7 +12033,8 @@
     "chargedMoveIds": [
       "SHADOW_BALL",
       "AIR_CUTTER",
-      "POISON_FANG"
+      "POISON_FANG",
+      "OMINOUS_WIND"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -12012,7 +12127,8 @@
       "FRUSTRATION",
       "SHADOW_BALL",
       "AIR_CUTTER",
-      "POISON_FANG"
+      "POISON_FANG",
+      "OMINOUS_WIND"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -12751,7 +12867,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/47.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "CROSS_POISON",
@@ -13035,7 +13152,8 @@
     "fastMoveIds": [
       "INFESTATION_FAST",
       "CONFUSION_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "SILVER_WIND",
@@ -13127,7 +13245,8 @@
     "fastMoveIds": [
       "INFESTATION_FAST",
       "CONFUSION_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "BUG_BITE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -13964,7 +14083,8 @@
     "chargedMoveIds": [
       "NIGHT_SLASH",
       "DARK_PULSE",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -14043,7 +14163,8 @@
     "chargedMoveIds": [
       "NIGHT_SLASH",
       "DARK_PULSE",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -14527,7 +14648,8 @@
       "FRUSTRATION",
       "NIGHT_SLASH",
       "DARK_PULSE",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -14590,7 +14712,8 @@
     "chargedMoveIds": [
       "NIGHT_SLASH",
       "DARK_PULSE",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -14882,7 +15005,8 @@
       "FOUL_PLAY",
       "POWER_GEM",
       "PLAY_ROUGH",
-      "PAYBACK"
+      "PAYBACK",
+      "NIGHT_SLASH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -15095,7 +15219,8 @@
       "FOUL_PLAY",
       "POWER_GEM",
       "PLAY_ROUGH",
-      "PAYBACK"
+      "PAYBACK",
+      "NIGHT_SLASH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -15629,13 +15754,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png",
     "fastMoveIds": [
       "LOW_KICK_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "LOW_SWEEP",
       "NIGHT_SLASH",
-      "ICE_PUNCH"
+      "ICE_PUNCH",
+      "CROSS_CHOP",
+      "RAGE_FIST"
     ],
     "eliteFastMoveIds": [
       "KARATE_CHOP_FAST"
@@ -15710,14 +15838,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png",
     "fastMoveIds": [
       "LOW_KICK_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "CLOSE_COMBAT",
       "LOW_SWEEP",
       "NIGHT_SLASH",
-      "ICE_PUNCH"
+      "ICE_PUNCH",
+      "CROSS_CHOP",
+      "RAGE_FIST"
     ],
     "eliteFastMoveIds": [
       "KARATE_CHOP_FAST"
@@ -16299,7 +16430,8 @@
     "fastMoveIds": [
       "FIRE_FANG_FAST",
       "SNARL_FAST",
-      "THUNDER_FANG_FAST"
+      "THUNDER_FANG_FAST",
+      "BITE_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
@@ -16307,7 +16439,8 @@
       "CRUNCH",
       "FLAMETHROWER",
       "PSYCHIC_FANGS",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "BULLDOZE"
     ],
     "eliteFastMoveIds": [
       "BITE_FAST"
@@ -16608,7 +16741,8 @@
     "fastMoveIds": [
       "FIRE_FANG_FAST",
       "SNARL_FAST",
-      "THUNDER_FANG_FAST"
+      "THUNDER_FANG_FAST",
+      "BITE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -16617,7 +16751,8 @@
       "CRUNCH",
       "FLAMETHROWER",
       "PSYCHIC_FANGS",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "BULLDOZE"
     ],
     "eliteFastMoveIds": [
       "BITE_FAST"
@@ -16706,7 +16841,8 @@
     "fastMoveIds": [
       "FIRE_FANG_FAST",
       "SNARL_FAST",
-      "THUNDER_FANG_FAST"
+      "THUNDER_FANG_FAST",
+      "BITE_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
@@ -16714,7 +16850,8 @@
       "CRUNCH",
       "FLAMETHROWER",
       "PSYCHIC_FANGS",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "BULLDOZE"
     ],
     "eliteFastMoveIds": [
       "BITE_FAST"
@@ -16984,7 +17121,8 @@
     "chargedMoveIds": [
       "WATER_PULSE",
       "MUD_BOMB",
-      "BUBBLE_BEAM"
+      "BUBBLE_BEAM",
+      "SCALD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -17065,7 +17203,8 @@
       "FRUSTRATION",
       "WATER_PULSE",
       "MUD_BOMB",
-      "BUBBLE_BEAM"
+      "BUBBLE_BEAM",
+      "SCALD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -17141,7 +17280,8 @@
     "fastMoveIds": [
       "BUBBLE_FAST",
       "ROCK_SMASH_FAST",
-      "MUD_SHOT_FAST"
+      "MUD_SHOT_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
@@ -17149,7 +17289,8 @@
       "ICE_PUNCH",
       "POWER_UP_PUNCH",
       "SCALD",
-      "ICY_WIND"
+      "ICY_WIND",
+      "SUBMISSION"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -17249,7 +17390,8 @@
     "fastMoveIds": [
       "BUBBLE_FAST",
       "ROCK_SMASH_FAST",
-      "MUD_SHOT_FAST"
+      "MUD_SHOT_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -17258,7 +17400,8 @@
       "ICE_PUNCH",
       "POWER_UP_PUNCH",
       "SCALD",
-      "ICY_WIND"
+      "ICY_WIND",
+      "SUBMISSION"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -17866,13 +18009,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "FUTURESIGHT",
       "FOCUS_BLAST",
       "SHADOW_BALL",
-      "FIRE_PUNCH"
+      "FIRE_PUNCH",
+      "DAZZLING_GLEAM",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -18017,13 +18163,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10037.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "FUTURESIGHT",
       "FOCUS_BLAST",
       "SHADOW_BALL",
-      "FIRE_PUNCH"
+      "FIRE_PUNCH",
+      "DAZZLING_GLEAM",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -18154,14 +18303,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "FUTURESIGHT",
       "FOCUS_BLAST",
       "SHADOW_BALL",
-      "FIRE_PUNCH"
+      "FIRE_PUNCH",
+      "DAZZLING_GLEAM",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -18234,13 +18386,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/65.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "FUTURESIGHT",
       "FOCUS_BLAST",
       "SHADOW_BALL",
-      "FIRE_PUNCH"
+      "FIRE_PUNCH",
+      "DAZZLING_GLEAM",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -18330,7 +18485,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png",
     "fastMoveIds": [
       "ROCK_SMASH_FAST",
-      "KARATE_CHOP_FAST"
+      "KARATE_CHOP_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "LOW_SWEEP",
@@ -18423,7 +18579,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png",
     "fastMoveIds": [
       "ROCK_SMASH_FAST",
-      "KARATE_CHOP_FAST"
+      "KARATE_CHOP_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -18506,7 +18663,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/66.png",
     "fastMoveIds": [
       "ROCK_SMASH_FAST",
-      "KARATE_CHOP_FAST"
+      "KARATE_CHOP_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "LOW_SWEEP",
@@ -18606,7 +18764,8 @@
     "chargedMoveIds": [
       "SUBMISSION",
       "BRICK_BREAK",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "CROSS_CHOP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -18700,7 +18859,8 @@
       "FRUSTRATION",
       "SUBMISSION",
       "BRICK_BREAK",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "CROSS_CHOP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -18782,7 +18942,8 @@
     "chargedMoveIds": [
       "SUBMISSION",
       "BRICK_BREAK",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "CROSS_CHOP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -18869,14 +19030,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "HEAVY_SLAM",
       "DYNAMIC_PUNCH",
       "CLOSE_COMBAT",
       "ROCK_SLIDE",
-      "CROSS_CHOP"
+      "CROSS_CHOP",
+      "STONE_EDGE",
+      "SUBMISSION",
+      "PAYBACK"
     ],
     "eliteFastMoveIds": [
       "KARATE_CHOP_FAST"
@@ -18970,14 +19135,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10201.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "HEAVY_SLAM",
       "DYNAMIC_PUNCH",
       "CLOSE_COMBAT",
       "ROCK_SLIDE",
-      "CROSS_CHOP"
+      "CROSS_CHOP",
+      "STONE_EDGE",
+      "SUBMISSION",
+      "PAYBACK"
     ],
     "eliteFastMoveIds": [
       "KARATE_CHOP_FAST"
@@ -19071,7 +19240,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -19079,7 +19249,10 @@
       "DYNAMIC_PUNCH",
       "CLOSE_COMBAT",
       "ROCK_SLIDE",
-      "CROSS_CHOP"
+      "CROSS_CHOP",
+      "STONE_EDGE",
+      "SUBMISSION",
+      "PAYBACK"
     ],
     "eliteFastMoveIds": [
       "KARATE_CHOP_FAST"
@@ -19157,14 +19330,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/68.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "HEAVY_SLAM",
       "DYNAMIC_PUNCH",
       "CLOSE_COMBAT",
       "ROCK_SLIDE",
-      "CROSS_CHOP"
+      "CROSS_CHOP",
+      "STONE_EDGE",
+      "SUBMISSION",
+      "PAYBACK"
     ],
     "eliteFastMoveIds": [
       "KARATE_CHOP_FAST"
@@ -19445,7 +19622,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png",
     "fastMoveIds": [
       "BULLET_SEED_FAST",
-      "ACID_FAST"
+      "ACID_FAST",
+      "RAZOR_LEAF_FAST"
     ],
     "chargedMoveIds": [
       "POWER_WHIP",
@@ -19538,7 +19716,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/70.png",
     "fastMoveIds": [
       "BULLET_SEED_FAST",
-      "ACID_FAST"
+      "ACID_FAST",
+      "RAZOR_LEAF_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -19631,7 +19810,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png",
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
-      "ACID_FAST"
+      "ACID_FAST",
+      "SUCKER_PUNCH_FAST",
+      "MAGICAL_LEAF_FAST"
     ],
     "chargedMoveIds": [
       "LEAF_BLADE",
@@ -19783,7 +19964,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10279.png",
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
-      "ACID_FAST"
+      "ACID_FAST",
+      "MAGICAL_LEAF_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "LEAF_BLADE",
@@ -19960,7 +20143,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/71.png",
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
-      "ACID_FAST"
+      "ACID_FAST",
+      "SUCKER_PUNCH_FAST",
+      "MAGICAL_LEAF_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -20858,7 +21043,8 @@
     "chargedMoveIds": [
       "DIG",
       "STONE_EDGE",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -20961,7 +21147,9 @@
     "chargedMoveIds": [
       "THUNDERBOLT",
       "STONE_EDGE",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "EARTH_POWER",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -21053,7 +21241,9 @@
       "FRUSTRATION",
       "THUNDERBOLT",
       "STONE_EDGE",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "EARTH_POWER",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -21148,7 +21338,8 @@
       "FRUSTRATION",
       "DIG",
       "STONE_EDGE",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -21350,7 +21541,9 @@
     "chargedMoveIds": [
       "STONE_EDGE",
       "ROCK_BLAST",
-      "WILD_CHARGE"
+      "WILD_CHARGE",
+      "BRICK_BREAK",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [
       "ROLLOUT_FAST"
@@ -21441,7 +21634,9 @@
       "FRUSTRATION",
       "STONE_EDGE",
       "ROCK_BLAST",
-      "WILD_CHARGE"
+      "WILD_CHARGE",
+      "BRICK_BREAK",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [
       "ROLLOUT_FAST"
@@ -21638,7 +21833,8 @@
     "chargedMoveIds": [
       "FLAME_CHARGE",
       "FLAME_WHEEL",
-      "STOMP"
+      "STOMP",
+      "FIRE_BLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -21882,7 +22078,8 @@
       "FRUSTRATION",
       "FLAME_CHARGE",
       "FLAME_WHEEL",
-      "STOMP"
+      "STOMP",
+      "FIRE_BLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -21969,14 +22166,16 @@
     "fastMoveIds": [
       "LOW_KICK_FAST",
       "FIRE_SPIN_FAST",
-      "INCINERATE_FAST"
+      "INCINERATE_FAST",
+      "EMBER_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
       "DRILL_RUN",
       "HEAT_WAVE",
       "FLAME_CHARGE",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST"
@@ -22071,7 +22270,8 @@
       "PSYCHIC",
       "BODY_SLAM",
       "MEGAHORN",
-      "HIGH_HORSEPOWER"
+      "HIGH_HORSEPOWER",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -22151,7 +22351,8 @@
       "PSYCHIC",
       "BODY_SLAM",
       "MEGAHORN",
-      "HIGH_HORSEPOWER"
+      "HIGH_HORSEPOWER",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -22224,7 +22425,8 @@
     "fastMoveIds": [
       "LOW_KICK_FAST",
       "FIRE_SPIN_FAST",
-      "INCINERATE_FAST"
+      "INCINERATE_FAST",
+      "EMBER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -22232,7 +22434,8 @@
       "DRILL_RUN",
       "HEAT_WAVE",
       "FLAME_CHARGE",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [
       "EMBER_FAST"
@@ -22674,7 +22877,8 @@
       "PSYCHIC",
       "ICE_BEAM",
       "SCALD",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -22744,8 +22948,8 @@
       "defensiveScore": -4
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -22834,7 +23038,9 @@
       "PSYCHIC",
       "ICE_BEAM",
       "SCALD",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "SURF",
+      "CHILLING_WATER_PLUS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -22904,8 +23110,8 @@
       "defensiveScore": -4
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -22961,8 +23167,32 @@
           "cpBoostAdditionalLevel": 2,
           "plusMoveMultiplier": 1.3
         }
-      ]
-    }
+      ],
+      "plusMove": {
+        "moveId": "CHILLING_WATER_PLUS",
+        "name": "Chilling Water +",
+        "type": "water",
+        "basePower": 160,
+        "combatPower": 45,
+        "energyDelta": -100,
+        "durationMs": 3500,
+        "damageWindowStartMs": 2050,
+        "damageWindowEndMs": 3100,
+        "baseMoveName": "Chilling Water",
+        "baseMovePower": 65,
+        "adventureEffect": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+        "raidEffect": "Super Mega Raid Water-type Plus Move (160 to 208 power).",
+        "powersByLevel": {
+          "1": 160,
+          "2": 176,
+          "3": 192,
+          "4": 208
+        }
+      }
+    },
+    "specialMoveIds": [
+      "CHILLING_WATER_PLUS"
+    ]
   },
   {
     "id": "slowbro-slowbro_galarian",
@@ -22995,7 +23225,8 @@
       "SLUDGE_BOMB",
       "SCALD",
       "BRUTAL_SWING",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -23049,8 +23280,8 @@
       "defensiveScore": -1.5
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -23140,7 +23371,8 @@
       "PSYCHIC",
       "ICE_BEAM",
       "SCALD",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -23244,7 +23476,8 @@
       "SLUDGE_BOMB",
       "SCALD",
       "BRUTAL_SWING",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -23787,14 +24020,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/83.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "CUT_FAST"
     ],
     "chargedMoveIds": [
       "AERIAL_ACE",
       "AIR_CUTTER",
       "LEAF_BLADE"
     ],
-    "eliteFastMoveIds": [],
+    "eliteFastMoveIds": [
+      "CUT_FAST"
+    ],
     "eliteChargedMoveIds": [],
     "releaseStatus": "released",
     "isShadowEligible": true,
@@ -24019,7 +24255,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/83.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "CUT_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -24027,7 +24264,9 @@
       "AIR_CUTTER",
       "LEAF_BLADE"
     ],
-    "eliteFastMoveIds": [],
+    "eliteFastMoveIds": [
+      "CUT_FAST"
+    ],
     "eliteChargedMoveIds": [],
     "releaseStatus": "released",
     "isShadowEligible": true,
@@ -24105,7 +24344,8 @@
     "chargedMoveIds": [
       "DRILL_PECK",
       "AERIAL_ACE",
-      "BRAVE_BIRD"
+      "BRAVE_BIRD",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -24184,7 +24424,8 @@
       "DRILL_PECK",
       "AERIAL_ACE",
       "BRAVE_BIRD",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -24258,12 +24499,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/86.png",
     "fastMoveIds": [
       "ICE_SHARD_FAST",
-      "LICK_FAST"
+      "LICK_FAST",
+      "WATER_GUN_FAST"
     ],
     "chargedMoveIds": [
       "AURORA_BEAM",
       "ICY_WIND",
-      "AQUA_TAIL"
+      "AQUA_TAIL",
+      "AQUA_JET"
     ],
     "eliteFastMoveIds": [
       "WATER_GUN_FAST"
@@ -24340,13 +24583,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/86.png",
     "fastMoveIds": [
       "ICE_SHARD_FAST",
-      "LICK_FAST"
+      "LICK_FAST",
+      "WATER_GUN_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "AURORA_BEAM",
       "ICY_WIND",
-      "AQUA_TAIL"
+      "AQUA_TAIL",
+      "AQUA_JET"
     ],
     "eliteFastMoveIds": [
       "WATER_GUN_FAST"
@@ -24423,14 +24668,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png",
     "fastMoveIds": [
       "FROST_BREATH_FAST",
-      "IRON_TAIL_FAST"
+      "IRON_TAIL_FAST",
+      "ICE_SHARD_FAST"
     ],
     "chargedMoveIds": [
       "AURORA_BEAM",
       "WATER_PULSE",
       "BLIZZARD",
       "DRILL_RUN",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "AQUA_JET",
+      "ICY_WIND"
     ],
     "eliteFastMoveIds": [
       "ICE_SHARD_FAST"
@@ -24506,7 +24754,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/87.png",
     "fastMoveIds": [
       "FROST_BREATH_FAST",
-      "IRON_TAIL_FAST"
+      "IRON_TAIL_FAST",
+      "ICE_SHARD_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -24514,7 +24763,9 @@
       "WATER_PULSE",
       "BLIZZARD",
       "DRILL_RUN",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "AQUA_JET",
+      "ICY_WIND"
     ],
     "eliteFastMoveIds": [
       "ICE_SHARD_FAST"
@@ -24594,7 +24845,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png",
     "fastMoveIds": [
       "POISON_JAB_FAST",
-      "MUD_SLAP_FAST"
+      "MUD_SLAP_FAST",
+      "ACID_FAST"
     ],
     "chargedMoveIds": [
       "SLUDGE",
@@ -24833,7 +25085,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/88.png",
     "fastMoveIds": [
       "POISON_JAB_FAST",
-      "MUD_SLAP_FAST"
+      "MUD_SLAP_FAST",
+      "ACID_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -24915,7 +25168,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/89.png",
     "fastMoveIds": [
       "INFESTATION_FAST",
-      "POISON_JAB_FAST"
+      "POISON_JAB_FAST",
+      "ACID_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "DARK_PULSE",
@@ -25006,7 +25261,9 @@
       "DARK_PULSE",
       "GUNK_SHOT",
       "SLUDGE_WAVE",
-      "ACID_SPRAY"
+      "ACID_SPRAY",
+      "BRUTAL_SWING",
+      "ICE_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -25083,7 +25340,9 @@
       "DARK_PULSE",
       "GUNK_SHOT",
       "SLUDGE_WAVE",
-      "ACID_SPRAY"
+      "ACID_SPRAY",
+      "BRUTAL_SWING",
+      "ICE_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -25153,7 +25412,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/89.png",
     "fastMoveIds": [
       "INFESTATION_FAST",
-      "POISON_JAB_FAST"
+      "POISON_JAB_FAST",
+      "ACID_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -25409,7 +25670,8 @@
       "AVALANCHE",
       "ICY_WIND",
       "LIQUIDATION",
-      "RAZOR_SHELL"
+      "RAZOR_SHELL",
+      "BLIZZARD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -25491,7 +25753,8 @@
       "AVALANCHE",
       "ICY_WIND",
       "LIQUIDATION",
-      "RAZOR_SHELL"
+      "RAZOR_SHELL",
+      "BLIZZARD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -25569,12 +25832,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png",
     "fastMoveIds": [
       "LICK_FAST",
-      "ASTONISH_FAST"
+      "ASTONISH_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "NIGHT_SHADE",
       "DARK_PULSE",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "OMINOUS_WIND"
     ],
     "eliteFastMoveIds": [
       "SUCKER_PUNCH_FAST"
@@ -25677,13 +25942,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png",
     "fastMoveIds": [
       "LICK_FAST",
-      "ASTONISH_FAST"
+      "ASTONISH_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "NIGHT_SHADE",
       "DARK_PULSE",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "OMINOUS_WIND"
     ],
     "eliteFastMoveIds": [
       "SUCKER_PUNCH_FAST"
@@ -25774,12 +26041,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/92.png",
     "fastMoveIds": [
       "LICK_FAST",
-      "ASTONISH_FAST"
+      "ASTONISH_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "NIGHT_SHADE",
       "DARK_PULSE",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "OMINOUS_WIND"
     ],
     "eliteFastMoveIds": [
       "SUCKER_PUNCH_FAST"
@@ -25884,7 +26153,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png",
     "fastMoveIds": [
       "SHADOW_CLAW_FAST",
-      "ASTONISH_FAST"
+      "ASTONISH_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_PUNCH",
@@ -25991,7 +26261,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png",
     "fastMoveIds": [
       "SHADOW_CLAW_FAST",
-      "ASTONISH_FAST"
+      "ASTONISH_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -26088,7 +26359,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/93.png",
     "fastMoveIds": [
       "SHADOW_CLAW_FAST",
-      "ASTONISH_FAST"
+      "ASTONISH_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_PUNCH",
@@ -26195,13 +26467,18 @@
     "fastMoveIds": [
       "SUCKER_PUNCH_FAST",
       "HEX_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_BALL",
       "FOCUS_BLAST",
       "SLUDGE_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "DARK_PULSE",
+      "PSYCHIC",
+      "SLUDGE_WAVE",
+      "SHADOW_PUNCH"
     ],
     "eliteFastMoveIds": [
       "LICK_FAST"
@@ -26410,21 +26687,26 @@
     "fastMoveIds": [
       "SUCKER_PUNCH_FAST",
       "HEX_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_BALL",
       "FOCUS_BLAST",
       "SLUDGE_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "DARK_PULSE",
+      "PSYCHIC",
+      "SLUDGE_WAVE",
+      "SHADOW_PUNCH"
     ],
     "eliteFastMoveIds": [
       "LICK_FAST"
     ],
     "eliteChargedMoveIds": [
-      "SLUDGE_WAVE",
       "DARK_PULSE",
       "PSYCHIC",
+      "SLUDGE_WAVE",
       "SHADOW_PUNCH"
     ],
     "releaseStatus": "released",
@@ -26607,13 +26889,18 @@
     "fastMoveIds": [
       "SUCKER_PUNCH_FAST",
       "HEX_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_BALL",
       "FOCUS_BLAST",
       "SLUDGE_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "DARK_PULSE",
+      "PSYCHIC",
+      "SLUDGE_WAVE",
+      "SHADOW_PUNCH"
     ],
     "eliteFastMoveIds": [
       "LICK_FAST"
@@ -26762,14 +27049,19 @@
     "fastMoveIds": [
       "SUCKER_PUNCH_FAST",
       "HEX_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "SHADOW_BALL",
       "FOCUS_BLAST",
       "SLUDGE_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "DARK_PULSE",
+      "PSYCHIC",
+      "SLUDGE_WAVE",
+      "SHADOW_PUNCH"
     ],
     "eliteFastMoveIds": [
       "LICK_FAST"
@@ -26902,13 +27194,18 @@
     "fastMoveIds": [
       "SUCKER_PUNCH_FAST",
       "HEX_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "LICK_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_BALL",
       "FOCUS_BLAST",
       "SLUDGE_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "DARK_PULSE",
+      "PSYCHIC",
+      "SLUDGE_WAVE",
+      "SHADOW_PUNCH"
     ],
     "eliteFastMoveIds": [
       "LICK_FAST"
@@ -27060,7 +27357,9 @@
       "SAND_TOMB",
       "STONE_EDGE",
       "HEAVY_SLAM",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "IRON_HEAD",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -27163,7 +27462,9 @@
       "SAND_TOMB",
       "STONE_EDGE",
       "HEAVY_SLAM",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "IRON_HEAD",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -27420,7 +27721,8 @@
       "FIRE_PUNCH",
       "ICE_PUNCH",
       "THUNDER_PUNCH",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "PSYSHOCK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -27498,7 +27800,8 @@
       "FIRE_PUNCH",
       "ICE_PUNCH",
       "THUNDER_PUNCH",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "PSYSHOCK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -27838,7 +28141,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png",
     "fastMoveIds": [
       "BUBBLE_FAST",
-      "METAL_CLAW_FAST"
+      "METAL_CLAW_FAST",
+      "MUD_SHOT_FAST"
     ],
     "chargedMoveIds": [
       "VICE_GRIP",
@@ -27936,7 +28240,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10203.png",
     "fastMoveIds": [
       "BUBBLE_FAST",
-      "METAL_CLAW_FAST"
+      "METAL_CLAW_FAST",
+      "MUD_SHOT_FAST"
     ],
     "chargedMoveIds": [
       "VICE_GRIP",
@@ -28033,7 +28338,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png",
     "fastMoveIds": [
       "BUBBLE_FAST",
-      "METAL_CLAW_FAST"
+      "METAL_CLAW_FAST",
+      "MUD_SHOT_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -28115,7 +28421,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/99.png",
     "fastMoveIds": [
       "BUBBLE_FAST",
-      "METAL_CLAW_FAST"
+      "METAL_CLAW_FAST",
+      "MUD_SHOT_FAST"
     ],
     "chargedMoveIds": [
       "VICE_GRIP",
@@ -28219,7 +28526,8 @@
     "chargedMoveIds": [
       "DISCHARGE",
       "THUNDERBOLT",
-      "GYRO_BALL"
+      "GYRO_BALL",
+      "SIGNAL_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -28379,7 +28687,8 @@
       "FRUSTRATION",
       "DISCHARGE",
       "THUNDERBOLT",
-      "GYRO_BALL"
+      "GYRO_BALL",
+      "SIGNAL_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -28535,7 +28844,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png",
     "fastMoveIds": [
       "SPARK_FAST",
-      "VOLT_SWITCH_FAST"
+      "VOLT_SWITCH_FAST",
+      "TACKLE_FAST"
     ],
     "chargedMoveIds": [
       "DISCHARGE",
@@ -28776,7 +29086,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/101.png",
     "fastMoveIds": [
       "SPARK_FAST",
-      "VOLT_SWITCH_FAST"
+      "VOLT_SWITCH_FAST",
+      "TACKLE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -29068,7 +29379,8 @@
     "fastMoveIds": [
       "BULLET_SEED_FAST",
       "EXTRASENSORY_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "ZEN_HEADBUTT_FAST"
     ],
     "chargedMoveIds": [
       "SEED_BOMB",
@@ -29366,7 +29678,8 @@
     "fastMoveIds": [
       "BULLET_SEED_FAST",
       "EXTRASENSORY_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "ZEN_HEADBUTT_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -30004,7 +30317,9 @@
       "CLOSE_COMBAT",
       "LOW_SWEEP",
       "STONE_EDGE",
-      "BLAZE_KICK"
+      "BLAZE_KICK",
+      "BRICK_BREAK",
+      "STOMP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -30098,7 +30413,9 @@
       "CLOSE_COMBAT",
       "LOW_SWEEP",
       "STONE_EDGE",
-      "BLAZE_KICK"
+      "BLAZE_KICK",
+      "BRICK_BREAK",
+      "STOMP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -30180,7 +30497,9 @@
       "CLOSE_COMBAT",
       "LOW_SWEEP",
       "STONE_EDGE",
-      "BLAZE_KICK"
+      "BLAZE_KICK",
+      "BRICK_BREAK",
+      "STOMP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -30268,14 +30587,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "ROCK_SMASH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_PUNCH",
       "ICE_PUNCH",
       "THUNDER_PUNCH",
       "CLOSE_COMBAT",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [
       "ROCK_SMASH_FAST"
@@ -30363,7 +30684,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "ROCK_SMASH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -30371,7 +30693,8 @@
       "ICE_PUNCH",
       "THUNDER_PUNCH",
       "CLOSE_COMBAT",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [
       "ROCK_SMASH_FAST"
@@ -30447,14 +30770,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/107.png",
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "ROCK_SMASH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_PUNCH",
       "ICE_PUNCH",
       "THUNDER_PUNCH",
       "CLOSE_COMBAT",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [
       "ROCK_SMASH_FAST"
@@ -30550,7 +30875,8 @@
       "HYPER_BEAM",
       "STOMP",
       "POWER_WHIP",
-      "WRAP"
+      "WRAP",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -30606,7 +30932,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "INFESTATION_FAST"
+      "INFESTATION_FAST",
+      "ACID_FAST"
     ],
     "chargedMoveIds": [
       "SLUDGE",
@@ -30688,7 +31015,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/109.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "INFESTATION_FAST"
+      "INFESTATION_FAST",
+      "ACID_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -30771,7 +31099,8 @@
     "fastMoveIds": [
       "TACKLE_FAST",
       "INFESTATION_FAST",
-      "ROLLOUT_FAST"
+      "ROLLOUT_FAST",
+      "ACID_FAST"
     ],
     "chargedMoveIds": [
       "SLUDGE_BOMB",
@@ -30940,7 +31269,8 @@
     "fastMoveIds": [
       "TACKLE_FAST",
       "INFESTATION_FAST",
-      "ROLLOUT_FAST"
+      "ROLLOUT_FAST",
+      "ACID_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -31457,7 +31787,8 @@
       "SURF",
       "EARTHQUAKE",
       "STONE_EDGE",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "MEGAHORN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -31573,7 +31904,8 @@
       "SURF",
       "EARTHQUAKE",
       "STONE_EDGE",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "MEGAHORN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -31676,7 +32008,8 @@
       "SURF",
       "EARTHQUAKE",
       "STONE_EDGE",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "MEGAHORN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -31791,7 +32124,8 @@
     "chargedMoveIds": [
       "PSYCHIC",
       "HYPER_BEAM",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "PSYBEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -31861,7 +32195,8 @@
     "chargedMoveIds": [
       "PSYCHIC",
       "HYPER_BEAM",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "PSYBEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -31933,7 +32268,8 @@
     "chargedMoveIds": [
       "GRASS_KNOT",
       "SLUDGE_BOMB",
-      "SOLAR_BEAM"
+      "SOLAR_BEAM",
+      "POWER_WHIP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32023,7 +32359,8 @@
       "FRUSTRATION",
       "GRASS_KNOT",
       "SLUDGE_BOMB",
-      "SOLAR_BEAM"
+      "SOLAR_BEAM",
+      "POWER_WHIP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32115,7 +32452,9 @@
       "CRUNCH",
       "EARTHQUAKE",
       "OUTRAGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "BRICK_BREAK",
+      "STOMP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32235,7 +32574,9 @@
       "CRUNCH",
       "EARTHQUAKE",
       "OUTRAGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "BRICK_BREAK",
+      "STOMP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32356,7 +32697,9 @@
       "CRUNCH",
       "EARTHQUAKE",
       "OUTRAGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "BRICK_BREAK",
+      "STOMP"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32576,7 +32919,8 @@
     "chargedMoveIds": [
       "AURORA_BEAM",
       "DRAGON_PULSE",
-      "HYDRO_PUMP"
+      "HYDRO_PUMP",
+      "BLIZZARD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32654,7 +32998,8 @@
       "FRUSTRATION",
       "AURORA_BEAM",
       "DRAGON_PULSE",
-      "HYDRO_PUMP"
+      "HYDRO_PUMP",
+      "BLIZZARD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -32806,12 +33151,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/119.png",
     "fastMoveIds": [
       "PECK_FAST",
-      "WATERFALL_FAST"
+      "WATERFALL_FAST",
+      "POISON_JAB_FAST"
     ],
     "chargedMoveIds": [
       "ICE_BEAM",
       "WATER_PULSE",
-      "MEGAHORN"
+      "MEGAHORN",
+      "DRILL_RUN",
+      "ICY_WIND"
     ],
     "eliteFastMoveIds": [
       "POISON_JAB_FAST"
@@ -32889,7 +33237,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/120.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "WATER_GUN_FAST"
+      "WATER_GUN_FAST",
+      "QUICK_ATTACK_FAST"
     ],
     "chargedMoveIds": [
       "SWIFT",
@@ -32967,7 +33316,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/120.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "WATER_GUN_FAST"
+      "WATER_GUN_FAST",
+      "QUICK_ATTACK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -33047,7 +33397,9 @@
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "QUICK_ATTACK_FAST",
+      "TACKLE_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
@@ -33057,7 +33409,8 @@
       "ICE_BEAM",
       "PSYBEAM",
       "SURF",
-      "AQUA_JET"
+      "AQUA_JET",
+      "TRIPLE_AXEL"
     ],
     "eliteFastMoveIds": [
       "TACKLE_FAST"
@@ -33226,7 +33579,9 @@
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "QUICK_ATTACK_FAST",
+      "TACKLE_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
@@ -33237,6 +33592,7 @@
       "PSYBEAM",
       "SURF",
       "AQUA_JET",
+      "TRIPLE_AXEL",
       "STARMIE_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [
@@ -33415,7 +33771,9 @@
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "QUICK_ATTACK_FAST",
+      "TACKLE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -33426,7 +33784,8 @@
       "ICE_BEAM",
       "PSYBEAM",
       "SURF",
-      "AQUA_JET"
+      "AQUA_JET",
+      "TRIPLE_AXEL"
     ],
     "eliteFastMoveIds": [
       "TACKLE_FAST"
@@ -33522,7 +33881,9 @@
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "QUICK_ATTACK_FAST",
+      "TACKLE_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
@@ -33532,7 +33893,8 @@
       "ICE_BEAM",
       "PSYBEAM",
       "SURF",
-      "AQUA_JET"
+      "AQUA_JET",
+      "TRIPLE_AXEL"
     ],
     "eliteFastMoveIds": [
       "TACKLE_FAST"
@@ -33974,13 +34336,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/123.png",
     "fastMoveIds": [
       "FURY_CUTTER_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "STEEL_WING_FAST"
     ],
     "chargedMoveIds": [
       "NIGHT_SLASH",
       "X_SCISSOR",
       "AERIAL_ACE",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "BUG_BUZZ"
     ],
     "eliteFastMoveIds": [
       "STEEL_WING_FAST"
@@ -34065,14 +34429,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/123.png",
     "fastMoveIds": [
       "FURY_CUTTER_FAST",
-      "AIR_SLASH_FAST"
+      "AIR_SLASH_FAST",
+      "STEEL_WING_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "NIGHT_SLASH",
       "X_SCISSOR",
       "AERIAL_ACE",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "BUG_BUZZ"
     ],
     "eliteFastMoveIds": [
       "STEEL_WING_FAST"
@@ -34159,13 +34525,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/124.png",
     "fastMoveIds": [
       "FROST_BREATH_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "POUND_FAST"
     ],
     "chargedMoveIds": [
       "DRAINING_KISS",
       "AVALANCHE",
       "PSYSHOCK",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ICE_PUNCH"
     ],
     "eliteFastMoveIds": [
       "POUND_FAST"
@@ -34247,12 +34615,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "LOW_KICK_FAST"
+      "LOW_KICK_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "THUNDER_PUNCH",
       "THUNDERBOLT",
-      "THUNDER"
+      "THUNDER",
+      "CROSS_CHOP",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -34328,13 +34699,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "LOW_KICK_FAST"
+      "LOW_KICK_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "THUNDER_PUNCH",
       "THUNDERBOLT",
-      "THUNDER"
+      "THUNDER",
+      "CROSS_CHOP",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -34398,12 +34772,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/125.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "LOW_KICK_FAST"
+      "LOW_KICK_FAST",
+      "KARATE_CHOP_FAST"
     ],
     "chargedMoveIds": [
       "THUNDER_PUNCH",
       "THUNDERBOLT",
-      "THUNDER"
+      "THUNDER",
+      "CROSS_CHOP",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -34785,7 +35162,8 @@
       "VICE_GRIP",
       "X_SCISSOR",
       "CLOSE_COMBAT",
-      "SUPER_POWER"
+      "SUPER_POWER",
+      "SUBMISSION"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -34925,7 +35303,8 @@
       "VICE_GRIP",
       "X_SCISSOR",
       "CLOSE_COMBAT",
-      "SUPER_POWER"
+      "SUPER_POWER",
+      "SUBMISSION"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -35075,7 +35454,8 @@
       "VICE_GRIP",
       "X_SCISSOR",
       "CLOSE_COMBAT",
-      "SUPER_POWER"
+      "SUPER_POWER",
+      "SUBMISSION"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -35737,13 +36117,16 @@
     "fastMoveIds": [
       "BITE_FAST",
       "WATERFALL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "DRAGON_TAIL_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
       "CRUNCH",
       "OUTRAGE",
-      "TWISTER"
+      "TWISTER",
+      "DRAGON_PULSE",
+      "AQUA_TAIL"
     ],
     "eliteFastMoveIds": [
       "DRAGON_TAIL_FAST"
@@ -35901,13 +36284,16 @@
     "fastMoveIds": [
       "BITE_FAST",
       "WATERFALL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "DRAGON_TAIL_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
       "CRUNCH",
       "OUTRAGE",
-      "TWISTER"
+      "TWISTER",
+      "DRAGON_PULSE",
+      "AQUA_TAIL"
     ],
     "eliteFastMoveIds": [
       "DRAGON_TAIL_FAST"
@@ -36066,14 +36452,17 @@
     "fastMoveIds": [
       "BITE_FAST",
       "WATERFALL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "DRAGON_TAIL_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "HYDRO_PUMP",
       "CRUNCH",
       "OUTRAGE",
-      "TWISTER"
+      "TWISTER",
+      "DRAGON_PULSE",
+      "AQUA_TAIL"
     ],
     "eliteFastMoveIds": [
       "DRAGON_TAIL_FAST"
@@ -36158,13 +36547,16 @@
     "fastMoveIds": [
       "BITE_FAST",
       "WATERFALL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "DRAGON_TAIL_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
       "CRUNCH",
       "OUTRAGE",
-      "TWISTER"
+      "TWISTER",
+      "DRAGON_PULSE",
+      "AQUA_TAIL"
     ],
     "eliteFastMoveIds": [
       "DRAGON_TAIL_FAST"
@@ -36264,14 +36656,17 @@
     "fastMoveIds": [
       "FROST_BREATH_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "ICE_SHARD_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
       "SURF",
       "BLIZZARD",
       "SKULL_BASH",
-      "SPARKLING_ARIA"
+      "SPARKLING_ARIA",
+      "DRAGON_PULSE",
+      "ICE_BEAM"
     ],
     "eliteFastMoveIds": [
       "ICE_SHARD_FAST"
@@ -36367,14 +36762,17 @@
     "fastMoveIds": [
       "FROST_BREATH_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "ICE_SHARD_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
       "SURF",
       "BLIZZARD",
       "SKULL_BASH",
-      "SPARKLING_ARIA"
+      "SPARKLING_ARIA",
+      "DRAGON_PULSE",
+      "ICE_BEAM"
     ],
     "eliteFastMoveIds": [
       "ICE_SHARD_FAST"
@@ -36469,7 +36867,8 @@
     "fastMoveIds": [
       "FROST_BREATH_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "ICE_SHARD_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -36477,7 +36876,9 @@
       "SURF",
       "BLIZZARD",
       "SKULL_BASH",
-      "SPARKLING_ARIA"
+      "SPARKLING_ARIA",
+      "DRAGON_PULSE",
+      "ICE_BEAM"
     ],
     "eliteFastMoveIds": [
       "ICE_SHARD_FAST"
@@ -36556,14 +36957,17 @@
     "fastMoveIds": [
       "FROST_BREATH_FAST",
       "WATER_GUN_FAST",
-      "PSYWAVE_FAST"
+      "PSYWAVE_FAST",
+      "ICE_SHARD_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
       "SURF",
       "BLIZZARD",
       "SKULL_BASH",
-      "SPARKLING_ARIA"
+      "SPARKLING_ARIA",
+      "DRAGON_PULSE",
+      "ICE_BEAM"
     ],
     "eliteFastMoveIds": [
       "ICE_SHARD_FAST"
@@ -36717,7 +37121,9 @@
     ],
     "chargedMoveIds": [
       "DIG",
-      "SWIFT"
+      "SWIFT",
+      "BODY_SLAM",
+      "LAST_RESORT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -36797,7 +37203,9 @@
     ],
     "chargedMoveIds": [
       "DIG",
-      "SWIFT"
+      "SWIFT",
+      "BODY_SLAM",
+      "LAST_RESORT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -36878,7 +37286,9 @@
     ],
     "chargedMoveIds": [
       "DIG",
-      "SWIFT"
+      "SWIFT",
+      "BODY_SLAM",
+      "LAST_RESORT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -36952,7 +37362,9 @@
       "WATER_PULSE",
       "HYDRO_PUMP",
       "AQUA_TAIL",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "LAST_RESORT",
+      "SCALD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37043,7 +37455,9 @@
       "WATER_PULSE",
       "HYDRO_PUMP",
       "AQUA_TAIL",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "LAST_RESORT",
+      "SCALD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37136,7 +37550,9 @@
     "chargedMoveIds": [
       "DISCHARGE",
       "THUNDERBOLT",
-      "THUNDER"
+      "THUNDER",
+      "LAST_RESORT",
+      "ZAP_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37219,7 +37635,9 @@
     "chargedMoveIds": [
       "DISCHARGE",
       "THUNDERBOLT",
-      "THUNDER"
+      "THUNDER",
+      "LAST_RESORT",
+      "ZAP_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37304,7 +37722,10 @@
     "chargedMoveIds": [
       "FIRE_BLAST",
       "FLAMETHROWER",
-      "OVERHEAT"
+      "OVERHEAT",
+      "HEAT_WAVE",
+      "LAST_RESORT",
+      "SUPER_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37408,7 +37829,10 @@
     "chargedMoveIds": [
       "FIRE_BLAST",
       "FLAMETHROWER",
-      "OVERHEAT"
+      "OVERHEAT",
+      "HEAT_WAVE",
+      "LAST_RESORT",
+      "SUPER_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37509,12 +37933,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/137.png",
     "fastMoveIds": [
       "CHARGE_BEAM_FAST",
-      "HIDDEN_POWER_FAST"
+      "HIDDEN_POWER_FAST",
+      "QUICK_ATTACK_FAST",
+      "TACKLE_FAST",
+      "ZEN_HEADBUTT_FAST"
     ],
     "chargedMoveIds": [
       "SOLAR_BEAM",
       "HYPER_BEAM",
-      "ZAP_CANNON"
+      "ZAP_CANNON",
+      "DISCHARGE",
+      "PSYBEAM",
+      "SIGNAL_BEAM"
     ],
     "eliteFastMoveIds": [
       "TACKLE_FAST",
@@ -37572,13 +38002,19 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/137.png",
     "fastMoveIds": [
       "CHARGE_BEAM_FAST",
-      "HIDDEN_POWER_FAST"
+      "HIDDEN_POWER_FAST",
+      "QUICK_ATTACK_FAST",
+      "TACKLE_FAST",
+      "ZEN_HEADBUTT_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "SOLAR_BEAM",
       "HYPER_BEAM",
-      "ZAP_CANNON"
+      "ZAP_CANNON",
+      "DISCHARGE",
+      "PSYBEAM",
+      "SIGNAL_BEAM"
     ],
     "eliteFastMoveIds": [
       "TACKLE_FAST",
@@ -37647,7 +38083,9 @@
     "chargedMoveIds": [
       "ANCIENT_POWER",
       "BUBBLE_BEAM",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "BRINE",
+      "ROCK_TOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37756,7 +38194,9 @@
       "FRUSTRATION",
       "ANCIENT_POWER",
       "BUBBLE_BEAM",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "BRINE",
+      "ROCK_TOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37852,7 +38292,9 @@
     "chargedMoveIds": [
       "ANCIENT_POWER",
       "BUBBLE_BEAM",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "BRINE",
+      "ROCK_TOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -37954,12 +38396,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png",
     "fastMoveIds": [
       "MUD_SHOT_FAST",
-      "WATER_GUN_FAST"
+      "WATER_GUN_FAST",
+      "ROCK_THROW_FAST"
     ],
     "chargedMoveIds": [
       "ANCIENT_POWER",
       "HYDRO_PUMP",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "SCALD",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [
       "ROCK_THROW_FAST"
@@ -38061,13 +38506,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png",
     "fastMoveIds": [
       "MUD_SHOT_FAST",
-      "WATER_GUN_FAST"
+      "WATER_GUN_FAST",
+      "ROCK_THROW_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "ANCIENT_POWER",
       "HYDRO_PUMP",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "SCALD",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [
       "ROCK_THROW_FAST"
@@ -38156,12 +38604,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/139.png",
     "fastMoveIds": [
       "MUD_SHOT_FAST",
-      "WATER_GUN_FAST"
+      "WATER_GUN_FAST",
+      "ROCK_THROW_FAST"
     ],
     "chargedMoveIds": [
       "ANCIENT_POWER",
       "HYDRO_PUMP",
-      "ROCK_BLAST"
+      "ROCK_BLAST",
+      "SCALD",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [
       "ROCK_THROW_FAST"
@@ -38572,7 +39023,8 @@
     "fastMoveIds": [
       "MUD_SHOT_FAST",
       "ROCK_SMASH_FAST",
-      "WATERFALL_FAST"
+      "WATERFALL_FAST",
+      "FURY_CUTTER_FAST"
     ],
     "chargedMoveIds": [
       "ANCIENT_POWER",
@@ -38680,7 +39132,8 @@
     "fastMoveIds": [
       "MUD_SHOT_FAST",
       "ROCK_SMASH_FAST",
-      "WATERFALL_FAST"
+      "WATERFALL_FAST",
+      "FURY_CUTTER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -38775,7 +39228,8 @@
     "fastMoveIds": [
       "MUD_SHOT_FAST",
       "ROCK_SMASH_FAST",
-      "WATERFALL_FAST"
+      "WATERFALL_FAST",
+      "FURY_CUTTER_FAST"
     ],
     "chargedMoveIds": [
       "ANCIENT_POWER",
@@ -38893,7 +39347,8 @@
       "IRON_HEAD",
       "HYPER_BEAM",
       "ROCK_SLIDE",
-      "EARTH_POWER"
+      "EARTH_POWER",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -39051,7 +39506,8 @@
       "IRON_HEAD",
       "HYPER_BEAM",
       "ROCK_SLIDE",
-      "EARTH_POWER"
+      "EARTH_POWER",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -39210,7 +39666,8 @@
       "IRON_HEAD",
       "HYPER_BEAM",
       "ROCK_SLIDE",
-      "EARTH_POWER"
+      "EARTH_POWER",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -39300,7 +39757,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
     "fastMoveIds": [
       "ZEN_HEADBUTT_FAST",
-      "LICK_FAST"
+      "LICK_FAST",
+      "PSYWAVE_FAST",
+      "YAWN_FAST"
     ],
     "chargedMoveIds": [
       "HEAVY_SLAM",
@@ -39381,7 +39840,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10206.png",
     "fastMoveIds": [
       "ZEN_HEADBUTT_FAST",
-      "LICK_FAST"
+      "LICK_FAST",
+      "PSYWAVE_FAST",
+      "YAWN_FAST"
     ],
     "chargedMoveIds": [
       "HEAVY_SLAM",
@@ -39461,7 +39922,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
     "fastMoveIds": [
       "ZEN_HEADBUTT_FAST",
-      "LICK_FAST"
+      "LICK_FAST",
+      "PSYWAVE_FAST",
+      "YAWN_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -39526,7 +39989,9 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png",
     "fastMoveIds": [
       "ZEN_HEADBUTT_FAST",
-      "LICK_FAST"
+      "LICK_FAST",
+      "PSYWAVE_FAST",
+      "YAWN_FAST"
     ],
     "chargedMoveIds": [
       "HEAVY_SLAM",
@@ -39614,7 +40079,8 @@
       "ICY_WIND",
       "BLIZZARD",
       "ANCIENT_POWER",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "HURRICANE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -39888,7 +40354,8 @@
       "ICY_WIND",
       "BLIZZARD",
       "ANCIENT_POWER",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "HURRICANE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -39973,7 +40440,8 @@
       "ICY_WIND",
       "BLIZZARD",
       "ANCIENT_POWER",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "HURRICANE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -40062,7 +40530,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
     "fastMoveIds": [
-      "CHARGE_BEAM_FAST"
+      "CHARGE_BEAM_FAST",
+      "THUNDER_SHOCK_FAST"
     ],
     "chargedMoveIds": [
       "ZAP_CANNON",
@@ -40252,7 +40721,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
     "fastMoveIds": [
-      "CHARGE_BEAM_FAST"
+      "CHARGE_BEAM_FAST",
+      "THUNDER_SHOCK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -40435,7 +40905,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/145.png",
     "fastMoveIds": [
-      "CHARGE_BEAM_FAST"
+      "CHARGE_BEAM_FAST",
+      "THUNDER_SHOCK_FAST"
     ],
     "chargedMoveIds": [
       "ZAP_CANNON",
@@ -40544,7 +41015,8 @@
       "HEAT_WAVE",
       "OVERHEAT",
       "ANCIENT_POWER",
-      "FLY"
+      "FLY",
+      "SKY_ATTACK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -40824,7 +41296,8 @@
       "HEAT_WAVE",
       "OVERHEAT",
       "ANCIENT_POWER",
-      "FLY"
+      "FLY",
+      "SKY_ATTACK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -40920,7 +41393,8 @@
       "HEAT_WAVE",
       "OVERHEAT",
       "ANCIENT_POWER",
-      "FLY"
+      "FLY",
+      "SKY_ATTACK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -41368,7 +41842,9 @@
       "OUTRAGE",
       "DRAGON_CLAW",
       "SUPER_POWER",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "DRACO_METEOR",
+      "DRAGON_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -41579,6 +42055,8 @@
       "DRAGON_CLAW",
       "SUPER_POWER",
       "THUNDER_PUNCH",
+      "DRACO_METEOR",
+      "DRAGON_PULSE",
       "DRAGONITE_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -41814,7 +42292,9 @@
       "OUTRAGE",
       "DRAGON_CLAW",
       "SUPER_POWER",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "DRACO_METEOR",
+      "DRAGON_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -41956,14 +42436,18 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHIC",
       "THUNDERBOLT",
       "ICE_BEAM",
       "FOCUS_BLAST",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "HYPER_BEAM",
+      "SHADOW_BALL",
+      "PSYSTRIKE"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -42152,7 +42636,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10043.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHIC",
@@ -42160,15 +42645,18 @@
       "ICE_BEAM",
       "FOCUS_BLAST",
       "FLAMETHROWER",
+      "HYPER_BEAM",
+      "SHADOW_BALL",
+      "PSYSTRIKE",
       "MEWTWO_MEGA_X_PLUS"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
     ],
     "eliteChargedMoveIds": [
-      "PSYSTRIKE",
+      "HYPER_BEAM",
       "SHADOW_BALL",
-      "HYPER_BEAM"
+      "PSYSTRIKE"
     ],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -42372,7 +42860,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10044.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHIC",
@@ -42380,15 +42869,18 @@
       "ICE_BEAM",
       "FOCUS_BLAST",
       "FLAMETHROWER",
+      "HYPER_BEAM",
+      "SHADOW_BALL",
+      "PSYSTRIKE",
       "MEWTWO_MEGA_Y_PLUS"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
     ],
     "eliteChargedMoveIds": [
-      "PSYSTRIKE",
+      "HYPER_BEAM",
       "SHADOW_BALL",
-      "HYPER_BEAM"
+      "PSYSTRIKE"
     ],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -42722,7 +43214,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/150.png",
     "fastMoveIds": [
       "PSYCHO_CUT_FAST",
-      "CONFUSION_FAST"
+      "CONFUSION_FAST",
+      "COUNTER_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -42730,7 +43223,10 @@
       "THUNDERBOLT",
       "ICE_BEAM",
       "FOCUS_BLAST",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "HYPER_BEAM",
+      "SHADOW_BALL",
+      "PSYSTRIKE"
     ],
     "eliteFastMoveIds": [
       "COUNTER_FAST"
@@ -43341,7 +43837,8 @@
     "chargedMoveIds": [
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -43432,7 +43929,8 @@
       "FRUSTRATION",
       "PETAL_BLIZZARD",
       "SOLAR_BEAM",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -43891,7 +44389,8 @@
       "FIRE_BLAST",
       "OVERHEAT",
       "SOLAR_BEAM",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -44088,7 +44587,8 @@
       "FIRE_BLAST",
       "OVERHEAT",
       "SOLAR_BEAM",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -44602,12 +45102,14 @@
       "WATERFALL_FAST",
       "BITE_FAST",
       "ICE_FANG_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "WATER_GUN_FAST"
     ],
     "chargedMoveIds": [
       "CRUNCH",
       "HYDRO_PUMP",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [
       "WATER_GUN_FAST"
@@ -44683,13 +45185,15 @@
       "WATERFALL_FAST",
       "BITE_FAST",
       "ICE_FANG_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "WATER_GUN_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "CRUNCH",
       "HYDRO_PUMP",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [
       "WATER_GUN_FAST"
@@ -45873,7 +46377,8 @@
       "MEGAHORN",
       "CROSS_POISON",
       "LUNGE",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "FOUL_PLAY"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -45956,7 +46461,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/169.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "BITE_FAST"
+      "BITE_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_BALL",
@@ -46048,7 +46554,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/169.png",
     "fastMoveIds": [
       "AIR_SLASH_FAST",
-      "BITE_FAST"
+      "BITE_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -46309,7 +46816,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/172.png",
     "fastMoveIds": [
-      "THUNDER_SHOCK_FAST"
+      "THUNDER_SHOCK_FAST",
+      "QUICK_ATTACK_FAST"
     ],
     "chargedMoveIds": [
       "THUNDERBOLT",
@@ -46385,7 +46893,9 @@
       "GRASS_KNOT",
       "PSYSHOCK",
       "SIGNAL_BEAM",
-      "SWIFT"
+      "SWIFT",
+      "BODY_SLAM",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -46466,7 +46976,8 @@
       "WILD_CHARGE",
       "SHADOW_BALL",
       "PSYCHIC",
-      "SWIFT"
+      "SWIFT",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -46536,7 +47047,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/175.png",
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
-      "PECK_FAST"
+      "PECK_FAST",
+      "ZEN_HEADBUTT_FAST"
     ],
     "chargedMoveIds": [
       "ANCIENT_POWER",
@@ -46613,7 +47125,9 @@
     "fastMoveIds": [
       "EXTRASENSORY_FAST",
       "HIDDEN_POWER_FAST",
-      "FAIRY_WIND_FAST"
+      "FAIRY_WIND_FAST",
+      "STEEL_WING_FAST",
+      "ZEN_HEADBUTT_FAST"
     ],
     "chargedMoveIds": [
       "ANCIENT_POWER",
@@ -47219,7 +47733,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/180.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "CHARGE_BEAM_FAST"
+      "CHARGE_BEAM_FAST",
+      "THUNDER_SHOCK_FAST"
     ],
     "chargedMoveIds": [
       "POWER_GEM",
@@ -47290,7 +47805,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/180.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "CHARGE_BEAM_FAST"
+      "CHARGE_BEAM_FAST",
+      "THUNDER_SHOCK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -47370,7 +47886,8 @@
       "POWER_GEM",
       "THUNDER_PUNCH",
       "BRUTAL_SWING",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "DRAGON_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -47504,7 +48021,8 @@
       "POWER_GEM",
       "THUNDER_PUNCH",
       "BRUTAL_SWING",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "DRAGON_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -47662,7 +48180,8 @@
       "POWER_GEM",
       "THUNDER_PUNCH",
       "BRUTAL_SWING",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "DRAGON_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -48092,7 +48611,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/185.png",
     "fastMoveIds": [
       "ROCK_THROW_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "STONE_EDGE",
@@ -48182,7 +48702,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/185.png",
     "fastMoveIds": [
       "ROCK_THROW_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -48282,7 +48803,9 @@
       "BLIZZARD",
       "SURF",
       "WEATHER_BALL_WATER",
-      "SCALD"
+      "SCALD",
+      "EARTHQUAKE",
+      "ICE_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -48363,7 +48886,9 @@
       "BLIZZARD",
       "SURF",
       "WEATHER_BALL_WATER",
-      "SCALD"
+      "SCALD",
+      "EARTHQUAKE",
+      "ICE_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -48808,7 +49333,8 @@
       "ENERGY_BALL",
       "DAZZLING_GLEAM",
       "SOLAR_BEAM",
-      "AERIAL_ACE"
+      "AERIAL_ACE",
+      "ACROBATICS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -48899,7 +49425,8 @@
       "ENERGY_BALL",
       "DAZZLING_GLEAM",
       "SOLAR_BEAM",
-      "AERIAL_ACE"
+      "AERIAL_ACE",
+      "ACROBATICS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -49717,7 +50244,8 @@
       "STONE_EDGE",
       "ACID_SPRAY",
       "MUD_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "AQUA_TAIL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -49797,7 +50325,8 @@
       "STONE_EDGE",
       "ACID_SPRAY",
       "MUD_BOMB",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "AQUA_TAIL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -49875,7 +50404,9 @@
       "PSYBEAM",
       "PSYCHIC",
       "FUTURESIGHT",
-      "PSYCHIC_FANGS"
+      "PSYCHIC_FANGS",
+      "LAST_RESORT",
+      "SHADOW_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -49963,7 +50494,9 @@
       "PSYBEAM",
       "PSYCHIC",
       "FUTURESIGHT",
-      "PSYCHIC_FANGS"
+      "PSYCHIC_FANGS",
+      "LAST_RESORT",
+      "SHADOW_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -50051,7 +50584,9 @@
     ],
     "chargedMoveIds": [
       "DARK_PULSE",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "LAST_RESORT",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -50139,7 +50674,9 @@
     ],
     "chargedMoveIds": [
       "DARK_PULSE",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "LAST_RESORT",
+      "PSYCHIC"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -50401,7 +50938,8 @@
       "BLIZZARD",
       "PSYCHIC",
       "FIRE_BLAST",
-      "SCALD"
+      "SCALD",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -50502,7 +51040,8 @@
       "SHADOW_BALL",
       "SLUDGE_WAVE",
       "SCALD",
-      "PSYSHOCK"
+      "PSYSHOCK",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -50586,7 +51125,8 @@
       "BLIZZARD",
       "PSYCHIC",
       "FIRE_BLAST",
-      "SCALD"
+      "SCALD",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -50690,7 +51230,8 @@
       "SHADOW_BALL",
       "SLUDGE_WAVE",
       "SCALD",
-      "PSYSHOCK"
+      "PSYSHOCK",
+      "SURF"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -55438,7 +55979,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/225.png",
     "fastMoveIds": [
-      "PRESENT_FAST"
+      "PRESENT_FAST",
+      "QUICK_ATTACK_FAST"
     ],
     "chargedMoveIds": [
       "ICE_PUNCH",
@@ -55517,7 +56059,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/225.png",
     "fastMoveIds": [
-      "PRESENT_FAST"
+      "PRESENT_FAST",
+      "QUICK_ATTACK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -55690,7 +56233,8 @@
     "chargedMoveIds": [
       "BRAVE_BIRD",
       "SKY_ATTACK",
-      "FLASH_CANNON"
+      "FLASH_CANNON",
+      "DRILL_RUN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -55846,6 +56390,7 @@
       "BRAVE_BIRD",
       "SKY_ATTACK",
       "FLASH_CANNON",
+      "DRILL_RUN",
       "SKARMORY_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -56026,7 +56571,8 @@
       "FRUSTRATION",
       "BRAVE_BIRD",
       "SKY_ATTACK",
-      "FLASH_CANNON"
+      "FLASH_CANNON",
+      "DRILL_RUN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -56315,13 +56861,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/229.png",
     "fastMoveIds": [
       "SNARL_FAST",
-      "FIRE_FANG_FAST"
+      "FIRE_FANG_FAST",
+      "INCINERATE_FAST"
     ],
     "chargedMoveIds": [
       "CRUNCH",
       "FIRE_BLAST",
       "FOUL_PLAY",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "TRAILBLAZE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -56470,14 +57018,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10048.png",
     "fastMoveIds": [
       "SNARL_FAST",
-      "FIRE_FANG_FAST"
+      "FIRE_FANG_FAST",
+      "INCINERATE_FAST"
     ],
     "chargedMoveIds": [
       "CRUNCH",
       "FIRE_BLAST",
       "FOUL_PLAY",
       "FLAMETHROWER",
-      "DARK_PULSE_PLUS"
+      "DARK_PULSE_PLUS",
+      "TRAILBLAZE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -56609,11 +57159,11 @@
         "name": "Dark Pulse +",
         "type": "dark",
         "basePower": 150,
-        "combatPower": 150,
+        "combatPower": 60,
         "energyDelta": -100,
-        "durationMs": 2000,
-        "damageWindowStartMs": 1200,
-        "damageWindowEndMs": 2000,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1400,
+        "damageWindowEndMs": 2300,
         "baseMoveName": "Dark Pulse",
         "baseMovePower": 150,
         "adventureEffect": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
@@ -56655,14 +57205,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/229.png",
     "fastMoveIds": [
       "SNARL_FAST",
-      "FIRE_FANG_FAST"
+      "FIRE_FANG_FAST",
+      "INCINERATE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "CRUNCH",
       "FIRE_BLAST",
       "FOUL_PLAY",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "TRAILBLAZE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -56753,7 +57305,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/230.png",
     "fastMoveIds": [
       "WATERFALL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "WATER_GUN_FAST"
     ],
     "chargedMoveIds": [
       "HYDRO_PUMP",
@@ -56830,7 +57383,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/230.png",
     "fastMoveIds": [
       "WATERFALL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "WATER_GUN_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -57959,7 +58513,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/238.png",
     "fastMoveIds": [
       "POWDER_SNOW_FAST",
-      "POUND_FAST"
+      "POUND_FAST",
+      "FROST_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "ICE_BEAM",
@@ -58052,7 +58607,8 @@
     "chargedMoveIds": [
       "THUNDER_PUNCH",
       "BRICK_BREAK",
-      "DISCHARGE"
+      "DISCHARGE",
+      "THUNDERBOLT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -58138,7 +58694,8 @@
     "chargedMoveIds": [
       "THUNDER_PUNCH",
       "BRICK_BREAK",
-      "DISCHARGE"
+      "DISCHARGE",
+      "THUNDERBOLT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -58226,7 +58783,8 @@
     "chargedMoveIds": [
       "BRICK_BREAK",
       "FIRE_PUNCH",
-      "FLAME_BURST"
+      "FLAME_BURST",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -58332,7 +58890,8 @@
     "chargedMoveIds": [
       "BRICK_BREAK",
       "FIRE_PUNCH",
-      "FLAME_BURST"
+      "FLAME_BURST",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -58440,7 +58999,8 @@
       "BODY_SLAM",
       "GYRO_BALL",
       "THUNDERBOLT",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "HIGH_HORSEPOWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -58496,7 +59056,8 @@
     "chargedMoveIds": [
       "PSYCHIC",
       "HYPER_BEAM",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -58568,7 +59129,8 @@
     "chargedMoveIds": [
       "PSYCHIC",
       "HYPER_BEAM",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "WILD_CHARGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -59870,7 +60432,8 @@
     "fastMoveIds": [
       "BITE_FAST",
       "IRON_TAIL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "SMACK_DOWN_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
@@ -60040,7 +60603,8 @@
     "fastMoveIds": [
       "BITE_FAST",
       "IRON_TAIL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "SMACK_DOWN_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_BLAST",
@@ -60210,7 +60774,8 @@
     "fastMoveIds": [
       "BITE_FAST",
       "IRON_TAIL_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "SMACK_DOWN_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -60329,6 +60894,8 @@
       "HYDRO_PUMP",
       "FUTURESIGHT",
       "FLY",
+      "EARTH_POWER",
+      "AEROBLAST",
       "AEROBLAST_PLUS_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -60437,6 +61004,8 @@
       "HYDRO_PUMP",
       "FUTURESIGHT",
       "FLY",
+      "EARTH_POWER",
+      "AEROBLAST",
       "AEROBLAST_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -60530,7 +61099,9 @@
       "SKY_ATTACK",
       "HYDRO_PUMP",
       "FUTURESIGHT",
-      "FLY"
+      "FLY",
+      "EARTH_POWER",
+      "AEROBLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -60637,6 +61208,8 @@
       "BRAVE_BIRD",
       "FIRE_BLAST",
       "SOLAR_BEAM",
+      "EARTHQUAKE",
+      "SACRED_FIRE",
       "SACRED_FIRE_PLUS_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -60753,6 +61326,8 @@
       "BRAVE_BIRD",
       "FIRE_BLAST",
       "SOLAR_BEAM",
+      "EARTHQUAKE",
+      "SACRED_FIRE",
       "SACRED_FIRE_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -60852,7 +61427,9 @@
     "chargedMoveIds": [
       "BRAVE_BIRD",
       "FIRE_BLAST",
-      "SOLAR_BEAM"
+      "SOLAR_BEAM",
+      "EARTHQUAKE",
+      "SACRED_FIRE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -60958,7 +61535,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/251.png",
     "fastMoveIds": [
       "CONFUSION_FAST",
-      "CHARGE_BEAM_FAST"
+      "CHARGE_BEAM_FAST",
+      "MAGICAL_LEAF_FAST"
     ],
     "chargedMoveIds": [
       "HYPER_BEAM",
@@ -61427,7 +62005,8 @@
       "AERIAL_ACE",
       "EARTHQUAKE",
       "DRAGON_CLAW",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -61579,7 +62158,8 @@
       "AERIAL_ACE",
       "EARTHQUAKE",
       "DRAGON_CLAW",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -61735,7 +62315,8 @@
       "AERIAL_ACE",
       "EARTHQUAKE",
       "DRAGON_CLAW",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -62194,7 +62775,9 @@
       "OVERHEAT",
       "BRAVE_BIRD",
       "BLAZE_KICK",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "STONE_EDGE",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -62352,12 +62935,14 @@
       "OVERHEAT",
       "BRAVE_BIRD",
       "BLAZE_KICK",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "STONE_EDGE",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
-      "BLAST_BURN",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "BLAST_BURN"
     ],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -62511,7 +63096,9 @@
       "OVERHEAT",
       "BRAVE_BIRD",
       "BLAZE_KICK",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "STONE_EDGE",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -62914,7 +63501,8 @@
       "SLUDGE_WAVE",
       "SURF",
       "MUDDY_WATER",
-      "SLUDGE"
+      "SLUDGE",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -63052,7 +63640,8 @@
       "SLUDGE_WAVE",
       "SURF",
       "MUDDY_WATER",
-      "SLUDGE"
+      "SLUDGE",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -63191,7 +63780,8 @@
       "SLUDGE_WAVE",
       "SURF",
       "MUDDY_WATER",
-      "SLUDGE"
+      "SLUDGE",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -65115,7 +65705,8 @@
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
       "FEINT_ATTACK_FAST",
-      "SNARL_FAST"
+      "SNARL_FAST",
+      "BULLET_SEED_FAST"
     ],
     "chargedMoveIds": [
       "LEAF_BLADE",
@@ -65225,7 +65816,8 @@
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
       "FEINT_ATTACK_FAST",
-      "SNARL_FAST"
+      "SNARL_FAST",
+      "BULLET_SEED_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -66333,7 +66925,8 @@
       "PSYCHIC",
       "DAZZLING_GLEAM",
       "SHADOW_BALL",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -66488,7 +67081,8 @@
       "PSYCHIC",
       "DAZZLING_GLEAM",
       "SHADOW_BALL",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -66628,7 +67222,8 @@
       "PSYCHIC",
       "DAZZLING_GLEAM",
       "SHADOW_BALL",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -66709,7 +67304,8 @@
       "PSYCHIC",
       "DAZZLING_GLEAM",
       "SHADOW_BALL",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -67063,7 +67659,8 @@
     "chargedMoveIds": [
       "DYNAMIC_PUNCH",
       "SEED_BOMB",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "GRASS_KNOT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -67393,7 +67990,8 @@
     "chargedMoveIds": [
       "HYPER_BEAM",
       "PLAY_ROUGH",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -67451,7 +68049,8 @@
       "FRUSTRATION",
       "HYPER_BEAM",
       "PLAY_ROUGH",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -67675,7 +68274,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/292.png",
     "fastMoveIds": [
       "BUG_BITE_FAST",
-      "SHADOW_CLAW_FAST"
+      "SHADOW_CLAW_FAST",
+      "STRUGGLE_BUG_FAST"
     ],
     "chargedMoveIds": [
       "SHADOW_SNEAK",
@@ -68277,7 +68877,8 @@
       "CLOSE_COMBAT",
       "DYNAMIC_PUNCH",
       "SUPER_POWER",
-      "UPPER_HAND"
+      "UPPER_HAND",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -68356,7 +68957,8 @@
       "CLOSE_COMBAT",
       "DYNAMIC_PUNCH",
       "SUPER_POWER",
-      "UPPER_HAND"
+      "UPPER_HAND",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -68847,8 +69449,8 @@
       ]
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -68937,7 +69539,8 @@
       "FOUL_PLAY",
       "SHADOW_SNEAK",
       "DAZZLING_GLEAM",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "NIGHT_SHADE_PLUS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -68973,8 +69576,8 @@
       "defensiveScore": 8
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -69030,8 +69633,32 @@
           "cpBoostAdditionalLevel": 2,
           "plusMoveMultiplier": 1.3
         }
-      ]
-    }
+      ],
+      "plusMove": {
+        "moveId": "NIGHT_SHADE_PLUS",
+        "name": "Night Shade +",
+        "type": "ghost",
+        "basePower": 160,
+        "combatPower": 55,
+        "energyDelta": -100,
+        "durationMs": 2500,
+        "damageWindowStartMs": 2000,
+        "damageWindowEndMs": 2400,
+        "baseMoveName": "Night Shade",
+        "baseMovePower": 60,
+        "adventureEffect": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+        "raidEffect": "Super Mega Raid Ghost-type Plus Move (160 to 208 power).",
+        "powersByLevel": {
+          "1": 160,
+          "2": 176,
+          "3": 192,
+          "4": 208
+        }
+      }
+    },
+    "specialMoveIds": [
+      "NIGHT_SHADE_PLUS"
+    ]
   },
   {
     "id": "sableye-shadow",
@@ -70052,7 +70679,8 @@
       "STONE_EDGE",
       "HEAVY_SLAM",
       "ROCK_TOMB",
-      "METEOR_BEAM"
+      "METEOR_BEAM",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -70213,7 +70841,8 @@
       "STONE_EDGE",
       "HEAVY_SLAM",
       "ROCK_TOMB",
-      "METEOR_BEAM"
+      "METEOR_BEAM",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -70384,7 +71013,8 @@
       "STONE_EDGE",
       "HEAVY_SLAM",
       "ROCK_TOMB",
-      "METEOR_BEAM"
+      "METEOR_BEAM",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -71001,8 +71631,8 @@
       "defensiveScore": 1
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -71091,7 +71721,8 @@
       "WILD_CHARGE",
       "FLAME_BURST",
       "OVERHEAT",
-      "PSYCHIC_FANGS"
+      "PSYCHIC_FANGS",
+      "DISCHARGE_PLUS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -71131,8 +71762,8 @@
       "defensiveScore": 1
     },
     "megaData": {
-      "hasSuperMax": false,
-      "maxMegaLevel": 3,
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
       "levels": [
         {
           "level": 1,
@@ -71188,8 +71819,32 @@
           "cpBoostAdditionalLevel": 2,
           "plusMoveMultiplier": 1.3
         }
-      ]
-    }
+      ],
+      "plusMove": {
+        "moveId": "DISCHARGE_PLUS",
+        "name": "Discharge +",
+        "type": "electric",
+        "basePower": 150,
+        "combatPower": 50,
+        "energyDelta": -100,
+        "durationMs": 2500,
+        "damageWindowStartMs": 1700,
+        "damageWindowEndMs": 2100,
+        "baseMoveName": "Discharge",
+        "baseMovePower": 65,
+        "adventureEffect": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
+        "raidEffect": "Super Mega Raid Electric-type Plus Move (150 to 195 power).",
+        "powersByLevel": {
+          "1": 150,
+          "2": 165,
+          "3": 180,
+          "4": 195
+        }
+      }
+    },
+    "specialMoveIds": [
+      "DISCHARGE_PLUS"
+    ]
   },
   {
     "id": "manectric-shadow",
@@ -71422,12 +72077,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/313.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "TACKLE_FAST"
+      "TACKLE_FAST",
+      "INFESTATION_FAST"
     ],
     "chargedMoveIds": [
       "SIGNAL_BEAM",
       "BUG_BUZZ",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "LUNGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -71497,12 +72154,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/314.png",
     "fastMoveIds": [
       "STRUGGLE_BUG_FAST",
-      "TACKLE_FAST"
+      "TACKLE_FAST",
+      "INFESTATION_FAST"
     ],
     "chargedMoveIds": [
       "SILVER_WIND",
       "BUG_BUZZ",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "SHADOW_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -74496,7 +75155,8 @@
       "BOOMBURST",
       "SCORCHING_SANDS",
       "SAND_TOMB",
-      "TWISTER"
+      "TWISTER",
+      "EARTH_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -74596,7 +75256,8 @@
       "BOOMBURST",
       "SCORCHING_SANDS",
       "SAND_TOMB",
-      "TWISTER"
+      "TWISTER",
+      "EARTH_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -74683,7 +75344,8 @@
       "BOOMBURST",
       "SCORCHING_SANDS",
       "SAND_TOMB",
-      "TWISTER"
+      "TWISTER",
+      "EARTH_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -75337,7 +75999,8 @@
       "SKY_ATTACK",
       "DAZZLING_GLEAM",
       "DRAGON_PULSE",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "MOONBLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -75490,7 +76153,8 @@
       "SKY_ATTACK",
       "DAZZLING_GLEAM",
       "DRAGON_PULSE",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "MOONBLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -75652,7 +76316,8 @@
       "SKY_ATTACK",
       "DAZZLING_GLEAM",
       "DRAGON_PULSE",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "MOONBLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -77613,7 +78278,8 @@
       "CROSS_POISON",
       "WATER_PULSE",
       "ROCK_BLAST",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -77687,7 +78353,8 @@
       "CROSS_POISON",
       "WATER_PULSE",
       "ROCK_BLAST",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -79550,7 +80217,8 @@
       "DARK_PULSE",
       "THUNDER",
       "MEGAHORN",
-      "PAYBACK"
+      "PAYBACK",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -79686,7 +80354,8 @@
       "DARK_PULSE",
       "THUNDER",
       "MEGAHORN",
-      "PAYBACK"
+      "PAYBACK",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -79823,7 +80492,8 @@
       "DARK_PULSE",
       "THUNDER",
       "MEGAHORN",
-      "PAYBACK"
+      "PAYBACK",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -80977,12 +81647,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/365.png",
     "fastMoveIds": [
       "WATERFALL_FAST",
-      "FROST_BREATH_FAST"
+      "FROST_BREATH_FAST",
+      "POWDER_SNOW_FAST"
     ],
     "chargedMoveIds": [
       "BLIZZARD",
       "EARTHQUAKE",
-      "WATER_PULSE"
+      "WATER_PULSE",
+      "ICICLE_SPEAR"
     ],
     "eliteFastMoveIds": [
       "POWDER_SNOW_FAST"
@@ -81071,13 +81743,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/365.png",
     "fastMoveIds": [
       "WATERFALL_FAST",
-      "FROST_BREATH_FAST"
+      "FROST_BREATH_FAST",
+      "POWDER_SNOW_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "BLIZZARD",
       "EARTHQUAKE",
-      "WATER_PULSE"
+      "WATER_PULSE",
+      "ICICLE_SPEAR"
     ],
     "eliteFastMoveIds": [
       "POWDER_SNOW_FAST"
@@ -81154,12 +81828,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/365.png",
     "fastMoveIds": [
       "WATERFALL_FAST",
-      "FROST_BREATH_FAST"
+      "FROST_BREATH_FAST",
+      "POWDER_SNOW_FAST"
     ],
     "chargedMoveIds": [
       "BLIZZARD",
       "EARTHQUAKE",
-      "WATER_PULSE"
+      "WATER_PULSE",
+      "ICICLE_SPEAR"
     ],
     "eliteFastMoveIds": [
       "POWDER_SNOW_FAST"
@@ -81970,7 +82646,8 @@
       "DRACO_METEOR",
       "FLY",
       "BRUTAL_SWING",
-      "CRUNCH"
+      "CRUNCH",
+      "OUTRAGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -82126,7 +82803,8 @@
       "DRACO_METEOR",
       "FLY",
       "BRUTAL_SWING",
-      "CRUNCH"
+      "CRUNCH",
+      "OUTRAGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -82283,7 +82961,8 @@
       "DRACO_METEOR",
       "FLY",
       "BRUTAL_SWING",
-      "CRUNCH"
+      "CRUNCH",
+      "OUTRAGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -83069,12 +83748,14 @@
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
       "ZEN_HEADBUTT_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "SHADOW_CLAW_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHIC",
       "FLASH_CANNON",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "METEOR_MASH"
     ],
     "eliteFastMoveIds": [
       "SHADOW_CLAW_FAST"
@@ -83256,12 +83937,14 @@
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
       "ZEN_HEADBUTT_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "SHADOW_CLAW_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHIC",
       "FLASH_CANNON",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "METEOR_MASH"
     ],
     "eliteFastMoveIds": [
       "SHADOW_CLAW_FAST"
@@ -83427,13 +84110,15 @@
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
       "ZEN_HEADBUTT_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "SHADOW_CLAW_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "PSYCHIC",
       "FLASH_CANNON",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "METEOR_MASH"
     ],
     "eliteFastMoveIds": [
       "SHADOW_CLAW_FAST"
@@ -83541,12 +84226,14 @@
     "fastMoveIds": [
       "BULLET_PUNCH_FAST",
       "ZEN_HEADBUTT_FAST",
-      "FURY_CUTTER_FAST"
+      "FURY_CUTTER_FAST",
+      "SHADOW_CLAW_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHIC",
       "FLASH_CANNON",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "METEOR_MASH"
     ],
     "eliteFastMoveIds": [
       "SHADOW_CLAW_FAST"
@@ -83674,7 +84361,9 @@
     "chargedMoveIds": [
       "STONE_EDGE",
       "ZAP_CANNON",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "METEOR_BEAM",
+      "EARTHQUAKE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -83780,7 +84469,9 @@
       "FRUSTRATION",
       "STONE_EDGE",
       "ZAP_CANNON",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "METEOR_BEAM",
+      "EARTHQUAKE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -83872,7 +84563,9 @@
     "chargedMoveIds": [
       "STONE_EDGE",
       "ZAP_CANNON",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "METEOR_BEAM",
+      "EARTHQUAKE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -83979,7 +84672,9 @@
     "chargedMoveIds": [
       "BLIZZARD",
       "EARTHQUAKE",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ICE_BEAM",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84069,7 +84764,9 @@
       "FRUSTRATION",
       "BLIZZARD",
       "EARTHQUAKE",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ICE_BEAM",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84145,7 +84842,9 @@
     "chargedMoveIds": [
       "BLIZZARD",
       "EARTHQUAKE",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ICE_BEAM",
+      "THUNDER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84236,7 +84935,8 @@
     "chargedMoveIds": [
       "FLASH_CANNON",
       "HYPER_BEAM",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ZAP_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84360,7 +85060,8 @@
       "FRUSTRATION",
       "FLASH_CANNON",
       "HYPER_BEAM",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ZAP_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84470,7 +85171,8 @@
     "chargedMoveIds": [
       "FLASH_CANNON",
       "HYPER_BEAM",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ZAP_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84597,7 +85299,8 @@
       "PSYCHIC",
       "OUTRAGE",
       "THUNDER",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "MIST_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84776,7 +85479,8 @@
       "PSYCHIC",
       "OUTRAGE",
       "THUNDER",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "MIST_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -84941,7 +85645,8 @@
       "PSYCHIC",
       "OUTRAGE",
       "THUNDER",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "MIST_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -85047,7 +85752,8 @@
       "PSYCHIC",
       "OUTRAGE",
       "THUNDER",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "MIST_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -85167,7 +85873,8 @@
       "PSYCHIC",
       "DRAGON_CLAW",
       "SOLAR_BEAM",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "LUSTER_PURGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -85344,7 +86051,8 @@
       "PSYCHIC",
       "DRAGON_CLAW",
       "SOLAR_BEAM",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "LUSTER_PURGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -85508,7 +86216,8 @@
       "PSYCHIC",
       "DRAGON_CLAW",
       "SOLAR_BEAM",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "LUSTER_PURGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -85613,7 +86322,8 @@
       "PSYCHIC",
       "DRAGON_CLAW",
       "SOLAR_BEAM",
-      "AURA_SPHERE"
+      "AURA_SPHERE",
+      "LUSTER_PURGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -85877,7 +86587,9 @@
       "ORIGIN_PULSE"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "ORIGIN_PULSE"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": true,
@@ -86097,6 +86809,7 @@
       "EARTHQUAKE",
       "FIRE_BLAST",
       "SOLAR_BEAM",
+      "FIRE_PUNCH",
       "PRECIPICE_BLADES"
     ],
     "eliteFastMoveIds": [],
@@ -86238,10 +86951,14 @@
       "EARTHQUAKE",
       "FIRE_BLAST",
       "SOLAR_BEAM",
+      "FIRE_PUNCH",
       "PRECIPICE_BLADES"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "FIRE_PUNCH",
+      "PRECIPICE_BLADES"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": true,
@@ -86384,6 +87101,7 @@
       "EARTHQUAKE",
       "FIRE_BLAST",
       "SOLAR_BEAM",
+      "FIRE_PUNCH",
       "PRECIPICE_BLADES"
     ],
     "eliteFastMoveIds": [],
@@ -86466,12 +87184,15 @@
       "OUTRAGE",
       "AERIAL_ACE",
       "ANCIENT_POWER",
+      "HURRICANE",
+      "BREAKING_SWIPE",
       "DRAGON_ASCENT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
       "HURRICANE",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "DRAGON_ASCENT"
     ],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -86623,12 +87344,15 @@
       "OUTRAGE",
       "AERIAL_ACE",
       "ANCIENT_POWER",
+      "HURRICANE",
+      "BREAKING_SWIPE",
       "DRAGON_ASCENT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
       "HURRICANE",
-      "BREAKING_SWIPE"
+      "BREAKING_SWIPE",
+      "DRAGON_ASCENT"
     ],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -87022,7 +87746,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10002.png",
     "fastMoveIds": [
       "ZEN_HEADBUTT_FAST",
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "PSYCHO_BOOST",
@@ -87531,7 +88256,8 @@
       "STONE_EDGE",
       "SOLAR_BEAM",
       "EARTHQUAKE",
-      "SAND_TOMB"
+      "SAND_TOMB",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -87615,7 +88341,8 @@
       "STONE_EDGE",
       "SOLAR_BEAM",
       "EARTHQUAKE",
-      "SAND_TOMB"
+      "SAND_TOMB",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -88066,7 +88793,8 @@
     "chargedMoveIds": [
       "SOLAR_BEAM",
       "FLAMETHROWER",
-      "CLOSE_COMBAT"
+      "CLOSE_COMBAT",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -88162,7 +88890,8 @@
       "FRUSTRATION",
       "SOLAR_BEAM",
       "FLAMETHROWER",
-      "CLOSE_COMBAT"
+      "CLOSE_COMBAT",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -88572,7 +89301,8 @@
       "HYDRO_PUMP",
       "BLIZZARD",
       "FLASH_CANNON",
-      "DRILL_PECK"
+      "DRILL_PECK",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -88685,7 +89415,8 @@
       "HYDRO_PUMP",
       "BLIZZARD",
       "FLASH_CANNON",
-      "DRILL_PECK"
+      "DRILL_PECK",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -89108,13 +89839,15 @@
     "fastMoveIds": [
       "WING_ATTACK_FAST",
       "QUICK_ATTACK_FAST",
-      "SAND_ATTACK_FAST"
+      "SAND_ATTACK_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "BRAVE_BIRD",
       "HEAT_WAVE",
       "CLOSE_COMBAT",
-      "FLY"
+      "FLY",
+      "BLAZE_KICK"
     ],
     "eliteFastMoveIds": [
       "GUST_FAST"
@@ -89247,13 +89980,15 @@
     "fastMoveIds": [
       "WING_ATTACK_FAST",
       "QUICK_ATTACK_FAST",
-      "SAND_ATTACK_FAST"
+      "SAND_ATTACK_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "BRAVE_BIRD",
       "HEAT_WAVE",
       "CLOSE_COMBAT",
       "FLY",
+      "BLAZE_KICK",
       "STARAPTOR_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [
@@ -89381,7 +90116,7 @@
         "name": "Brave Bird +",
         "type": "flying",
         "basePower": 150,
-        "combatPower": 150,
+        "combatPower": 70,
         "energyDelta": -100,
         "durationMs": 2000,
         "damageWindowStartMs": 1000,
@@ -89427,14 +90162,16 @@
     "fastMoveIds": [
       "WING_ATTACK_FAST",
       "QUICK_ATTACK_FAST",
-      "SAND_ATTACK_FAST"
+      "SAND_ATTACK_FAST",
+      "GUST_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "BRAVE_BIRD",
       "HEAT_WAVE",
       "CLOSE_COMBAT",
-      "FLY"
+      "FLY",
+      "BLAZE_KICK"
     ],
     "eliteFastMoveIds": [
       "GUST_FAST"
@@ -89513,7 +90250,11 @@
     "chargedMoveIds": [
       "HYPER_FANG",
       "CRUNCH",
-      "GRASS_KNOT"
+      "GRASS_KNOT",
+      "ICE_BEAM",
+      "THUNDERBOLT",
+      "SHADOW_BALL",
+      "SUPER_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -89576,7 +90317,11 @@
       "FRUSTRATION",
       "HYPER_FANG",
       "CRUNCH",
-      "GRASS_KNOT"
+      "GRASS_KNOT",
+      "ICE_BEAM",
+      "THUNDERBOLT",
+      "SHADOW_BALL",
+      "SUPER_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -90240,7 +90985,8 @@
     "chargedMoveIds": [
       "HYPER_BEAM",
       "WILD_CHARGE",
-      "CRUNCH"
+      "CRUNCH",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -90312,7 +91058,8 @@
       "FRUSTRATION",
       "HYPER_BEAM",
       "WILD_CHARGE",
-      "CRUNCH"
+      "CRUNCH",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -90470,14 +91217,16 @@
       "POISON_JAB_FAST",
       "RAZOR_LEAF_FAST",
       "MAGICAL_LEAF_FAST",
-      "POISON_STING_FAST"
+      "POISON_STING_FAST",
+      "BULLET_SEED_FAST"
     ],
     "chargedMoveIds": [
       "SOLAR_BEAM",
       "SLUDGE_BOMB",
       "DAZZLING_GLEAM",
       "GRASS_KNOT",
-      "LEAF_STORM"
+      "LEAF_STORM",
+      "WEATHER_BALL_FIRE"
     ],
     "eliteFastMoveIds": [
       "BULLET_SEED_FAST"
@@ -93920,7 +94669,8 @@
     "chargedMoveIds": [
       "SHADOW_BALL",
       "DARK_PULSE",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "MYSTICAL_FIRE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -93994,7 +94744,8 @@
       "FRUSTRATION",
       "SHADOW_BALL",
       "DARK_PULSE",
-      "DAZZLING_GLEAM"
+      "DAZZLING_GLEAM",
+      "MYSTICAL_FIRE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -95762,7 +96513,8 @@
       "FIRE_BLAST",
       "SAND_TOMB",
       "BREAKING_SWIPE",
-      "TWISTER"
+      "TWISTER",
+      "EARTH_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -95905,7 +96657,8 @@
       "FIRE_BLAST",
       "SAND_TOMB",
       "BREAKING_SWIPE",
-      "TWISTER"
+      "TWISTER",
+      "EARTH_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -96050,7 +96803,8 @@
       "FIRE_BLAST",
       "SAND_TOMB",
       "BREAKING_SWIPE",
-      "TWISTER"
+      "TWISTER",
+      "EARTH_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -96263,7 +97017,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/448.png",
     "fastMoveIds": [
       "COUNTER_FAST",
-      "BULLET_PUNCH_FAST"
+      "BULLET_PUNCH_FAST",
+      "FORCE_PALM_FAST"
     ],
     "chargedMoveIds": [
       "FLASH_CANNON",
@@ -96428,7 +97183,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10059.png",
     "fastMoveIds": [
       "COUNTER_FAST",
-      "BULLET_PUNCH_FAST"
+      "BULLET_PUNCH_FAST",
+      "FORCE_PALM_FAST"
     ],
     "chargedMoveIds": [
       "FLASH_CANNON",
@@ -98154,7 +98910,8 @@
       "ENERGY_BALL",
       "OUTRAGE",
       "WEATHER_BALL_ICE",
-      "ICY_WIND"
+      "ICY_WIND",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -98313,7 +99070,8 @@
       "ENERGY_BALL",
       "OUTRAGE",
       "WEATHER_BALL_ICE",
-      "ICY_WIND"
+      "ICY_WIND",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -98474,7 +99232,8 @@
       "ENERGY_BALL",
       "OUTRAGE",
       "WEATHER_BALL_ICE",
-      "ICY_WIND"
+      "ICY_WIND",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -98888,10 +99647,13 @@
       "ZAP_CANNON",
       "WILD_CHARGE",
       "FLASH_CANNON",
-      "MIRROR_SHOT"
+      "MIRROR_SHOT",
+      "MAGNET_BOMB"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "MAGNET_BOMB"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": true,
     "isMegaEligible": false,
@@ -99003,10 +99765,13 @@
       "ZAP_CANNON",
       "WILD_CHARGE",
       "FLASH_CANNON",
-      "MIRROR_SHOT"
+      "MIRROR_SHOT",
+      "MAGNET_BOMB"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "MAGNET_BOMB"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": true,
     "isMegaEligible": false,
@@ -99117,7 +99882,8 @@
       "HYPER_BEAM",
       "EARTHQUAKE",
       "SOLAR_BEAM",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99181,7 +99947,8 @@
       "SKULL_BASH",
       "SUPER_POWER",
       "BREAKING_SWIPE",
-      "DRILL_RUN"
+      "DRILL_RUN",
+      "ROCK_WRECKER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99301,7 +100068,8 @@
       "SKULL_BASH",
       "SUPER_POWER",
       "BREAKING_SWIPE",
-      "DRILL_RUN"
+      "DRILL_RUN",
+      "ROCK_WRECKER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99408,7 +100176,8 @@
       "SKULL_BASH",
       "SUPER_POWER",
       "BREAKING_SWIPE",
-      "DRILL_RUN"
+      "DRILL_RUN",
+      "ROCK_WRECKER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99708,7 +100477,8 @@
       "THUNDER_PUNCH",
       "WILD_CHARGE",
       "THUNDER",
-      "ICE_PUNCH"
+      "ICE_PUNCH",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99794,7 +100564,8 @@
       "THUNDER_PUNCH",
       "WILD_CHARGE",
       "THUNDER",
-      "ICE_PUNCH"
+      "ICE_PUNCH",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99867,7 +100638,8 @@
       "THUNDER_PUNCH",
       "WILD_CHARGE",
       "THUNDER",
-      "ICE_PUNCH"
+      "ICE_PUNCH",
+      "FLAMETHROWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -99955,7 +100727,8 @@
       "FIRE_PUNCH",
       "FIRE_BLAST",
       "PSYCHIC",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "THUNDERBOLT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -100062,7 +100835,8 @@
       "FIRE_PUNCH",
       "FIRE_BLAST",
       "PSYCHIC",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "THUNDERBOLT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -100156,7 +100930,8 @@
       "FIRE_PUNCH",
       "FIRE_BLAST",
       "PSYCHIC",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "THUNDERBOLT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -100267,7 +101042,8 @@
       "DAZZLING_GLEAM",
       "AERIAL_ACE",
       "FLAMETHROWER",
-      "PSYSHOCK"
+      "PSYSHOCK",
+      "AURA_SPHERE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -100442,12 +101218,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/470.png",
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
-      "QUICK_ATTACK_FAST"
+      "QUICK_ATTACK_FAST",
+      "BULLET_SEED_FAST"
     ],
     "chargedMoveIds": [
       "SOLAR_BEAM",
       "LEAF_BLADE",
-      "ENERGY_BALL"
+      "ENERGY_BALL",
+      "LAST_RESORT"
     ],
     "eliteFastMoveIds": [
       "BULLET_SEED_FAST"
@@ -100548,12 +101326,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/470.png",
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
-      "QUICK_ATTACK_FAST"
+      "QUICK_ATTACK_FAST",
+      "BULLET_SEED_FAST"
     ],
     "chargedMoveIds": [
       "SOLAR_BEAM",
       "LEAF_BLADE",
-      "ENERGY_BALL"
+      "ENERGY_BALL",
+      "LAST_RESORT"
     ],
     "eliteFastMoveIds": [
       "BULLET_SEED_FAST"
@@ -100661,7 +101441,9 @@
     "chargedMoveIds": [
       "AVALANCHE",
       "ICY_WIND",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "LAST_RESORT",
+      "WATER_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -100749,7 +101531,9 @@
     "chargedMoveIds": [
       "AVALANCHE",
       "ICY_WIND",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "LAST_RESORT",
+      "WATER_PULSE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101003,7 +101787,8 @@
       "BULLDOZE",
       "STONE_EDGE",
       "HIGH_HORSEPOWER",
-      "ICICLE_SPEAR"
+      "ICICLE_SPEAR",
+      "ANCIENT_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101087,7 +101872,8 @@
       "BULLDOZE",
       "STONE_EDGE",
       "HIGH_HORSEPOWER",
-      "ICICLE_SPEAR"
+      "ICICLE_SPEAR",
+      "ANCIENT_POWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101171,7 +101957,8 @@
       "SOLAR_BEAM",
       "HYPER_BEAM",
       "ZAP_CANNON",
-      "BLIZZARD"
+      "BLIZZARD",
+      "TRI_ATTACK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101233,7 +102020,8 @@
       "SOLAR_BEAM",
       "HYPER_BEAM",
       "ZAP_CANNON",
-      "BLIZZARD"
+      "BLIZZARD",
+      "TRI_ATTACK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101297,7 +102085,9 @@
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "PSYCHIC",
-      "LEAF_BLADE"
+      "LEAF_BLADE",
+      "SACRED_SWORD",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101448,7 +102238,9 @@
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "PSYCHIC",
-      "LEAF_BLADE"
+      "LEAF_BLADE",
+      "SYNCHRONOISE",
+      "SACRED_SWORD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101586,7 +102378,9 @@
       "FRUSTRATION",
       "CLOSE_COMBAT",
       "PSYCHIC",
-      "LEAF_BLADE"
+      "LEAF_BLADE",
+      "SACRED_SWORD",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101665,7 +102459,9 @@
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "PSYCHIC",
-      "LEAF_BLADE"
+      "LEAF_BLADE",
+      "SACRED_SWORD",
+      "SYNCHRONOISE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -101962,7 +102758,8 @@
       "DARK_PULSE",
       "POLTERGEIST",
       "SHADOW_PUNCH",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "SHADOW_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -102039,7 +102836,8 @@
       "DARK_PULSE",
       "POLTERGEIST",
       "SHADOW_PUNCH",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "SHADOW_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -104232,7 +105030,8 @@
     "chargedMoveIds": [
       "AURORA_BEAM",
       "MOONBLAST",
-      "FUTURESIGHT"
+      "FUTURESIGHT",
+      "GRASS_KNOT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -104307,7 +105106,8 @@
       "FRUSTRATION",
       "AURORA_BEAM",
       "MOONBLAST",
-      "FUTURESIGHT"
+      "FUTURESIGHT",
+      "GRASS_KNOT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -104530,12 +105330,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/491.png",
     "fastMoveIds": [
       "SNARL_FAST",
-      "FEINT_ATTACK_FAST"
+      "FEINT_ATTACK_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "FOCUS_BLAST",
       "SHADOW_BALL",
-      "DARK_PULSE"
+      "DARK_PULSE",
+      "FOUL_PLAY",
+      "SLUDGE_BOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -104606,13 +105409,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/491.png",
     "fastMoveIds": [
       "SNARL_FAST",
-      "FEINT_ATTACK_FAST"
+      "FEINT_ATTACK_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "FOCUS_BLAST",
       "SHADOW_BALL",
-      "DARK_PULSE"
+      "DARK_PULSE",
+      "FOUL_PLAY",
+      "SLUDGE_BOMB"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -104685,7 +105491,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/492.png",
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
-      "ZEN_HEADBUTT_FAST"
+      "ZEN_HEADBUTT_FAST",
+      "MAGICAL_LEAF_FAST"
     ],
     "chargedMoveIds": [
       "ENERGY_BALL",
@@ -104694,7 +105501,9 @@
       "SEED_FLARE"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "SEED_FLARE"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": false,
@@ -104788,7 +105597,9 @@
       "SEED_FLARE"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "SEED_FLARE"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": false,
@@ -106732,7 +107543,8 @@
     "chargedMoveIds": [
       "GRASS_KNOT",
       "LEAF_TORNADO",
-      "AERIAL_ACE"
+      "AERIAL_ACE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -106823,7 +107635,8 @@
       "FRUSTRATION",
       "GRASS_KNOT",
       "LEAF_TORNADO",
-      "AERIAL_ACE"
+      "AERIAL_ACE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -107285,7 +108098,8 @@
       "HEAT_WAVE",
       "ROCK_SLIDE",
       "FOCUS_BLAST",
-      "FLAME_CHARGE"
+      "FLAME_CHARGE",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -107382,7 +108196,8 @@
       "HEAT_WAVE",
       "ROCK_SLIDE",
       "FOCUS_BLAST",
-      "FLAME_CHARGE"
+      "FLAME_CHARGE",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -107790,7 +108605,8 @@
       "BLIZZARD",
       "MEGAHORN",
       "RAZOR_SHELL",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -108078,7 +108894,8 @@
       "BLIZZARD",
       "MEGAHORN",
       "RAZOR_SHELL",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -111176,7 +111993,8 @@
       "ROCK_SLIDE",
       "SOLAR_BEAM",
       "SUPER_POWER",
-      "HEAVY_SLAM"
+      "HEAVY_SLAM",
+      "METEOR_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -111284,7 +112102,8 @@
       "ROCK_SLIDE",
       "SOLAR_BEAM",
       "SUPER_POWER",
-      "HEAVY_SLAM"
+      "HEAVY_SLAM",
+      "METEOR_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -111378,7 +112197,8 @@
       "ROCK_SLIDE",
       "SOLAR_BEAM",
       "SUPER_POWER",
-      "HEAVY_SLAM"
+      "HEAVY_SLAM",
+      "METEOR_BEAM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -112501,7 +113321,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/531.png",
     "fastMoveIds": [
       "POUND_FAST",
-      "ZEN_HEADBUTT_FAST"
+      "ZEN_HEADBUTT_FAST",
+      "CHARGE_BEAM_FAST"
     ],
     "chargedMoveIds": [
       "DISARMING_VOICE",
@@ -112510,7 +113331,9 @@
       "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "BODY_SLAM"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": true,
@@ -112619,7 +113442,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10069.png",
     "fastMoveIds": [
       "POUND_FAST",
-      "ZEN_HEADBUTT_FAST"
+      "ZEN_HEADBUTT_FAST",
+      "CHARGE_BEAM_FAST"
     ],
     "chargedMoveIds": [
       "DISARMING_VOICE",
@@ -112628,7 +113452,9 @@
       "BODY_SLAM"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "BODY_SLAM"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": true,
@@ -113067,7 +113893,8 @@
     "chargedMoveIds": [
       "DYNAMIC_PUNCH",
       "FOCUS_BLAST",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -113147,7 +113974,8 @@
       "FRUSTRATION",
       "DYNAMIC_PUNCH",
       "FOCUS_BLAST",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -113958,7 +114786,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/542.png",
     "fastMoveIds": [
       "RAZOR_LEAF_FAST",
-      "BUG_BITE_FAST"
+      "BUG_BITE_FAST",
+      "SHADOW_CLAW_FAST"
     ],
     "chargedMoveIds": [
       "LEAF_BLADE",
@@ -117913,7 +118742,8 @@
     "chargedMoveIds": [
       "SHADOW_BALL",
       "DARK_PULSE",
-      "PSYCHIC"
+      "PSYCHIC",
+      "ENERGY_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -117986,7 +118816,8 @@
       "FRUSTRATION",
       "SHADOW_BALL",
       "DARK_PULSE",
-      "PSYCHIC"
+      "PSYCHIC",
+      "ENERGY_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -118236,13 +119067,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/565.png",
     "fastMoveIds": [
       "WATER_GUN_FAST",
-      "ROCK_THROW_FAST"
+      "ROCK_THROW_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "SURF",
       "ANCIENT_POWER",
       "BODY_SLAM",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -118326,14 +119159,16 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/565.png",
     "fastMoveIds": [
       "WATER_GUN_FAST",
-      "ROCK_THROW_FAST"
+      "ROCK_THROW_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "SURF",
       "ANCIENT_POWER",
       "BODY_SLAM",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "ROCK_SLIDE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -119656,7 +120491,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/571.png",
     "fastMoveIds": [
       "SHADOW_CLAW_FAST",
-      "SNARL_FAST"
+      "SNARL_FAST",
+      "SUCKER_PUNCH_FAST"
     ],
     "chargedMoveIds": [
       "FOUL_PLAY",
@@ -119664,7 +120500,9 @@
       "FLAMETHROWER",
       "NIGHT_SHADE"
     ],
-    "eliteFastMoveIds": [],
+    "eliteFastMoveIds": [
+      "SUCKER_PUNCH_FAST"
+    ],
     "eliteChargedMoveIds": [],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -119738,7 +120576,8 @@
       "FOUL_PLAY",
       "SLUDGE_BOMB",
       "FLAMETHROWER",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -120650,7 +121489,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/579.png",
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
-      "ZEN_HEADBUTT_FAST"
+      "ZEN_HEADBUTT_FAST",
+      "CHARM_FAST"
     ],
     "chargedMoveIds": [
       "FUTURESIGHT",
@@ -120725,7 +121565,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/579.png",
     "fastMoveIds": [
       "HIDDEN_POWER_FAST",
-      "ZEN_HEADBUTT_FAST"
+      "ZEN_HEADBUTT_FAST",
+      "CHARM_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -121296,7 +122137,8 @@
     "chargedMoveIds": [
       "BLIZZARD",
       "FLASH_CANNON",
-      "SIGNAL_BEAM"
+      "SIGNAL_BEAM",
+      "AVALANCHE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -121806,7 +122648,8 @@
       "MEGAHORN",
       "ACID_SPRAY",
       "DRILL_RUN",
-      "AERIAL_ACE"
+      "AERIAL_ACE",
+      "RAZOR_SHELL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -121901,7 +122744,8 @@
       "MEGAHORN",
       "ACID_SPRAY",
       "DRILL_RUN",
-      "AERIAL_ACE"
+      "AERIAL_ACE",
+      "RAZOR_SHELL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -123926,12 +124770,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/603.png",
     "fastMoveIds": [
       "ACID_FAST",
-      "SPARK_FAST"
+      "SPARK_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "CRUNCH",
       "THUNDERBOLT",
-      "DISCHARGE"
+      "DISCHARGE",
+      "AQUA_TAIL",
+      "LUNGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -123994,14 +124841,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/604.png",
     "fastMoveIds": [
       "ACID_FAST",
-      "SPARK_FAST"
+      "SPARK_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "CRUNCH",
       "THUNDERBOLT",
       "ACID_SPRAY",
       "DRAGON_CLAW",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "LUNGE",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [
       "VOLT_SWITCH_FAST"
@@ -124636,13 +125486,15 @@
     "fastMoveIds": [
       "HEX_FAST",
       "FIRE_SPIN_FAST",
-      "INCINERATE_FAST"
+      "INCINERATE_FAST",
+      "ASTONISH_FAST"
     ],
     "chargedMoveIds": [
       "ENERGY_BALL",
       "SHADOW_BALL",
       "OVERHEAT",
-      "FLAME_CHARGE"
+      "FLAME_CHARGE",
+      "POLTERGEIST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -124803,13 +125655,15 @@
     "fastMoveIds": [
       "HEX_FAST",
       "FIRE_SPIN_FAST",
-      "INCINERATE_FAST"
+      "INCINERATE_FAST",
+      "ASTONISH_FAST"
     ],
     "chargedMoveIds": [
       "ENERGY_BALL",
       "SHADOW_BALL",
       "OVERHEAT",
       "FLAME_CHARGE",
+      "POLTERGEIST",
       "CHANDELURE_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -124950,7 +125804,7 @@
         "name": "Ominous Wind +",
         "type": "ghost",
         "basePower": 145,
-        "combatPower": 145,
+        "combatPower": 50,
         "energyDelta": -100,
         "durationMs": 2500,
         "damageWindowStartMs": 2050,
@@ -124996,14 +125850,16 @@
     "fastMoveIds": [
       "HEX_FAST",
       "FIRE_SPIN_FAST",
-      "INCINERATE_FAST"
+      "INCINERATE_FAST",
+      "ASTONISH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
       "ENERGY_BALL",
       "SHADOW_BALL",
       "OVERHEAT",
-      "FLAME_CHARGE"
+      "FLAME_CHARGE",
+      "POLTERGEIST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -125437,7 +126293,8 @@
       "DRAGON_CLAW",
       "SURF",
       "NIGHT_SLASH",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "BREAKING_SWIPE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -125521,7 +126378,8 @@
       "DRAGON_CLAW",
       "SURF",
       "NIGHT_SLASH",
-      "EARTHQUAKE"
+      "EARTHQUAKE",
+      "BREAKING_SWIPE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -125678,7 +126536,8 @@
       "ICE_PUNCH",
       "SURF",
       "PLAY_ROUGH",
-      "LIQUIDATION"
+      "LIQUIDATION",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -126083,7 +126942,8 @@
       "BUG_BUZZ",
       "ACID_SPRAY",
       "SIGNAL_BEAM",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ENERGY_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -126164,7 +127024,8 @@
       "BUG_BUZZ",
       "ACID_SPRAY",
       "SIGNAL_BEAM",
-      "FOCUS_BLAST"
+      "FOCUS_BLAST",
+      "ENERGY_BALL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -126635,7 +127496,8 @@
       "BRICK_BREAK",
       "LOW_SWEEP",
       "FOCUS_BLAST",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "HIGH_JUMP_KICK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -128759,7 +129621,8 @@
       "DRAGON_PULSE",
       "DARK_PULSE",
       "FLASH_CANNON",
-      "FLY"
+      "FLY",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -128876,7 +129739,8 @@
       "DRAGON_PULSE",
       "DARK_PULSE",
       "FLASH_CANNON",
-      "FLY"
+      "FLY",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -128980,7 +129844,8 @@
       "DRAGON_PULSE",
       "DARK_PULSE",
       "FLASH_CANNON",
-      "FLY"
+      "FLY",
+      "BRUTAL_SWING"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -129277,7 +130142,8 @@
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "IRON_HEAD",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "SACRED_SWORD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -129379,7 +130245,8 @@
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "EARTHQUAKE",
-      "ROCK_SLIDE"
+      "ROCK_SLIDE",
+      "SACRED_SWORD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -129487,7 +130354,8 @@
     "chargedMoveIds": [
       "CLOSE_COMBAT",
       "LEAF_BLADE",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "SACRED_SWORD"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -129669,7 +130537,8 @@
       "HEAT_WAVE",
       "PSYCHIC",
       "FOCUS_BLAST",
-      "HURRICANE"
+      "HURRICANE",
+      "BLEAKWIND_STORM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -129917,7 +130786,8 @@
       "SLUDGE_WAVE",
       "THUNDER",
       "FOCUS_BLAST",
-      "THUNDERBOLT"
+      "THUNDERBOLT",
+      "WILDBOLT_STORM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -130090,7 +130960,8 @@
       "CRUNCH",
       "OVERHEAT",
       "DRACO_METEOR",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "FUSION_FLARE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -130179,7 +131050,8 @@
       "CRUNCH",
       "OVERHEAT",
       "DRACO_METEOR",
-      "STONE_EDGE"
+      "STONE_EDGE",
+      "FUSION_FLARE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -130269,7 +131141,8 @@
       "OUTRAGE",
       "WILD_CHARGE",
       "FLASH_CANNON",
-      "CRUNCH"
+      "CRUNCH",
+      "FUSION_BOLT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -130442,7 +131315,8 @@
       "EARTHQUAKE",
       "BULLDOZE",
       "STONE_EDGE",
-      "SUPER_POWER"
+      "SUPER_POWER",
+      "SANDSEAR_STORM"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -130600,7 +131474,8 @@
     "chargedMoveIds": [
       "DRAGON_CLAW",
       "BLIZZARD",
-      "DRACO_METEOR"
+      "DRACO_METEOR",
+      "GLACIATE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -130983,7 +131858,9 @@
       "SECRET_SWORD"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "SECRET_SWORD"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": false,
@@ -131236,7 +132113,8 @@
     "chargedMoveIds": [
       "X_SCISSOR",
       "MAGNET_BOMB",
-      "HYPER_BEAM"
+      "HYPER_BEAM",
+      "TECHNO_BLAST_NORMAL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -131329,7 +132207,8 @@
     "chargedMoveIds": [
       "X_SCISSOR",
       "MAGNET_BOMB",
-      "FLAMETHROWER"
+      "FLAMETHROWER",
+      "TECHNO_BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -131422,7 +132301,8 @@
     "chargedMoveIds": [
       "X_SCISSOR",
       "MAGNET_BOMB",
-      "ICE_BEAM"
+      "ICE_BEAM",
+      "TECHNO_BLAST_CHILL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -131515,7 +132395,8 @@
     "chargedMoveIds": [
       "X_SCISSOR",
       "MAGNET_BOMB",
-      "GUNK_SHOT"
+      "GUNK_SHOT",
+      "TECHNO_BLAST_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -131608,7 +132489,8 @@
     "chargedMoveIds": [
       "X_SCISSOR",
       "MAGNET_BOMB",
-      "ZAP_CANNON"
+      "ZAP_CANNON",
+      "TECHNO_BLAST_SHOCK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -132057,7 +132939,8 @@
       "ENERGY_BALL",
       "SUPER_POWER",
       "SOLAR_BEAM",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -132223,6 +133106,7 @@
       "SUPER_POWER",
       "SOLAR_BEAM",
       "THUNDER_PUNCH",
+      "FRENZY_PLANT",
       "CHESNAUGHT_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -132413,7 +133297,8 @@
       "ENERGY_BALL",
       "SUPER_POWER",
       "SOLAR_BEAM",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -132875,7 +133760,8 @@
       "FLAME_CHARGE",
       "FIRE_BLAST",
       "MYSTICAL_FIRE",
-      "PSYSHOCK"
+      "PSYSHOCK",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -133042,6 +133928,7 @@
       "FIRE_BLAST",
       "MYSTICAL_FIRE",
       "PSYSHOCK",
+      "BLAST_BURN",
       "DELPHOX_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -133233,7 +134120,8 @@
       "FLAME_CHARGE",
       "FIRE_BLAST",
       "MYSTICAL_FIRE",
-      "PSYSHOCK"
+      "PSYSHOCK",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -133645,7 +134533,9 @@
       "NIGHT_SLASH",
       "AERIAL_ACE",
       "SURF",
-      "HYDRO_PUMP"
+      "HYDRO_PUMP",
+      "BRUTAL_SWING",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -133808,6 +134698,8 @@
       "AERIAL_ACE",
       "SURF",
       "HYDRO_PUMP",
+      "HYDRO_CANNON",
+      "BRUTAL_SWING",
       "GRENINJA_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [],
@@ -133995,7 +134887,9 @@
       "NIGHT_SLASH",
       "AERIAL_ACE",
       "SURF",
-      "HYDRO_PUMP"
+      "HYDRO_PUMP",
+      "BRUTAL_SWING",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -134715,7 +135609,8 @@
     "fastMoveIds": [
       "PECK_FAST",
       "FIRE_SPIN_FAST",
-      "STEEL_WING_FAST"
+      "STEEL_WING_FAST",
+      "INCINERATE_FAST"
     ],
     "chargedMoveIds": [
       "BRAVE_BIRD",
@@ -134810,7 +135705,8 @@
     "fastMoveIds": [
       "PECK_FAST",
       "FIRE_SPIN_FAST",
-      "STEEL_WING_FAST"
+      "STEEL_WING_FAST",
+      "INCINERATE_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -135146,7 +136042,8 @@
     "chargedMoveIds": [
       "FLAME_CHARGE",
       "FLAMETHROWER",
-      "CRUNCH"
+      "CRUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -135243,7 +136140,8 @@
       "FLAME_CHARGE",
       "SOLAR_BEAM",
       "DARK_PULSE",
-      "OVERHEAT"
+      "OVERHEAT",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -135340,7 +136238,8 @@
       "FLAME_CHARGE",
       "SOLAR_BEAM",
       "DARK_PULSE",
-      "OVERHEAT"
+      "OVERHEAT",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -135583,7 +136482,8 @@
       "PETAL_BLIZZARD",
       "PSYCHIC",
       "DISARMING_VOICE",
-      "TRAILBLAZE"
+      "TRAILBLAZE",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -138778,7 +139678,8 @@
       "STOMP",
       "ANCIENT_POWER",
       "DRAGON_CLAW",
-      "ROCK_TOMB"
+      "ROCK_TOMB",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -138876,7 +139777,8 @@
       "STOMP",
       "ANCIENT_POWER",
       "DRAGON_CLAW",
-      "ROCK_TOMB"
+      "ROCK_TOMB",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -139562,7 +140464,9 @@
       "MOONBLAST",
       "DAZZLING_GLEAM",
       "DRAINING_KISS",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "LAST_RESORT",
+      "PSYSHOCK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -139654,7 +140558,9 @@
       "MOONBLAST",
       "DAZZLING_GLEAM",
       "DRAINING_KISS",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "LAST_RESORT",
+      "PSYSHOCK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -140172,7 +141078,8 @@
       "SLUDGE_WAVE",
       "MUDDY_WATER",
       "POWER_WHIP",
-      "AQUA_TAIL"
+      "AQUA_TAIL",
+      "THUNDER_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -141537,7 +142444,8 @@
       "EARTHQUAKE",
       "BODY_SLAM",
       "MIRROR_COAT",
-      "ICY_WIND"
+      "ICY_WIND",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -141887,7 +142795,8 @@
       "DRACO_METEOR",
       "HURRICANE",
       "HEAT_WAVE",
-      "PSYCHIC"
+      "PSYCHIC",
+      "BOOMBURST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -141981,7 +142890,8 @@
       "DRACO_METEOR",
       "HURRICANE",
       "HEAT_WAVE",
-      "PSYCHIC"
+      "PSYCHIC",
+      "BOOMBURST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -143192,7 +144102,8 @@
       "SHADOW_SNEAK",
       "ENERGY_BALL",
       "BRAVE_BIRD",
-      "SPIRIT_SHACKLE"
+      "SPIRIT_SHACKLE",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -143566,7 +144477,8 @@
       "BLAZE_KICK",
       "DARKEST_LARIAT",
       "BRUTAL_SWING",
-      "DRAIN_PUNCH"
+      "DRAIN_PUNCH",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -143814,7 +144726,8 @@
       "HYDRO_PUMP",
       "MOONBLAST",
       "DISARMING_VOICE",
-      "SPARKLING_ARIA"
+      "SPARKLING_ARIA",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -144213,7 +145126,8 @@
     "chargedMoveIds": [
       "DRILL_PECK",
       "ROCK_BLAST",
-      "FLASH_CANNON"
+      "FLASH_CANNON",
+      "BEAK_BLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -144292,7 +145206,8 @@
       "FRUSTRATION",
       "DRILL_PECK",
       "ROCK_BLAST",
-      "FLASH_CANNON"
+      "FLASH_CANNON",
+      "BEAK_BLAST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -144631,7 +145546,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/737.png",
     "fastMoveIds": [
       "BUG_BITE_FAST",
-      "SPARK_FAST"
+      "SPARK_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "X_SCISSOR",
@@ -144709,7 +145625,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/737.png",
     "fastMoveIds": [
       "BUG_BITE_FAST",
-      "SPARK_FAST"
+      "SPARK_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -144791,7 +145708,8 @@
     "fastMoveIds": [
       "BUG_BITE_FAST",
       "SPARK_FAST",
-      "MUD_SLAP_FAST"
+      "MUD_SLAP_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "X_SCISSOR",
@@ -144871,7 +145789,8 @@
     "fastMoveIds": [
       "BUG_BITE_FAST",
       "SPARK_FAST",
-      "MUD_SLAP_FAST"
+      "MUD_SLAP_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -147874,7 +148793,8 @@
     "chargedMoveIds": [
       "SUPER_POWER",
       "PAYBACK",
-      "STOMP"
+      "STOMP",
+      "DRAIN_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -147960,7 +148880,8 @@
       "FRUSTRATION",
       "SUPER_POWER",
       "PAYBACK",
-      "STOMP"
+      "STOMP",
+      "DRAIN_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -148456,7 +149377,8 @@
       "DRAINING_KISS",
       "GRASS_KNOT",
       "STOMP",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "HIGH_JUMP_KICK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -148562,7 +149484,8 @@
       "DRAINING_KISS",
       "GRASS_KNOT",
       "STOMP",
-      "TRIPLE_AXEL"
+      "TRIPLE_AXEL",
+      "HIGH_JUMP_KICK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -149257,7 +150180,8 @@
       "SAND_TOMB",
       "SHADOW_BALL",
       "EARTH_POWER",
-      "SCORCHING_SANDS"
+      "SCORCHING_SANDS",
+      "CHILLING_WATER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -149338,7 +150262,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/771.png",
     "fastMoveIds": [
-      "COUNTER_FAST"
+      "COUNTER_FAST",
+      "SOAK_FAST"
     ],
     "chargedMoveIds": [
       "MIRROR_COAT"
@@ -151406,7 +152331,8 @@
       "OUTRAGE",
       "DRAGON_PULSE",
       "FLY",
-      "SWIFT"
+      "SWIFT",
+      "HEAT_WAVE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -151507,7 +152433,8 @@
       "OUTRAGE",
       "DRAGON_PULSE",
       "FLY",
-      "SWIFT"
+      "SWIFT",
+      "HEAT_WAVE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -151887,7 +152814,8 @@
       "FLAMETHROWER",
       "BOOMBURST",
       "BRICK_BREAK",
-      "UPPER_HAND"
+      "UPPER_HAND",
+      "CLANGING_SCALES"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -153570,10 +154498,17 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10157.png",
     "fastMoveIds": [
-      "SPLASH_FAST"
+      "SPLASH_FAST",
+      "METAL_CLAW_FAST",
+      "PSYCHO_CUT_FAST",
+      "SHADOW_CLAW_FAST"
     ],
     "chargedMoveIds": [
-      "STRUGGLE"
+      "STRUGGLE",
+      "DARK_PULSE",
+      "FUTURESIGHT",
+      "IRON_HEAD",
+      "OUTRAGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -153667,7 +154602,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/801.png",
     "fastMoveIds": [
-      "SPLASH_FAST"
+      "SPLASH_FAST",
+      "STRUGGLE"
     ],
     "chargedMoveIds": [
       "STRUGGLE"
@@ -154336,7 +155272,8 @@
       "THUNDER_PUNCH",
       "DISCHARGE",
       "WILD_CHARGE",
-      "PLASMA_FISTS"
+      "PLASMA_FISTS",
+      "DYNAMIC_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -154510,7 +155447,8 @@
       "HYPER_BEAM",
       "ROCK_SLIDE",
       "SUPER_POWER",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "DOUBLE_IRON_BASH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -154637,7 +155575,8 @@
       "HYPER_BEAM",
       "ROCK_SLIDE",
       "SUPER_POWER",
-      "DYNAMIC_PUNCH"
+      "DYNAMIC_PUNCH",
+      "DOUBLE_IRON_BASH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -155167,7 +156106,8 @@
       "ENERGY_BALL",
       "GRASS_KNOT",
       "EARTH_POWER",
-      "DRUM_BEATING"
+      "DRUM_BEATING",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -155275,7 +156215,8 @@
       "ENERGY_BALL",
       "GRASS_KNOT",
       "EARTH_POWER",
-      "DRUM_BEATING"
+      "DRUM_BEATING",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -155383,7 +156324,8 @@
       "ENERGY_BALL",
       "GRASS_KNOT",
       "EARTH_POWER",
-      "DRUM_BEATING"
+      "DRUM_BEATING",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -155893,7 +156835,8 @@
       "FLAME_CHARGE",
       "FLAMETHROWER",
       "FOCUS_BLAST",
-      "PYROBALL"
+      "PYROBALL",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -156001,7 +156944,8 @@
       "FLAME_CHARGE",
       "FLAMETHROWER",
       "FOCUS_BLAST",
-      "PYROBALL"
+      "PYROBALL",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -156109,7 +157053,8 @@
       "FLAME_CHARGE",
       "FLAMETHROWER",
       "FOCUS_BLAST",
-      "PYROBALL"
+      "PYROBALL",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -156571,7 +157516,8 @@
       "WATER_PULSE",
       "SURF",
       "SHADOW_BALL",
-      "SNIPE_SHOT"
+      "SNIPE_SHOT",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -156667,7 +157613,8 @@
       "WATER_PULSE",
       "SURF",
       "SHADOW_BALL",
-      "SNIPE_SHOT"
+      "SNIPE_SHOT",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -156763,7 +157710,8 @@
       "WATER_PULSE",
       "SURF",
       "SHADOW_BALL",
-      "SNIPE_SHOT"
+      "SNIPE_SHOT",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -157681,7 +158629,9 @@
     ],
     "chargedMoveIds": [
       "SKY_ATTACK",
-      "PAYBACK"
+      "PAYBACK",
+      "IRON_HEAD",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -157798,7 +158748,9 @@
     ],
     "chargedMoveIds": [
       "SKY_ATTACK",
-      "PAYBACK"
+      "PAYBACK",
+      "IRON_HEAD",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -157915,7 +158867,9 @@
     "chargedMoveIds": [
       "FRUSTRATION",
       "SKY_ATTACK",
-      "PAYBACK"
+      "PAYBACK",
+      "IRON_HEAD",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -158015,7 +158969,9 @@
     ],
     "chargedMoveIds": [
       "SKY_ATTACK",
-      "PAYBACK"
+      "PAYBACK",
+      "IRON_HEAD",
+      "AIR_CUTTER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -158586,10 +159542,13 @@
     ],
     "chargedMoveIds": [
       "NIGHT_SLASH",
-      "PLAY_ROUGH"
+      "PLAY_ROUGH",
+      "ICY_WIND"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "ICY_WIND"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": false,
@@ -159463,11 +160422,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/836.png",
     "fastMoveIds": [
       "SPARK_FAST",
-      "BITE_FAST"
+      "BITE_FAST",
+      "VOLT_SWITCH_FAST"
     ],
     "chargedMoveIds": [
       "CRUNCH",
-      "THUNDER"
+      "THUNDER",
+      "DIG",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -161345,7 +162307,8 @@
       "ACID_SPRAY",
       "DISCHARGE",
       "WILD_CHARGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -161457,7 +162420,8 @@
       "ACID_SPRAY",
       "DISCHARGE",
       "WILD_CHARGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -161569,7 +162533,8 @@
       "ACID_SPRAY",
       "DISCHARGE",
       "WILD_CHARGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -161681,7 +162646,8 @@
       "ACID_SPRAY",
       "DISCHARGE",
       "WILD_CHARGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -161793,7 +162759,8 @@
       "ACID_SPRAY",
       "DISCHARGE",
       "WILD_CHARGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -161903,7 +162870,8 @@
       "ACID_SPRAY",
       "DISCHARGE",
       "WILD_CHARGE",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "SWIFT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -163603,7 +164571,8 @@
       "FOUL_PLAY",
       "DARK_PULSE",
       "PLAY_ROUGH",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "DRAINING_KISS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -163698,7 +164667,8 @@
       "FOUL_PLAY",
       "DARK_PULSE",
       "PLAY_ROUGH",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "DRAINING_KISS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -163793,7 +164763,8 @@
       "FOUL_PLAY",
       "DARK_PULSE",
       "PLAY_ROUGH",
-      "POWER_UP_PUNCH"
+      "POWER_UP_PUNCH",
+      "DRAINING_KISS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -163885,7 +164856,8 @@
       "CROSS_CHOP",
       "NIGHT_SLASH",
       "HYPER_BEAM",
-      "GUNK_SHOT"
+      "GUNK_SHOT",
+      "OBSTRUCT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -163960,7 +164932,8 @@
       "CROSS_CHOP",
       "NIGHT_SLASH",
       "HYPER_BEAM",
-      "GUNK_SHOT"
+      "GUNK_SHOT",
+      "OBSTRUCT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -169104,7 +170077,8 @@
     "chargedMoveIds": [
       "HYPER_BEAM",
       "THUNDER",
-      "ZAP_CANNON"
+      "ZAP_CANNON",
+      "THUNDER_CAGE"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -169167,14 +170141,16 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/895.png",
     "fastMoveIds": [
-      "BITE_FAST"
+      "BITE_FAST",
+      "DRAGON_BREATH_FAST"
     ],
     "chargedMoveIds": [
       "HYPER_BEAM",
       "OUTRAGE",
       "DRAGON_PULSE",
       "BREAKING_SWIPE",
-      "VICE_GRIP"
+      "VICE_GRIP",
+      "DRAGON_ENERGY"
     ],
     "eliteFastMoveIds": [
       "DRAGON_BREATH_FAST"
@@ -169800,7 +170776,8 @@
     "fastMoveIds": [
       "TACKLE_FAST",
       "ROCK_SMASH_FAST",
-      "SMACK_DOWN_FAST"
+      "SMACK_DOWN_FAST",
+      "SCRATCH_FAST"
     ],
     "chargedMoveIds": [
       "FIRE_PUNCH",
@@ -169809,7 +170786,8 @@
       "ICE_PUNCH",
       "TRAILBLAZE",
       "SWIFT",
-      "PLAY_ROUGH"
+      "PLAY_ROUGH",
+      "HIGH_HORSEPOWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -169886,7 +170864,8 @@
     "fastMoveIds": [
       "TACKLE_FAST",
       "ROCK_SMASH_FAST",
-      "SMACK_DOWN_FAST"
+      "SMACK_DOWN_FAST",
+      "SCRATCH_FAST"
     ],
     "chargedMoveIds": [
       "FRUSTRATION",
@@ -169896,7 +170875,8 @@
       "ICE_PUNCH",
       "TRAILBLAZE",
       "SWIFT",
-      "PLAY_ROUGH"
+      "PLAY_ROUGH",
+      "HIGH_HORSEPOWER"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -170685,7 +171665,8 @@
       "PLAY_ROUGH",
       "ENERGY_BALL",
       "NIGHT_SLASH",
-      "FLOWER_TRICK"
+      "FLOWER_TRICK",
+      "FRENZY_PLANT"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -170970,7 +171951,8 @@
       "DISARMING_VOICE",
       "CRUNCH",
       "SHADOW_BALL",
-      "TORCH_SONG"
+      "TORCH_SONG",
+      "BLAST_BURN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -171228,7 +172210,8 @@
       "AERIAL_ACE",
       "LIQUIDATION",
       "CLOSE_COMBAT",
-      "AQUA_STEP"
+      "AQUA_STEP",
+      "HYDRO_CANNON"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -171380,14 +172363,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/916.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "TAKE_DOWN_FAST"
+      "TAKE_DOWN_FAST",
+      "MUD_SLAP_FAST"
     ],
     "chargedMoveIds": [
       "DIG",
       "TRAILBLAZE",
       "BODY_SLAM"
     ],
-    "eliteFastMoveIds": [],
+    "eliteFastMoveIds": [
+      "MUD_SLAP_FAST"
+    ],
     "eliteChargedMoveIds": [],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -171436,14 +172422,17 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10254.png",
     "fastMoveIds": [
       "TACKLE_FAST",
-      "TAKE_DOWN_FAST"
+      "TAKE_DOWN_FAST",
+      "MUD_SLAP_FAST"
     ],
     "chargedMoveIds": [
       "DIG",
       "TRAILBLAZE",
       "BODY_SLAM"
     ],
-    "eliteFastMoveIds": [],
+    "eliteFastMoveIds": [
+      "MUD_SLAP_FAST"
+    ],
     "eliteChargedMoveIds": [],
     "releaseStatus": "released",
     "isShadowEligible": false,
@@ -171975,7 +172964,8 @@
       "DISCHARGE",
       "WILD_CHARGE",
       "CLOSE_COMBAT",
-      "THUNDER_PUNCH"
+      "THUNDER_PUNCH",
+      "BRICK_BREAK"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -173139,7 +174129,8 @@
     "chargedMoveIds": [
       "ROCK_BLAST",
       "ROCK_TOMB",
-      "ANCIENT_POWER"
+      "ANCIENT_POWER",
+      "DYNAMIC_PUNCH"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -173817,7 +174808,8 @@
     "chargedMoveIds": [
       "CRUNCH",
       "PAYBACK",
-      "DIG"
+      "DIG",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -173890,7 +174882,8 @@
     "chargedMoveIds": [
       "CRUNCH",
       "PAYBACK",
-      "DIG"
+      "DIG",
+      "PSYCHIC_FANGS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -174037,12 +175030,14 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/945.png",
     "fastMoveIds": [
       "MUD_SLAP_FAST",
-      "POISON_JAB_FAST"
+      "POISON_JAB_FAST",
+      "SCRATCH_FAST"
     ],
     "chargedMoveIds": [
       "ACID_SPRAY",
       "POISON_FANG",
-      "SLUDGE_BOMB"
+      "SLUDGE_BOMB",
+      "FOUL_PLAY"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -175479,7 +176474,8 @@
       "PAYBACK",
       "AERIAL_ACE",
       "FLY",
-      "ROCK_TOMB"
+      "ROCK_TOMB",
+      "DRILL_RUN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -176504,13 +177500,15 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/973.png",
     "fastMoveIds": [
       "WING_ATTACK_FAST",
-      "DOUBLE_KICK_FAST"
+      "DOUBLE_KICK_FAST",
+      "PECK_FAST"
     ],
     "chargedMoveIds": [
       "AERIAL_ACE",
       "BRAVE_BIRD",
       "UPPER_HAND",
-      "CLOSE_COMBAT"
+      "CLOSE_COMBAT",
+      "TRIPLE_AXEL"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
@@ -177140,7 +178138,8 @@
       "LOW_SWEEP",
       "NIGHT_SLASH",
       "ICE_PUNCH",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "RAGE_FIST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -177228,7 +178227,8 @@
       "LOW_SWEEP",
       "NIGHT_SLASH",
       "ICE_PUNCH",
-      "SHADOW_BALL"
+      "SHADOW_BALL",
+      "RAGE_FIST"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -177317,7 +178317,8 @@
       "EARTHQUAKE",
       "STONE_EDGE",
       "ACID_SPRAY",
-      "WATER_PULSE"
+      "WATER_PULSE",
+      "MEGAHORN"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [
@@ -177591,17 +178592,21 @@
     "fastMoveIds": [
       "SNARL_FAST",
       "METAL_CLAW_FAST",
-      "METAL_SOUND_FAST"
+      "METAL_SOUND_FAST",
+      "LOW_KICK_FAST"
     ],
     "chargedMoveIds": [
       "DARK_PULSE",
       "IRON_HEAD",
       "X_SCISSOR",
       "FOCUS_BLAST",
-      "FOUL_PLAY"
+      "FOUL_PLAY",
+      "KOWTOW_CLEAVE"
     ],
     "eliteFastMoveIds": [],
-    "eliteChargedMoveIds": [],
+    "eliteChargedMoveIds": [
+      "KOWTOW_CLEAVE"
+    ],
     "releaseStatus": "released",
     "isShadowEligible": false,
     "isMegaEligible": false,
@@ -179887,7 +180892,8 @@
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1008.png",
     "fastMoveIds": [
       "THUNDER_SHOCK_FAST",
-      "DRAGON_BREATH_FAST"
+      "DRAGON_BREATH_FAST",
+      "DRAGON_TAIL_FAST"
     ],
     "chargedMoveIds": [
       "HYPER_BEAM",
@@ -181417,7 +182423,8 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1024.png",
     "fastMoveIds": [
-      "TAKE_DOWN_FAST"
+      "TAKE_DOWN_FAST",
+      "SPLASH_FAST"
     ],
     "chargedMoveIds": [
       "STRUGGLE"

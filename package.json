@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "data:sync": "node scripts/generate-data.mjs",
-    "data:fetch": "node scripts/fetch-data.mjs && node scripts/fetch-pvpoke-moves.mjs && node scripts/generate-data.mjs && node scripts/diff-pvpoke-moves.mjs",
+    "data:fetch": "node scripts/fetch-data.mjs && node scripts/fetch-pvpoke-moves.mjs && node scripts/fetch-gameinfo-move-changes.mjs && node scripts/generate-data.mjs && node scripts/fetch-pvpoke.mjs && node scripts/convert-pvpoke.mjs && node scripts/diff-pvpoke-moves.mjs",
     "data:diff": "node scripts/diff-pvpoke-moves.mjs",
     "typegen": "next typegen"
   },

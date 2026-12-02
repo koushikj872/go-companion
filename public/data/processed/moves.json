@@ -8511,15 +8511,15 @@
     "id": "MOONBLAST_PLUS",
     "name": "Moonblast +",
     "type": "fairy",
-    "power": 160,
+    "power": 192,
     "energyDelta": -100,
     "durationMs": 4000,
     "damageWindowStartMs": 2300,
     "damageWindowEndMs": 3800,
     "chargeBars": 1,
-    "dps": 40,
+    "dps": 48,
     "eps": 25,
-    "dpe": 1.6,
+    "dpe": 1.92,
     "moveType": "charged",
     "isElite": false,
     "isLegacy": false,
@@ -8529,7 +8529,7 @@
     ],
     "specialCondition": {
       "badge": "Plus Move (+)",
-      "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+      "condition": "Mega Evolution exclusive. Scales in power from 192 to 249.6 across Mega Levels 1–4.",
       "isAdventureEffect": true
     }
   },
@@ -8542,7 +8542,7 @@
     "durationMs": 2000,
     "damageWindowStartMs": 1600,
     "damageWindowEndMs": 1800,
-    "chargeBars": 3,
+    "chargeBars": 1,
     "dps": 70,
     "eps": 50,
     "dpe": 1.4,
@@ -8565,12 +8565,12 @@
     "type": "dark",
     "power": 150,
     "energyDelta": -100,
-    "durationMs": 2000,
-    "damageWindowStartMs": 1200,
-    "damageWindowEndMs": 2000,
-    "chargeBars": 2,
-    "dps": 75,
-    "eps": 50,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1400,
+    "damageWindowEndMs": 2300,
+    "chargeBars": 1,
+    "dps": 50,
+    "eps": 33.33,
     "dpe": 1.5,
     "moveType": "charged",
     "isElite": false,
@@ -8584,6 +8584,48 @@
       "condition": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
       "isAdventureEffect": true
     }
+  },
+  {
+    "id": "KOWTOW_CLEAVE",
+    "name": "Kowtow Cleave",
+    "type": "dark",
+    "power": 85,
+    "energyDelta": -50,
+    "durationMs": 2000,
+    "damageWindowStartMs": 1300,
+    "damageWindowEndMs": 1900,
+    "chargeBars": 2,
+    "dps": 42.5,
+    "eps": 25,
+    "dpe": 1.7,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "SOAK_FAST",
+    "name": "Soak",
+    "type": "water",
+    "power": 6,
+    "energyDelta": 18,
+    "durationMs": 1000,
+    "damageWindowStartMs": 400,
+    "damageWindowEndMs": 1000,
+    "chargeBars": 1,
+    "dps": 6,
+    "eps": 18,
+    "dpe": 0.33,
+    "moveType": "fast",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
   },
   {
     "id": "VICTREEBEL_MEGA_PLUS",
@@ -8849,7 +8891,11 @@
       "badge": "Plus Move (+)",
       "condition": "Mega Evolution exclusive. Scales in power from 145 to 188.5 across Mega Levels 1–4.",
       "isAdventureEffect": true
-    }
+    },
+    "dps": 58,
+    "eps": 40,
+    "dpe": 1.45,
+    "chargeBars": 1
   },
   {
     "id": "STARAPTOR_MEGA_PLUS",
@@ -8868,7 +8914,11 @@
       "badge": "Plus Move (+)",
       "condition": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
       "isAdventureEffect": true
-    }
+    },
+    "dps": 75,
+    "eps": 50,
+    "dpe": 1.5,
+    "chargeBars": 1
   },
   {
     "id": "BEEDRILL_MEGA_PLUS",
@@ -8886,6 +8936,88 @@
     "specialCondition": {
       "badge": "Plus Move (+)",
       "condition": "Mega Evolution exclusive. Scales in power from 140 to 182 across Mega Levels 1–4.",
+      "isAdventureEffect": true
+    },
+    "dps": 70,
+    "eps": 50,
+    "dpe": 1.4,
+    "chargeBars": 1
+  },
+  {
+    "id": "DISCHARGE_PLUS",
+    "name": "Discharge +",
+    "type": "electric",
+    "power": 150,
+    "energyDelta": -100,
+    "durationMs": 2500,
+    "damageWindowStartMs": 1700,
+    "damageWindowEndMs": 2100,
+    "chargeBars": 1,
+    "dps": 60,
+    "eps": 40,
+    "dpe": 1.5,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": true,
+    "learnMethods": [
+      "Mega Evolution"
+    ],
+    "specialCondition": {
+      "badge": "Plus Move (+)",
+      "condition": "Mega Evolution exclusive. Scales in power from 150 to 195 across Mega Levels 1–4.",
+      "isAdventureEffect": true
+    }
+  },
+  {
+    "id": "NIGHT_SHADE_PLUS",
+    "name": "Night Shade +",
+    "type": "ghost",
+    "power": 160,
+    "energyDelta": -100,
+    "durationMs": 2500,
+    "damageWindowStartMs": 2000,
+    "damageWindowEndMs": 2400,
+    "chargeBars": 1,
+    "dps": 64,
+    "eps": 40,
+    "dpe": 1.6,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": true,
+    "learnMethods": [
+      "Mega Evolution"
+    ],
+    "specialCondition": {
+      "badge": "Plus Move (+)",
+      "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+      "isAdventureEffect": true
+    }
+  },
+  {
+    "id": "CHILLING_WATER_PLUS",
+    "name": "Chilling Water +",
+    "type": "water",
+    "power": 160,
+    "energyDelta": -100,
+    "durationMs": 3500,
+    "damageWindowStartMs": 2050,
+    "damageWindowEndMs": 3100,
+    "chargeBars": 1,
+    "dps": 45.71,
+    "eps": 28.57,
+    "dpe": 1.6,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": true,
+    "learnMethods": [
+      "Mega Evolution"
+    ],
+    "specialCondition": {
+      "badge": "Plus Move (+)",
+      "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
       "isAdventureEffect": true
     }
   }

@@ -80,6 +80,14 @@ const movesList = JSON.parse(readFileSync(MV_PATH, "utf8"));
 const pokemonById = new Map(pokemonList.map((p) => [p.id, p]));
 const pokemonByIdLower = new Map(pokemonList.map((p) => [p.id.toLowerCase(), p]));
 const moveById = new Map(movesList.map((m) => [m.id, m]));
+const moveByNormName = new Map(
+  movesList.map((m) => [
+    String(m.name || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9+]/g, ""),
+    m,
+  ])
+);
 
 const FORM_ALIASES = {
   mimikyu: "mimikyu-mimikyu_disguised",
@@ -229,7 +237,14 @@ function resolveMoveInfo(rawMoveId, pokemon) {
   let m =
     moveById.get(rawMoveId) ||
     moveById.get(`${rawMoveId}_FAST`) ||
-    (MOVE_ALIASES[rawMoveId] ? moveById.get(MOVE_ALIASES[rawMoveId]) : null);
+    (MOVE_ALIASES[rawMoveId] ? moveById.get(MOVE_ALIASES[rawMoveId]) : null) ||
+    moveByNormName.get(
+      rawMoveId
+        .replace(/_PLUS$/, "+")
+        .replace(/_FAST$/, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9+]/g, "")
+    );
 
   let hiddenPowerType = null;
   if (rawMoveId.startsWith("HIDDEN_POWER_")) {

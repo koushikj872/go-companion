@@ -2,6 +2,12 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from "fs";
 import { join } from "path";
 import https from "https";
 import { MOVE_ACQUISITION, GLOBAL_MOVE_LEARN_METHODS, getChargeBars, calculateDPS, calculateEPS, calculateDPE } from "../src/lib/data/move-acquisition.mjs";
+import {
+  loadLiveMoveSources,
+  syncBaseMovesFromGameInfo,
+  syncRegularLearnsets,
+  syncMegaPlusMovesFromGameInfo,
+} from "./lib/live-move-sync.mjs";
 
 const TYPE_CHART = {
   normal: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 0.5, ghost: 0, dragon: 1, dark: 1, steel: 0.5, fairy: 1 },
@@ -1387,6 +1393,10 @@ async function main() {
     }
   }
 
+  const liveMoveSources = loadLiveMoveSources(process.cwd());
+  const moveCalcHelpers = { getChargeBars, calculateDPS, calculateEPS, calculateDPE };
+  syncBaseMovesFromGameInfo({ movesMap, sources: liveMoveSources, helpers: moveCalcHelpers });
+
   // Sort: by pokedexNumber first, base forms first, then variants
   const pokemon = Array.from(pokemonMap.values()).sort((a, b) => {
     if (a.pokedexNumber !== b.pokedexNumber) return a.pokedexNumber - b.pokedexNumber;
@@ -1559,6 +1569,9 @@ async function main() {
       }
     }
   }
+
+  // Apply post-GM live learnsets from GameInfo & PvPoke BEFORE Mega and Dynamax inheritance
+  syncRegularLearnsets({ pokemon, moves, movesMap, sources: liveMoveSources });
 
   // Ensure Mega forms inherit full movepools (including elite moves like Blast Burn) from base form
   for (const p of pokemon) {
@@ -2426,6 +2439,16 @@ async function main() {
       }
     }
   }
+
+  // Merge post-GM GameInfo Mega Plus (+) moves and rebalances (e.g. Chilling Water+ on Mega Slowbro)
+  syncMegaPlusMovesFromGameInfo({
+    pokemon,
+    moves,
+    movesMap,
+    sources: liveMoveSources,
+    helpers: moveCalcHelpers,
+    getMegaLevels,
+  });
 
   // Also attach megaData to eligible base forms (never attach Mega-exclusive plusMove to non-Mega forms!)
   for (const p of pokemon) {
