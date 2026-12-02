@@ -218,3 +218,57 @@ export interface WeatherBoostEntry {
   catchMultiplier: number;
   cpMultiplier: number;
 }
+
+/**
+ * Live raid boss data from LeekDuck (leak-duck scraper).
+ * Updated hourly by the source scraper; baked into static build daily.
+ */
+export interface RaidBoss {
+  id: string;
+  name: string;
+  tier: 1 | 3 | 5 | 6 | 7; // 6 = Mega, 7 = Primal (LeekDuck tier numbering)
+  types: PokemonType[];
+  cpMin: number;
+  cpMax: number;
+  cpMinWeatherBoosted?: number;
+  cpMaxWeatherBoosted?: number;
+  shiny: boolean;
+  canBeShiny: boolean;
+  moveIds: string[];
+  asset_url?: string;
+  isEventExclusive: boolean;
+  isNewArrival: boolean;
+}
+
+/**
+ * Live event data from LeekDuck.
+ */
+export interface Event {
+  id: string;
+  name: string;
+  heading: string;
+  link: string;
+  startDate: string;
+  endDate?: string;
+  eventType: string;
+  bonuses?: string[];
+  image?: string;
+}
+
+/**
+ * Live egg hatch data from LeekDuck.
+ */
+export interface Egg {
+  id: string;
+  name: string;
+  tier: 2 | 5 | 7 | 10 | 12; // km distance
+  types: PokemonType[];
+  cpMin: number;
+  cpMax: number;
+  shiny: boolean;
+  canBeShiny: boolean;
+  isEventExclusive: boolean;
+  isNewArrival: boolean;
+  eggGroup: "normal" | "friendship" | "event";
+  asset_url?: string;
+}
