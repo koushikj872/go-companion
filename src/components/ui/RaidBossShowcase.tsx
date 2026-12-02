@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RaidBoss, PokemonType } from "@/lib/data/types";
+import { RaidBoss } from "@/lib/data/types";
+import { PokemonType } from "@/lib/types/game";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { cn } from "@/lib/utils";
 
