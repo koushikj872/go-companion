@@ -1,226 +1,220 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { RaidBoss } from "@/lib/data/types";
-import { PokemonType } from "@/lib/types/game";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { fetchLiveRaidBosses, LiveRaidBoss } from "@/lib/data/live";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { cn } from "@/lib/utils";
 
-const RAID_BOSS_URL =
-  "https://raw.githubusercontent.com/zhenga8533/leak-duck/data/raid_bosses.json";
-
-const TIER_LABELS: Record<number, string> = {
-  1: "Tier 1",
-  3: "Tier 3",
-  5: "Tier 5",
-  6: "Mega",
-  7: "Primal",
+const TIER_BADGES: Record<number, string> = {
+  7: "bg-orange-500/20 text-orange-300 border-orange-400/40",
+  6: "bg-purple-500/20 text-purple-300 border-purple-400/40",
+  5: "bg-rose-500/20 text-rose-300 border-rose-400/40",
+  4: "bg-amber-500/20 text-amber-300 border-amber-400/40",
+  3: "bg-yellow-500/20 text-yellow-300 border-yellow-400/40",
+  1: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
 };
 
-const TIER_COLORS: Record<number, string> = {
-  1: "text-green-700 bg-green-50",
-  3: "text-yellow-700 bg-yellow-50",
-  5: "text-red-700 bg-red-50",
-  6: "text-purple-700 bg-purple-50",
-  7: "text-orange-700 bg-orange-50",
-};
-
-interface RaidBossShowcaseProps {
-  /** Optional pre-loaded data (from build-time). Falls back to client fetch. */
-  raidBosses?: RaidBoss[];
-}
-
-export function RaidBossShowcase({ raidBosses: providedBosses }: RaidBossShowcaseProps) {
-  const [bosses, setBosses] = useState<RaidBoss[]>([]);
+export function RaidBossShowcase() {
+  const [bosses, setBosses] = useState<LiveRaidBoss[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [selectedTier, setSelectedTier] = useState<string>("all");
 
   useEffect(() => {
-    if (providedBosses && providedBosses.length > 0) {
-      setBosses(providedBosses);
-      setLoading(false);
-      return;
-    }
-
     let cancelled = false;
-
-    async function fetchBosses() {
-      try {
-        const res = await fetch(RAID_BOSS_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        // leak-duck raid_bosses.json structure: { tier_1: [...], tier_3: [...], tier_5: [...], ... }
-        const all: RaidBoss[] = [];
-        for (const key of Object.keys(data)) {
-          const tier = parseInt(key.replace("tier_", ""), 10);
-          const arr = data[key];
-          if (Array.isArray(arr)) {
-            for (const b of arr) {
-              all.push({ ...b, tier } as RaidBoss);
-            }
-          }
-        }
+    fetchLiveRaidBosses()
+      .then((list) => {
         if (!cancelled) {
-          setBosses(all);
+          setBosses(list);
           setError(null);
         }
-      } catch (err) {
+      })
+      .catch((err: unknown) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : "Unknown error");
-          // Fallback to baked-in data
-          try {
-            const bakedRes = await fetch("/data/live/raid_bosses.json", {
-              cache: "no-store",
-            });
-            if (bakedRes.ok) {
-              const baked = await bakedRes.json();
-              const all: RaidBoss[] = [];
-              for (const key of Object.keys(baked)) {
-                const tier = parseInt(key.replace("tier_", ""), 10);
-                const arr = baked[key];
-                if (Array.isArray(arr)) {
-                  for (const b of arr) {
-                    all.push({ ...b, tier } as RaidBoss);
-                  }
-                }
-              }
-              if (!cancelled) setBosses(all);
-            }
-          } catch {
-            // silent
-          }
+          setError(err instanceof Error ? err.message : "Failed to load raid bosses");
         }
-      } finally {
+      })
+      .finally(() => {
         if (!cancelled) setLoading(false);
-      }
+      });
 
-      return () => {
-        cancelled = true;
-      };
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const tierGroups = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const b of bosses) {
+      if (!map.has(b.tierGroup)) map.set(b.tierGroup, b.tier);
     }
+    return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+  }, [bosses]);
 
-    fetchBosses();
-  }, [providedBosses]);
-
-  // Filter: Tier 4, 5, Mega (6), Primal (7) always show.
-  // Tier 3 and 1 only if eventExclusive or newArrival.
-  const filtered = bosses.filter((b) => {
-    if ([5, 6, 7].includes(b.tier)) return true;
-    if ([1, 3].includes(b.tier) && (b.isEventExclusive || b.isNewArrival)) return true;
-    return false;
-  });
+  const sortedBosses = useMemo(() => {
+    const filtered =
+      selectedTier === "all"
+        ? bosses
+        : bosses.filter((b) => b.tierGroup === selectedTier);
+    return [...filtered].sort((a, b) => b.tier - a.tier || a.name.localeCompare(b.name));
+  }, [bosses, selectedTier]);
 
   if (loading) {
     return (
       <div className="card text-center py-12 text-gray-400 text-sm">
-        Loading raid bosses…
+        Loading current raid bosses…
       </div>
     );
   }
 
   if (error && bosses.length === 0) {
     return (
-      <div className="card text-center py-12 text-gray-400 text-sm">
+      <div className="card text-center py-12 text-red-400 text-sm">
         Could not load raid bosses: {error}
       </div>
     );
   }
 
-  if (filtered.length === 0) {
-    return (
-      <div className="card text-center py-8 text-gray-500 text-sm">
-        No raid bosses currently available.
-      </div>
-    );
-  }
-
-  // Sort by tier (5, 6, 7 first, then 3, 1)
-  const tierOrder = { 5: 0, 6: 1, 7: 2, 3: 3, 1: 4 };
-  const sorted = [...filtered].sort((a, b) => tierOrder[a.tier] - tierOrder[b.tier]);
-
   return (
     <div className="space-y-6">
-      <div className="card border-l-4 border-red-500 bg-red-500/5">
-        <div className="p-4">
-          <h3 className="text-lg font-bold text-red-800 flex items-center gap-2">
-            <span>💥</span>
-            <span>Raid Bosses</span>
-          </h3>
-          <p className="text-sm text-red-700 mt-1">
-            Data provided by{" "}
-            <a
-              href="https://leekduck.com"
-              target="_blank"
-              rel="noopener"
-              className="font-bold text-red-700 hover:underline"
-            >
-              LeekDuck
-            </a>
-            . Updated hourly.
-          </p>
+      <div className="card border-l-4 border-l-rose-500 bg-rose-500/5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 className="text-xl font-bold text-rose-300 flex items-center gap-2">
+              <span>💥</span>
+              <span>Current Raid Bosses ({bosses.length})</span>
+            </h2>
+            <p className="text-xs text-gray-400 mt-1">
+              Catch CPs shown at Level 20 (normal) and Level 25 (Weather Boosted) • Data from{" "}
+              <a
+                href="https://leekduck.com/boss/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-rose-400 hover:underline font-medium"
+              >
+                LeekDuck
+              </a>
+            </p>
+          </div>
+          <Link href="/db/best/raid-attackers" className="btn-secondary text-xs shrink-0">
+            View Best Raid Counters →
+          </Link>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+          <button
+            type="button"
+            onClick={() => setSelectedTier("all")}
+            className={cn(
+              "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
+              selectedTier === "all"
+                ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
+                : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+            )}
+          >
+            All Tiers ({bosses.length})
+          </button>
+          {tierGroups.map(([group]) => {
+            const count = bosses.filter((b) => b.tierGroup === group).length;
+            return (
+              <button
+                key={group}
+                type="button"
+                onClick={() => setSelectedTier((cur) => (cur === group ? "all" : group))}
+                className={cn(
+                  "px-3 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer",
+                  selectedTier === group
+                    ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
+                    : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+                )}
+              >
+                {group} ({count})
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-        {sorted.map((boss) => {
-          const tierColor = TIER_COLORS[boss.tier] || "text-gray-700 bg-gray-50";
-          return (
-            <div key={boss.id} className="p-3 rounded-lg bg-white border border-gray-200 flex flex-col h-full">
-              <div className="flex items-start gap-2 mb-2">
-                <span
-                  className={`text-xs font-bold px-2 py-1 rounded ${tierColor}`}
-                >
-                  {TIER_LABELS[boss.tier]}
-                </span>
-                {boss.canBeShiny && (
-                  <span className="text-[10px] font-bold text-purple-500 bg-purple-50 px-1.5 py-0.5 rounded">
-                    ✨ Shiny
-                  </span>
-                )}
-                {boss.isEventExclusive && (
-                  <span className="text-[10px] font-bold text-pink-600 bg-pink-50 px-1.5 py-0.5 rounded">
-                    🎁 Event
-                  </span>
-                )}
-                {boss.isNewArrival && (
-                  <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded">
-                    🆕 New
-                  </span>
-                )}
-              </div>
-              <div className="flex-1">
-                <h4 className="font-bold text-gray-800 text-lg mb-1">{boss.name}</h4>
-                <div className="flex flex-wrap gap-1 mb-2">
-                  {boss.types.map((t) => (
-                    <TypeBadge key={t} type={t as PokemonType} size="xs" variant="pill" />
-                  ))}
-                </div>
-                <p className="text-xs text-gray-600 mb-2">
-                  CP {boss.cpMin.toLocaleString()}-{boss.cpMax.toLocaleString()}
-                  {boss.cpMaxWeatherBoosted ? (
-                    <>
-                      <span className="text-green-600 font-bold ml-1">
-                        (Weather Boosted up to {boss.cpMaxWeatherBoosted.toLocaleString()})
+      {sortedBosses.length === 0 ? (
+        <div className="card text-center py-8 text-gray-400 text-sm">
+          No raid bosses found for the selected tier.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {sortedBosses.map((boss) => {
+            const badgeStyle =
+              TIER_BADGES[boss.tier] || "bg-white/10 text-gray-300 border-white/20";
+
+            const cardContent = (
+              <div className="card h-full flex items-center justify-between gap-4 hover:border-rose-400/40 transition-colors">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className={cn("text-[10px] font-bold px-2 py-0.5 rounded border", badgeStyle)}>
+                      {boss.tierGroup}
+                    </span>
+                    {boss.shinyAvailable && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">
+                        ✨ Shiny
                       </span>
-                    </>
-                  ) : null}
-                </p>
-              </div>
-              {boss.asset_url && (
-                <div className="mt-2 flex justify-center">
-                  <img
-                    src={boss.asset_url}
-                    alt={boss.name}
-                    width={48}
-                    height={48}
-                    className="rounded"
-                  />
+                    )}
+                    {boss.isShadow && (
+                      <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 border border-violet-400/30">
+                        Shadow
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="font-bold text-white text-base truncate">{boss.name}</h3>
+
+                  {boss.types.length > 0 && (
+                    <div className="flex flex-wrap gap-1">
+                      {boss.types.map((t) => (
+                        <TypeBadge key={t} type={t} size="xs" variant="pill" />
+                      ))}
+                    </div>
+                  )}
+
+                  {boss.cpMin !== null && boss.cpMax !== null && (
+                    <div className="text-xs text-gray-300 font-mono space-y-0.5 pt-1">
+                      <div>
+                        Lv.20 CP: <span className="text-white">{boss.cpMin.toLocaleString()}</span>–
+                        <span className="text-yellow-300 font-semibold">{boss.cpMax.toLocaleString()}</span>
+                      </div>
+                      {boss.boostedCpMin !== null && boss.boostedCpMax !== null && (
+                        <div className="text-emerald-400 text-[11px]">
+                          Lv.25 Boosted: {boss.boostedCpMin.toLocaleString()}–{boss.boostedCpMax.toLocaleString()}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+
+                {boss.assetUrl && (
+                  <img
+                    src={boss.assetUrl}
+                    alt={boss.name}
+                    width={68}
+                    height={68}
+                    loading="lazy"
+                    className="w-16 h-16 object-contain shrink-0 drop-shadow"
+                  />
+                )}
+              </div>
+            );
+
+            return boss.pokedexId ? (
+              <Link key={boss.id} href={`/pokedex/${boss.pokedexId}`} className="block h-full">
+                {cardContent}
+              </Link>
+            ) : (
+              <div key={boss.id} className="h-full">
+                {cardContent}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

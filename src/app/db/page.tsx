@@ -112,11 +112,11 @@ export default function DatabasePage() {
 
             <nav className="hidden md:flex items-center gap-6">
               <Link href="/db" className="text-gray-300 hover:text-white">Database</Link>
-              <Link href="/" className="text-gray-300 hover:text-white">News</Link>
-              <Link href="/guides" className="text-gray-300 hover:text-white">Guides</Link>
-              <Link href="/pvp" className="text-gray-300 hover:text-white">PvP</Link>
+              <Link href="/news" className="text-gray-300 hover:text-white">News</Link>
+              <Link href="/raid-bosses" className="text-gray-300 hover:text-white">Raid Bosses</Link>
+              <Link href="/eggs" className="text-gray-300 hover:text-white">Eggs</Link>
               <Link href="/events" className="text-gray-300 hover:text-white">Events</Link>
-              <Link href="/db/tools" className="text-gray-300 hover:text-white">Tools</Link>
+              <Link href="/db/pvp" className="text-gray-300 hover:text-white">PvP</Link>
             </nav>
 
             <div className="flex items-center gap-4">

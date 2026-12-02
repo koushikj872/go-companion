@@ -121,10 +121,11 @@ export default function HomePage() {
                 { label: "Moves", href: "/moves" },
               ]} />
               <DropdownMenu label="More" items={[
-                { label: "Shiny Checklist", href: "/db/tools/shiny-checklist" },
-                { label: "Research Tasks", href: "/research" },
-                { label: "Buddy Distances", href: "/buddy-distances" },
+                { label: "Live Events", href: "/events" },
+                { label: "News & Updates", href: "/news" },
+                { label: "Raid Bosses", href: "/raid-bosses" },
                 { label: "Eggs", href: "/eggs" },
+                { label: "Type Chart", href: "/type-chart" },
               ]} />
             </nav>
 

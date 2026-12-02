@@ -32,17 +32,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Create live data directory
-        run: mkdir -p public/data/live
-
-      - name: Fetch live raid bosses
-        run: curl -fsSL -o public/data/live/raid_bosses.json https://raw.githubusercontent.com/zhenga8533/leak-duck/data/raid_bosses.json || echo '{}' > public/data/live/raid_bosses.json
-
-      - name: Fetch live events
-        run: curl -fsSL -o public/data/live/events.json https://raw.githubusercontent.com/zhenga8533/leak-duck/data/events.json || echo '{}' > public/data/live/events.json
-
-      - name: Fetch live eggs
-        run: curl -fsSL -o public/data/live/eggs.json https://raw.githubusercontent.com/zhenga8533/leak-duck/data/eggs.json || echo '{}' > public/data/live/eggs.json
+      - name: Fetch live events, raid bosses & egg pool
+        run: node scripts/fetch-live-data.mjs
 
       - name: Fetch fresh data from upstream sources
         run: npm run data:fetch || echo "Data fetch failed, continuing with existing data"
