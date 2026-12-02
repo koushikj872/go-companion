@@ -45,7 +45,7 @@ jobs:
         run: curl -fsSL -o public/data/live/eggs.json https://raw.githubusercontent.com/zhenga8533/leak-duck/data/eggs.json || echo '{}' > public/data/live/eggs.json
 
       - name: Fetch fresh data from upstream sources
-        run: npm run data:fetch
+        run: npm run data:fetch || echo "Data fetch failed, continuing with existing data"
 
       - name: Build
         run: npm run build
