@@ -1203,7 +1203,31 @@ async function main() {
     }
   }
 
-  // 2a. Inject live post-GM released Megas (e.g. Oct 2026 Mega Chandelure & Mega Staraptor)
+  // 2a. Auto-ingest post-GM Megas discovered from GameInfo, LeekDuck & PvPoke
+  // (src/data/gameinfo-megas.json), with static fallback entries below.
+  const GI_MEGAS_PATH = join(process.cwd(), "src", "data", "gameinfo-megas.json");
+  let autoIngestedMegas = [];
+  if (existsSync(GI_MEGAS_PATH)) {
+    try {
+      const parsedGiMegas = JSON.parse(readFileSync(GI_MEGAS_PATH, "utf8"));
+      if (Array.isArray(parsedGiMegas?.megas)) {
+        autoIngestedMegas = parsedGiMegas.megas;
+        for (const am of autoIngestedMegas) {
+          if (am?.pokedexNumber && am?.slug && am?.formSuffix && Number.isFinite(am?.artworkId)) {
+            const artKey = `${am.pokedexNumber}:${am.slug.replace(/-/g, "_")}_${am.formSuffix.toLowerCase()}`;
+            if (!EXPLICIT_ARTWORK_MAP.has(artKey)) {
+              EXPLICIT_ARTWORK_MAP.set(artKey, am.artworkId);
+            }
+          }
+        }
+        console.log(`Loaded ${autoIngestedMegas.length} auto-ingested post-GM Mega(s) from gameinfo-megas.json`);
+      }
+    } catch (err) {
+      console.warn("Could not parse gameinfo-megas.json:", err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  // Fallback static list (only used if absent from both GAME_MASTER.json and gameinfo-megas.json)
   const POST_GM_RELEASED_MEGAS = [
     {
       pokemonId: "CHANDELURE",
@@ -1304,7 +1328,28 @@ async function main() {
       }
     },
   ];
-  for (const rm of POST_GM_RELEASED_MEGAS) {
+  const mergedPostGmMegas = [
+    ...autoIngestedMegas.map((am) => ({
+      pokemonId: am.pokemonId,
+      baseId: am.baseId,
+      pokedexNumber: am.pokedexNumber,
+      formSuffix: am.formSuffix,
+      types: am.types,
+      baseAttack: am.baseAttack,
+      baseDefense: am.baseDefense,
+      baseStamina: am.baseStamina,
+      height: am.height || 0,
+      weight: am.weight || 0,
+      customFastMoveIds: Array.isArray(am.fastMoveIds) && am.fastMoveIds.length > 0 ? am.fastMoveIds : undefined,
+      // Exclude raw *_PLUS IDs so plusMovesCatalog / syncMegaPlusMovesFromGameInfo attach the single canonical ID.
+      customChargedMoveIds: Array.isArray(am.chargedMoveIds) && am.chargedMoveIds.length > 0
+        ? am.chargedMoveIds.filter((id) => !id.endsWith("_PLUS"))
+        : undefined,
+    })),
+    ...POST_GM_RELEASED_MEGAS,
+  ];
+
+  for (const rm of mergedPostGmMegas) {
     const formName = `${rm.pokemonId}_${rm.formSuffix}`;
     const formId = `${rm.pokemonId.toLowerCase()}-${rm.formSuffix.toLowerCase()}`;
     if (pokemonMap.has(formId)) continue;

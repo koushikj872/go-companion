@@ -10768,26 +10768,84 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10278.png",
     "fastMoveIds": [
-      "CHARGE_BEAM_FAST",
       "CHARM_FAST",
-      "FAIRY_WIND_FAST",
       "POUND_FAST",
-      "ZEN_HEADBUTT_FAST"
+      "ZEN_HEADBUTT_FAST",
+      "FAIRY_WIND_FAST",
+      "CHARGE_BEAM_FAST"
     ],
     "chargedMoveIds": [
       "DAZZLING_GLEAM",
-      "DRAINING_KISS",
       "METEOR_MASH",
-      "MOONBLAST",
-      "MOONBLAST_PLUS",
       "PSYCHIC",
+      "MYSTICAL_FIRE",
+      "MOONBLAST",
+      "DRAINING_KISS",
       "SWIFT",
-      "MYSTICAL_FIRE"
+      "MOONBLAST_PLUS"
     ],
     "eliteFastMoveIds": [
       "POUND_FAST"
     ],
     "eliteChargedMoveIds": [],
+    "releaseStatus": "released",
+    "isShadowEligible": false,
+    "isMegaEligible": true,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": true,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 4265,
+    "maxCPLevel51": 4321,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "electric",
+          "multiplier": 2
+        },
+        {
+          "type": "ice",
+          "multiplier": 2
+        },
+        {
+          "type": "poison",
+          "multiplier": 2
+        },
+        {
+          "type": "rock",
+          "multiplier": 2
+        },
+        {
+          "type": "steel",
+          "multiplier": 2
+        }
+      ],
+      "resistances": [
+        {
+          "type": "fighting",
+          "multiplier": 0.25
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.25
+        },
+        {
+          "type": "grass",
+          "multiplier": 0.5
+        },
+        {
+          "type": "dark",
+          "multiplier": 0.5
+        }
+      ],
+      "immunities": [
+        "ground",
+        "dragon"
+      ],
+      "defensiveScore": 1
+    },
     "specialMoveIds": [
       "MOONBLAST_PLUS"
     ],
@@ -10861,79 +10919,16 @@
         "damageWindowStartMs": 2300,
         "damageWindowEndMs": 3800,
         "baseMoveName": "Moonblast",
-        "baseMovePower": 160,
+        "baseMovePower": 130,
         "adventureEffect": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
-        "raidEffect": "Massive Fairy-type burst making Mega Clefable a premier Fairy attacker",
+        "raidEffect": "Super Mega Raid Fairy-type Plus Move (160 to 208 power).",
         "powersByLevel": {
           "1": 160,
           "2": 176,
           "3": 192,
           "4": 208
-        },
-        "specialCondition": {
-          "badge": "Plus Move (+)",
-          "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
-          "isAdventureEffect": true
         }
       }
-    },
-    "releaseStatus": "released",
-    "isShadowEligible": false,
-    "isMegaEligible": true,
-    "isDynamaxEligible": false,
-    "isShadow": false,
-    "isMega": true,
-    "isDynamax": false,
-    "isGigantamax": false,
-    "maxCP": 4265,
-    "maxCPLevel51": 4321,
-    "moveAcquisition": null,
-    "typeMatchups": {
-      "weaknesses": [
-        {
-          "type": "electric",
-          "multiplier": 2
-        },
-        {
-          "type": "ice",
-          "multiplier": 2
-        },
-        {
-          "type": "poison",
-          "multiplier": 2
-        },
-        {
-          "type": "rock",
-          "multiplier": 2
-        },
-        {
-          "type": "steel",
-          "multiplier": 2
-        }
-      ],
-      "resistances": [
-        {
-          "type": "fighting",
-          "multiplier": 0.25
-        },
-        {
-          "type": "bug",
-          "multiplier": 0.25
-        },
-        {
-          "type": "grass",
-          "multiplier": 0.5
-        },
-        {
-          "type": "dark",
-          "multiplier": 0.5
-        }
-      ],
-      "immunities": [
-        "ground",
-        "dragon"
-      ],
-      "defensiveScore": 1
     }
   },
   {
@@ -89995,25 +89990,25 @@
     "baseAttack": 278,
     "baseDefense": 207,
     "baseStamina": 198,
-    "height": 1.2,
-    "weight": 24.9,
+    "height": 1.9,
+    "weight": 50,
     "buddyDistanceKm": 1,
     "evolutionIds": [],
     "familyId": "FAMILY_STARLY",
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10308.png",
     "fastMoveIds": [
+      "GUST_FAST",
       "WING_ATTACK_FAST",
       "QUICK_ATTACK_FAST",
-      "SAND_ATTACK_FAST",
-      "GUST_FAST"
+      "SAND_ATTACK_FAST"
     ],
     "chargedMoveIds": [
-      "BRAVE_BIRD",
-      "HEAT_WAVE",
-      "CLOSE_COMBAT",
       "FLY",
+      "BRAVE_BIRD",
+      "CLOSE_COMBAT",
       "BLAZE_KICK",
+      "HEAT_WAVE",
       "STARAPTOR_MEGA_PLUS"
     ],
     "eliteFastMoveIds": [
@@ -103080,21 +103075,72 @@
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10285.png",
     "fastMoveIds": [
-      "POWDER_SNOW_FAST",
-      "HEX_FAST"
+      "HEX_FAST",
+      "POWDER_SNOW_FAST"
     ],
     "chargedMoveIds": [
-      "AVALANCHE",
-      "CRUNCH",
       "SHADOW_BALL",
       "TRIPLE_AXEL",
+      "AVALANCHE",
+      "CRUNCH",
       "WEATHER_BALL_PLUS"
     ],
     "eliteFastMoveIds": [],
     "eliteChargedMoveIds": [],
-    "specialMoveIds": [
-      "WEATHER_BALL_PLUS"
-    ],
+    "releaseStatus": "released",
+    "isShadowEligible": false,
+    "isMegaEligible": true,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": true,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 4243,
+    "maxCPLevel51": 4298,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "fire",
+          "multiplier": 2
+        },
+        {
+          "type": "rock",
+          "multiplier": 2
+        },
+        {
+          "type": "ghost",
+          "multiplier": 2
+        },
+        {
+          "type": "dark",
+          "multiplier": 2
+        },
+        {
+          "type": "steel",
+          "multiplier": 2
+        }
+      ],
+      "resistances": [
+        {
+          "type": "ice",
+          "multiplier": 0.5
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.5
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.5
+        }
+      ],
+      "immunities": [
+        "normal",
+        "fighting"
+      ],
+      "defensiveScore": -1
+    },
     "megaData": {
       "hasSuperMax": true,
       "maxMegaLevel": 4,
@@ -103165,7 +103211,7 @@
         "damageWindowStartMs": 1250,
         "damageWindowEndMs": 1500,
         "baseMoveName": "Weather Ball",
-        "baseMovePower": 55,
+        "baseMovePower": 88,
         "adventureEffect": "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
         "raidEffect": "Super Mega Raid Ice-type Plus Move (125 to 162.5 power).",
         "powersByLevel": {
@@ -103173,68 +103219,12 @@
           "2": 137.5,
           "3": 150,
           "4": 162.5
-        },
-        "specialCondition": {
-          "badge": "Plus Move (+)",
-          "condition": "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
-          "isAdventureEffect": true
         }
       }
     },
-    "releaseStatus": "released",
-    "isShadowEligible": false,
-    "isMegaEligible": true,
-    "isDynamaxEligible": false,
-    "isShadow": false,
-    "isMega": true,
-    "isDynamax": false,
-    "isGigantamax": false,
-    "maxCP": 4243,
-    "maxCPLevel51": 4298,
-    "moveAcquisition": null,
-    "typeMatchups": {
-      "weaknesses": [
-        {
-          "type": "fire",
-          "multiplier": 2
-        },
-        {
-          "type": "rock",
-          "multiplier": 2
-        },
-        {
-          "type": "ghost",
-          "multiplier": 2
-        },
-        {
-          "type": "dark",
-          "multiplier": 2
-        },
-        {
-          "type": "steel",
-          "multiplier": 2
-        }
-      ],
-      "resistances": [
-        {
-          "type": "ice",
-          "multiplier": 0.5
-        },
-        {
-          "type": "poison",
-          "multiplier": 0.5
-        },
-        {
-          "type": "bug",
-          "multiplier": 0.5
-        }
-      ],
-      "immunities": [
-        "normal",
-        "fighting"
-      ],
-      "defensiveScore": -1
-    }
+    "specialMoveIds": [
+      "WEATHER_BALL_PLUS"
+    ]
   },
   {
     "id": "froslass-shadow",
@@ -125908,24 +125898,24 @@
     "baseAttack": 335,
     "baseDefense": 227,
     "baseStamina": 155,
-    "height": 1,
-    "weight": 34.3,
+    "height": 2.5,
+    "weight": 69.6,
     "buddyDistanceKm": 5,
     "evolutionIds": [],
     "familyId": "FAMILY_LITWICK",
     "shinyAvailable": true,
     "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10291.png",
     "fastMoveIds": [
-      "HEX_FAST",
       "FIRE_SPIN_FAST",
       "INCINERATE_FAST",
+      "HEX_FAST",
       "ASTONISH_FAST"
     ],
     "chargedMoveIds": [
-      "ENERGY_BALL",
+      "FLAME_CHARGE",
       "SHADOW_BALL",
       "OVERHEAT",
-      "FLAME_CHARGE",
+      "ENERGY_BALL",
       "POLTERGEIST",
       "CHANDELURE_MEGA_PLUS"
     ],

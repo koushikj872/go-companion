@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-30T14:09:03.822Z",
+  "totalMegas": 4,
+  "megas": [
+    {
+      "pokemonId": "CLEFABLE",
+      "baseId": "clefable",
+      "pokedexNumber": 36,
+      "slug": "clefable",
+      "formSuffix": "MEGA",
+      "types": [
+        "fairy",
+        "flying"
+      ],
+      "baseAttack": 253,
+      "baseDefense": 205,
+      "baseStamina": 216,
+      "height": 1.7,
+      "weight": 42.3,
+      "artworkId": 10278,
+      "fastMoveIds": [
+        "CHARM_FAST",
+        "POUND_FAST",
+        "ZEN_HEADBUTT_FAST",
+        "FAIRY_WIND_FAST",
+        "CHARGE_BEAM_FAST"
+      ],
+      "chargedMoveIds": [
+        "DAZZLING_GLEAM",
+        "METEOR_MASH",
+        "MOONBLAST_PLUS",
+        "PSYCHIC",
+        "MYSTICAL_FIRE",
+        "MOONBLAST",
+        "DRAINING_KISS",
+        "SWIFT"
+      ],
+      "specialMoveIds": [
+        "MOONBLAST_PLUS"
+      ],
+      "sources": [
+        "gameinfo-moves",
+        "pvpoke"
+      ],
+      "gameInfoUrl": "https://pokemon.gameinfo.io/en/pokemon/36-clefable/mega-evolution",
+      "fetchedAt": "2026-12-30T14:08:58.006Z"
+    },
+    {
+      "pokemonId": "STARAPTOR",
+      "baseId": "staraptor",
+      "pokedexNumber": 398,
+      "slug": "staraptor",
+      "formSuffix": "MEGA",
+      "types": [
+        "fighting",
+        "flying"
+      ],
+      "baseAttack": 278,
+      "baseDefense": 207,
+      "baseStamina": 198,
+      "height": 1.9,
+      "weight": 50,
+      "artworkId": 10308,
+      "fastMoveIds": [
+        "GUST_FAST",
+        "WING_ATTACK_FAST",
+        "QUICK_ATTACK_FAST",
+        "SAND_ATTACK_FAST"
+      ],
+      "chargedMoveIds": [
+        "FLY",
+        "BRAVE_BIRD_PLUS",
+        "BRAVE_BIRD",
+        "CLOSE_COMBAT",
+        "BLAZE_KICK",
+        "HEAT_WAVE"
+      ],
+      "specialMoveIds": [
+        "BRAVE_BIRD_PLUS"
+      ],
+      "sources": [
+        "gameinfo-moves",
+        "gameinfo-changes",
+        "pvpoke",
+        "gameinfo-list"
+      ],
+      "gameInfoUrl": "https://pokemon.gameinfo.io/en/pokemon/398-staraptor/mega-evolution",
+      "fetchedAt": "2026-12-30T14:09:02.481Z"
+    },
+    {
+      "pokemonId": "FROSLASS",
+      "baseId": "froslass",
+      "pokedexNumber": 478,
+      "slug": "froslass",
+      "formSuffix": "MEGA",
+      "types": [
+        "ice",
+        "ghost"
+      ],
+      "baseAttack": 289,
+      "baseDefense": 194,
+      "baseStamina": 172,
+      "height": 2.6,
+      "weight": 29.6,
+      "artworkId": 10285,
+      "fastMoveIds": [
+        "HEX_FAST",
+        "POWDER_SNOW_FAST"
+      ],
+      "chargedMoveIds": [
+        "SHADOW_BALL",
+        "TRIPLE_AXEL",
+        "AVALANCHE",
+        "CRUNCH",
+        "WEATHER_BALL_PLUS"
+      ],
+      "specialMoveIds": [
+        "WEATHER_BALL_PLUS"
+      ],
+      "sources": [
+        "gameinfo-moves",
+        "leekduck",
+        "gameinfo-list"
+      ],
+      "gameInfoUrl": "https://pokemon.gameinfo.io/en/pokemon/478-froslass/mega-evolution",
+      "fetchedAt": "2026-12-30T14:09:03.000Z"
+    },
+    {
+      "pokemonId": "CHANDELURE",
+      "baseId": "chandelure",
+      "pokedexNumber": 609,
+      "slug": "chandelure",
+      "formSuffix": "MEGA",
+      "types": [
+        "ghost",
+        "fire"
+      ],
+      "baseAttack": 335,
+      "baseDefense": 227,
+      "baseStamina": 155,
+      "height": 2.5,
+      "weight": 69.6,
+      "artworkId": 10291,
+      "fastMoveIds": [
+        "FIRE_SPIN_FAST",
+        "INCINERATE_FAST",
+        "HEX_FAST",
+        "ASTONISH_FAST"
+      ],
+      "chargedMoveIds": [
+        "FLAME_CHARGE",
+        "SHADOW_BALL",
+        "OVERHEAT",
+        "ENERGY_BALL",
+        "OMINOUS_WIND_PLUS",
+        "POLTERGEIST"
+      ],
+      "specialMoveIds": [
+        "OMINOUS_WIND_PLUS"
+      ],
+      "sources": [
+        "gameinfo-moves",
+        "pvpoke",
+        "gameinfo-list"
+      ],
+      "gameInfoUrl": "https://pokemon.gameinfo.io/en/pokemon/609-chandelure/mega-evolution",
+      "fetchedAt": "2026-12-30T14:09:03.822Z"
+    }
+  ]
+}
