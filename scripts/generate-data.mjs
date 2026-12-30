@@ -690,6 +690,7 @@ const EXPLICIT_ARTWORK_MAP = new Map([
   ["448:lucario_mega", 10059],
   ["460:abomasnow_mega", 10060],
   ["475:gallade_mega", 10068],
+  ["478:froslass_mega", 10285],
   ["531:audino_mega", 10069],
   ["652:chesnaught_mega", 10292],
   ["655:delphox_mega", 10293],
@@ -1262,6 +1263,42 @@ async function main() {
         specialCondition: {
           badge: "Plus Move (+)",
           condition: "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+          isAdventureEffect: true
+        }
+      }
+    },
+    {
+      pokemonId: "FROSLASS",
+      baseId: "froslass",
+      pokedexNumber: 478,
+      formSuffix: "MEGA",
+      types: ["ice", "ghost"],
+      baseAttack: 289,
+      baseDefense: 194,
+      baseStamina: 172,
+      height: 2.6,
+      weight: 29.6,
+      customFastMoveIds: ["POWDER_SNOW_FAST", "HEX_FAST"],
+      customChargedMoveIds: ["AVALANCHE", "CRUNCH", "SHADOW_BALL", "TRIPLE_AXEL", "WEATHER_BALL_PLUS"],
+      customSpecialMoveIds: ["WEATHER_BALL_PLUS"],
+      customPlusMove: {
+        moveId: "WEATHER_BALL_PLUS",
+        name: "Weather Ball +",
+        type: "ice",
+        basePower: 125,
+        combatPower: 50,
+        energyDelta: -100,
+        durationMs: 1500,
+        damageWindowStartMs: 1250,
+        damageWindowEndMs: 1500,
+        baseMoveName: "Weather Ball",
+        baseMovePower: 55,
+        adventureEffect: "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
+        raidEffect: "Super Mega Raid Ice-type Plus Move (125 to 162.5 power).",
+        powersByLevel: { 1: 125, 2: 137.5, 3: 150, 4: 162.5 },
+        specialCondition: {
+          badge: "Plus Move (+)",
+          condition: "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
           isAdventureEffect: true
         }
       }

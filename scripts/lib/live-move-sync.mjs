@@ -622,6 +622,64 @@ export function syncMegaPlusMovesFromGameInfo({
     }
   }
 
+  // Also attach Plus Moves when GameInfo lists a Mega holder under `<article id="used-by">`
+  // even before adding a "Who learns what" row on `/en/moves/changes`.
+  for (const detail of Object.values(moveDetails)) {
+    if (!detail?.isPlusMove || !Array.isArray(detail.usedBy) || detail.usedBy.length === 0) continue;
+    const plusKey = normalizeMoveKey(detail.moveName);
+    const displayName = formatPlusDisplayName(detail.moveName);
+    const baseMoveName = detail.moveName.replace(/\s*\+\s*$/, "").trim();
+    const baseMoveObj = regularMovesByKey.get(normalizeMoveKey(baseMoveName));
+    const baseMovePower = baseMoveObj?.power ?? Math.round((detail?.pve?.power ?? 140) * 0.7);
+    const pvMove = pvMovesByKey.get(plusKey);
+
+    for (const target of detail.usedBy) {
+      const megas = resolveGameInfoPokemonTargets(target, pokemon, { megaOnly: true });
+      for (const p of megas) {
+        const matchedMove = findExistingPlusForKey(plusKey, p);
+        if (!matchedMove) continue;
+        const alreadyHasPlus =
+          p.megaData?.plusMove && normalizeMoveKey(p.megaData.plusMove.name) === plusKey;
+        if (alreadyHasPlus) continue;
+
+        const isLegendary = LEGENDARY_MEGA_DEX.has(p.pokedexNumber);
+        if (!p.megaData) p.megaData = {};
+        p.megaData.hasSuperMax = true;
+        p.megaData.maxMegaLevel = 4;
+        if (!p.megaData.levels || p.megaData.levels.length === 0) {
+          p.megaData.levels = getMegaLevels(isLegendary);
+        }
+        const lvl4 = Math.round(matchedMove.power * 1.3 * 10) / 10;
+        const typeLabel = matchedMove.type.charAt(0).toUpperCase() + matchedMove.type.slice(1);
+        p.megaData.plusMove = {
+          moveId: matchedMove.id,
+          name: displayName,
+          type: matchedMove.type,
+          basePower: matchedMove.power,
+          combatPower: detail?.pvp?.power ?? pvMove?.power ?? matchedMove.power,
+          energyDelta: matchedMove.energyDelta,
+          durationMs: matchedMove.durationMs,
+          damageWindowStartMs: matchedMove.damageWindowStartMs,
+          damageWindowEndMs: matchedMove.damageWindowEndMs,
+          baseMoveName,
+          baseMovePower,
+          adventureEffect: `Mega Evolution exclusive. Scales in power from ${matchedMove.power} to ${lvl4} across Mega Levels 1–4.`,
+          raidEffect: `Super Mega Raid ${typeLabel}-type Plus Move (${matchedMove.power} to ${lvl4} power).`,
+          powersByLevel: {
+            1: matchedMove.power,
+            2: Math.round(matchedMove.power * 1.1 * 10) / 10,
+            3: Math.round(matchedMove.power * 1.2 * 10) / 10,
+            4: lvl4,
+          },
+        };
+        if (!p.specialMoveIds) p.specialMoveIds = [];
+        if (!p.specialMoveIds.includes(matchedMove.id)) p.specialMoveIds.push(matchedMove.id);
+        if (!p.chargedMoveIds.includes(matchedMove.id)) p.chargedMoveIds.push(matchedMove.id);
+        megaAttached++;
+      }
+    }
+  }
+
   console.log(`GameInfo Mega Plus sync: +${plusAdded} new moves, ${plusUpdated} updated, ${megaAttached} Mega forms attached`);
   return { plusAdded, plusUpdated, megaAttached };
 }

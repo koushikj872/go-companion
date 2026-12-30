@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-30T12:43:56.597Z",
-  "gameInfoGeneratedAt": "2026-12-30T12:08:47.334Z",
+  "generatedAt": "2026-12-30T13:03:54.661Z",
+  "gameInfoGeneratedAt": "2026-12-30T13:03:45.252Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
     "leekDuck": "https://leekduck.com/events/"
@@ -9,8 +9,8 @@
     "totalEntries": 98,
     "plusMovesCount": 23,
     "newMovesCount": 13,
-    "learnsetUpdatesCount": 73,
-    "predictedOrUpcomingCount": 1,
+    "learnsetUpdatesCount": 74,
+    "predictedOrUpcomingCount": 0,
     "statRebalancesCount": 43
   },
   "leekDuckMegaSignals": [
@@ -25,13 +25,13 @@
       "end": "2027-01-09T17:00:00.000",
       "source": "LeekDuck Event",
       "pokedexNumber": 478,
-      "pokemonId": "froslass",
+      "pokemonId": "froslass-mega",
       "types": [
         "ice",
         "ghost"
       ],
-      "hasPlusMove": false,
-      "plusMoveName": null
+      "hasPlusMove": true,
+      "plusMoveName": "Weather Ball +"
     },
     {
       "megaName": "Mega Glalie",
@@ -330,45 +330,25 @@
         "3": 150,
         "4": 162.5
       },
-      "confirmedRecipients": [],
-      "possibleRecipients": [
+      "confirmedRecipients": [
         {
-          "pokemonId": "froslass",
+          "pokemonId": "froslass-mega",
           "pokedexNumber": 478,
           "name": "Mega Froslass",
           "types": [
             "ice",
             "ghost"
           ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/478.png",
-          "releaseStatus": "upcoming",
-          "isMega": true,
-          "confidence": "High",
-          "source": "LeekDuck",
-          "sourceUrl": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
-          "eventDate": "2027-01-09",
-          "reason": "LeekDuck: Froslass Super Mega Raid Day • Super Mega Raid Debut • Ice-type match",
-          "score": 555
-        },
-        {
-          "pokemonId": "abomasnow-mega",
-          "pokedexNumber": 460,
-          "name": "Mega Abomasnow",
-          "types": [
-            "grass",
-            "ice"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10060.png",
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10285.png",
           "releaseStatus": "released",
           "isMega": true,
-          "confidence": "Candidate",
-          "source": "Learnset Match",
-          "sourceUrl": null,
-          "eventDate": null,
-          "reason": "Already learns Weather Ball and has no Plus Move yet",
-          "score": 90
+          "source": "GameInfo",
+          "status": "added",
+          "addedDate": "2026-12-16",
+          "note": "Confirmed on GameInfo move page"
         }
       ],
+      "possibleRecipients": [],
       "sourceUrl": "https://pokemon.gameinfo.io/en/moves/555-weather-ball-plus",
       "changes": [
         {
@@ -430,10 +410,10 @@
           "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10278.png",
           "releaseStatus": "released",
           "isMega": true,
-          "source": "Game Master",
+          "source": "GameInfo",
           "status": "added",
-          "addedDate": "2026-11-11",
-          "note": "Plus Move active in Mega form data"
+          "addedDate": "2026-12-15",
+          "note": "Confirmed on GameInfo move page"
         }
       ],
       "possibleRecipients": [],
@@ -3499,10 +3479,10 @@
           "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10291.png",
           "releaseStatus": "released",
           "isMega": true,
-          "source": "Game Master",
+          "source": "GameInfo",
           "status": "added",
-          "addedDate": "2026-10-14",
-          "note": "Plus Move active in Mega form data"
+          "addedDate": "2026-11-16",
+          "note": "Confirmed on GameInfo move page"
         }
       ],
       "possibleRecipients": [],

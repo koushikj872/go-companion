@@ -54,7 +54,10 @@ function extractPokemonTargets(html) {
     const slug = m[2].trim().toLowerCase();
     const rawForm = m[3] ? m[3].trim().toLowerCase() : "";
     const formSlug = rawForm === "raid-counters" ? "" : rawForm.replace(/\/raid-counters$/, "");
-    const name = stripHtml(m[4]);
+    const rawName = m[4]
+      .replace(/<span[^>]*class="[^"]*move-info[^"]*"[^>]*>[\s\S]*?<\/span>/gi, "")
+      .replace(/<span[^>]*>\s*[\d.]+\s*<small[^>]*>[\s\S]*?<\/small>\s*<\/span>/gi, "");
+    const name = stripHtml(rawName);
     if (!Number.isFinite(dexNumber) || !name) continue;
     const dedupKey = `${dexNumber}:${formSlug}`;
     if (seen.has(dedupKey)) continue;
@@ -179,8 +182,9 @@ function parseMoveDetailHtml(html, summaryMeta) {
   const raidsIdx = scoped.search(/Raids\s*(?:&amp;|&)\s*gyms/i);
   const pvpIdx = scoped.search(/Trainer Battles\s*\/\s*PvP/i);
   const aboutIdx = scoped.search(/>About</i);
-  const usedByIdx = scoped.search(/>Used by</i);
-  const changesIdx = scoped.search(/>Changes</i);
+  const usedByArticle = scoped.match(/<article[^>]*id="used-by"[^>]*>([\s\S]*?)<\/article>/i);
+  const usedByIdx = scoped.search(/<h2[^>]*>\s*Used by\s*<\/h2>/i);
+  const changesIdx = scoped.search(/<h2[^>]*>\s*Changes\s*<\/h2>/i);
 
   const raidsText =
     raidsIdx >= 0
@@ -190,10 +194,11 @@ function parseMoveDetailHtml(html, summaryMeta) {
     pvpIdx >= 0
       ? stripHtml(scoped.slice(pvpIdx, aboutIdx > pvpIdx ? aboutIdx : pvpIdx + 2500))
       : "";
-  const usedByHtml =
-    usedByIdx >= 0
-      ? scoped.slice(usedByIdx, changesIdx > usedByIdx ? changesIdx : usedByIdx + 15000)
-      : "";
+  const usedByHtml = usedByArticle
+    ? usedByArticle[1]
+    : usedByIdx >= 0
+    ? scoped.slice(usedByIdx, changesIdx > usedByIdx ? changesIdx : usedByIdx + 15000)
+    : "";
 
   const powerMatch = raidsText.match(/\bDamage\s+([\d.]+)/i);
   const barsMatch = raidsText.match(/\bEnergy bars\s+(\d+)/i);
@@ -330,6 +335,7 @@ async function main() {
       const cached = moveDetails[item.moveId];
       if (!cached) return true;
       if (item.forceRefresh && cached.latestDate && cached.latestDate < item.latestDate) return true;
+      if (item.isPlusMove && (!Array.isArray(cached.usedBy) || cached.usedBy.length === 0)) return true;
       return false;
     });
 

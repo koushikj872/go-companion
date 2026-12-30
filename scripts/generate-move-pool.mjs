@@ -337,6 +337,28 @@ export async function buildAndWriteMovePool() {
       }
     }
 
+    // Include GameInfo `<article id="used-by">` holders for Plus Moves even when
+    // `/en/moves/changes` did not emit a "Who learns what" row (e.g. Weather Ball+ -> Mega Froslass)
+    if (g.isPlusMove && confirmedMap.size === 0 && Array.isArray(detail?.usedBy) && detail.usedBy.length > 0) {
+      for (const target of detail.usedBy) {
+        const matches = resolveGameInfoPokemonTargets(target, pokemon, {
+          megaOnly: true,
+          includeShadowSiblings: false,
+        });
+        for (const p of matches) {
+          addConfirmed(
+            toRecipientCard(p, {
+              source: "GameInfo",
+              status: "added",
+              addedDate: g.latestDate,
+              note: "Confirmed on GameInfo move page",
+            })
+          );
+          confirmedPlusPokemonIds.add(p.id);
+        }
+      }
+    }
+
     // Include Mega Plus Move holders mapped in our Game Master overrides if GameInfo
     // didn't emit a Who-learns-what row (e.g. Moonblast+ on Mega Clefable, Ominous Wind+ on Mega Chandelure)
     if (g.isPlusMove && confirmedMap.size === 0) {

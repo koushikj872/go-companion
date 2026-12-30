@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:08:47.334Z",
+  "generatedAt": "2026-12-30T13:03:45.252Z",
   "source": "https://pokemon.gameinfo.io/en/moves/changes",
   "postGmCutoff": "2026-09-01",
   "totalChanges": 189,
@@ -6239,7 +6239,7 @@
       "moveType": "charged",
       "type": "fighting",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:04.003Z",
+      "fetchedAt": "2026-12-30T13:03:43.943Z",
       "pve": {
         "power": 130,
         "energyDelta": -100,
@@ -6253,7 +6253,15 @@
         "energyDelta": -80,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 150,
+          "slug": "mewtwo",
+          "formSlug": "mega-evolution-x",
+          "name": "Mega Mewtwo X",
+          "href": "/en/pokemon/150-mewtwo/mega-evolution-x"
+        }
+      ]
     },
     "496": {
       "moveId": "496",
@@ -6264,7 +6272,7 @@
       "moveType": "charged",
       "type": "psychic",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:04.551Z",
+      "fetchedAt": "2026-12-30T13:03:43.942Z",
       "pve": {
         "power": 140,
         "energyDelta": -100,
@@ -6278,7 +6286,15 @@
         "energyDelta": -80,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 150,
+          "slug": "mewtwo",
+          "formSlug": "mega-evolution-y",
+          "name": "Mega Mewtwo Y",
+          "href": "/en/pokemon/150-mewtwo/mega-evolution-y"
+        }
+      ]
     },
     "502": {
       "moveId": "502",
@@ -6289,7 +6305,7 @@
       "moveType": "charged",
       "type": "bug",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:02.967Z",
+      "fetchedAt": "2026-12-30T13:03:43.511Z",
       "pve": {
         "power": 140,
         "energyDelta": -100,
@@ -6303,7 +6319,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 15,
+          "slug": "beedrill",
+          "formSlug": "mega-evolution",
+          "name": "Mega Beedrill",
+          "href": "/en/pokemon/15-beedrill/mega-evolution"
+        }
+      ]
     },
     "504": {
       "moveId": "504",
@@ -6314,7 +6338,7 @@
       "moveType": "charged",
       "type": "electric",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:08.061Z",
+      "fetchedAt": "2026-12-30T13:03:45.130Z",
       "pve": {
         "power": 170,
         "energyDelta": -100,
@@ -6328,7 +6352,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 26,
+          "slug": "raichu",
+          "formSlug": "mega-evolution-x",
+          "name": "Mega Raichu X",
+          "href": "/en/pokemon/26-raichu/mega-evolution-x"
+        }
+      ]
     },
     "505": {
       "moveId": "505",
@@ -6339,7 +6371,7 @@
       "moveType": "charged",
       "type": "electric",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:08.053Z",
+      "fetchedAt": "2026-12-30T13:03:45.122Z",
       "pve": {
         "power": 160,
         "energyDelta": -100,
@@ -6353,7 +6385,15 @@
         "energyDelta": -45,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 26,
+          "slug": "raichu",
+          "formSlug": "mega-evolution-y",
+          "name": "Mega Raichu Y",
+          "href": "/en/pokemon/26-raichu/mega-evolution-y"
+        }
+      ]
     },
     "506": {
       "moveId": "506",
@@ -6364,7 +6404,7 @@
       "moveType": "charged",
       "type": "fairy",
       "latestDate": "2026-12-15",
-      "fetchedAt": "2026-12-30T12:08:45.096Z",
+      "fetchedAt": "2026-12-30T13:03:43.033Z",
       "pve": {
         "power": 160,
         "energyDelta": -100,
@@ -6378,7 +6418,15 @@
         "energyDelta": -50,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 36,
+          "slug": "clefable",
+          "formSlug": "mega-evolution",
+          "name": "Mega Clefable",
+          "href": "/en/pokemon/36-clefable/mega-evolution"
+        }
+      ]
     },
     "508": {
       "moveId": "508",
@@ -6389,7 +6437,7 @@
       "moveType": "charged",
       "type": "poison",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:02.949Z",
+      "fetchedAt": "2026-12-30T13:03:43.510Z",
       "pve": {
         "power": 160,
         "energyDelta": -100,
@@ -6403,7 +6451,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 71,
+          "slug": "victreebel",
+          "formSlug": "mega-evolution",
+          "name": "Mega Victreebel",
+          "href": "/en/pokemon/71-victreebel/mega-evolution"
+        }
+      ]
     },
     "509": {
       "moveId": "509",
@@ -6414,7 +6470,7 @@
       "moveType": "charged",
       "type": "water",
       "latestDate": "2026-12-01",
-      "fetchedAt": "2026-12-02T15:00:57.040Z",
+      "fetchedAt": "2026-12-30T13:03:42.873Z",
       "pve": {
         "power": 160,
         "energyDelta": -100,
@@ -6428,7 +6484,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 80,
+          "slug": "slowbro",
+          "formSlug": "mega-evolution",
+          "name": "Mega Slowbro",
+          "href": "/en/pokemon/80-slowbro/mega-evolution"
+        }
+      ]
     },
     "512": {
       "moveId": "512",
@@ -6439,7 +6503,7 @@
       "moveType": "charged",
       "type": "water",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:05.456Z",
+      "fetchedAt": "2026-12-30T13:03:43.954Z",
       "pve": {
         "power": 180,
         "energyDelta": -100,
@@ -6453,7 +6517,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 121,
+          "slug": "starmie",
+          "formSlug": "mega-evolution",
+          "name": "Mega Starmie",
+          "href": "/en/pokemon/121-starmie/mega-evolution"
+        }
+      ]
     },
     "515": {
       "moveId": "515",
@@ -6464,7 +6536,7 @@
       "moveType": "charged",
       "type": "dragon",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:05.915Z",
+      "fetchedAt": "2026-12-30T13:03:44.888Z",
       "pve": {
         "power": 185,
         "energyDelta": -100,
@@ -6478,7 +6550,15 @@
         "energyDelta": -50,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 149,
+          "slug": "dragonite",
+          "formSlug": "mega-evolution",
+          "name": "Mega Dragonite",
+          "href": "/en/pokemon/149-dragonite/mega-evolution"
+        }
+      ]
     },
     "522": {
       "moveId": "522",
@@ -6489,7 +6569,7 @@
       "moveType": "charged",
       "type": "flying",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:04.097Z",
+      "fetchedAt": "2026-12-30T13:03:43.975Z",
       "pve": {
         "power": 170,
         "energyDelta": -100,
@@ -6503,7 +6583,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 227,
+          "slug": "skarmory",
+          "formSlug": "mega-evolution",
+          "name": "Mega Skarmory",
+          "href": "/en/pokemon/227-skarmory/mega-evolution"
+        }
+      ]
     },
     "523": {
       "moveId": "523",
@@ -6514,7 +6602,7 @@
       "moveType": "charged",
       "type": "dark",
       "latestDate": "2026-09-12",
-      "fetchedAt": "2026-12-02T15:01:02.315Z",
+      "fetchedAt": "2026-12-30T13:03:43.599Z",
       "pve": {
         "power": 150,
         "energyDelta": -100,
@@ -6528,7 +6616,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 229,
+          "slug": "houndoom",
+          "formSlug": "mega-evolution",
+          "name": "Mega Houndoom",
+          "href": "/en/pokemon/229-houndoom/mega-evolution"
+        }
+      ]
     },
     "529": {
       "moveId": "529",
@@ -6539,7 +6635,7 @@
       "moveType": "charged",
       "type": "ghost",
       "latestDate": "2026-11-02",
-      "fetchedAt": "2026-12-02T15:01:01.715Z",
+      "fetchedAt": "2026-12-30T13:03:43.241Z",
       "pve": {
         "power": 160,
         "energyDelta": -100,
@@ -6553,7 +6649,15 @@
         "energyDelta": -45,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 302,
+          "slug": "sableye",
+          "formSlug": "mega-evolution",
+          "name": "Mega Sableye",
+          "href": "/en/pokemon/302-sableye/mega-evolution"
+        }
+      ]
     },
     "533": {
       "moveId": "533",
@@ -6564,7 +6668,7 @@
       "moveType": "charged",
       "type": "electric",
       "latestDate": "2026-10-13",
-      "fetchedAt": "2026-12-02T15:01:01.731Z",
+      "fetchedAt": "2026-12-30T13:03:43.240Z",
       "pve": {
         "power": 150,
         "energyDelta": -100,
@@ -6578,7 +6682,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 310,
+          "slug": "manectric",
+          "formSlug": "mega-evolution",
+          "name": "Mega Manectric",
+          "href": "/en/pokemon/310-manectric/mega-evolution"
+        }
+      ]
     },
     "541": {
       "moveId": "541",
@@ -6589,7 +6701,7 @@
       "moveType": "charged",
       "type": "ice",
       "latestDate": "2026-12-22",
-      "fetchedAt": "2026-12-30T12:08:44.788Z",
+      "fetchedAt": "2026-12-30T13:03:42.333Z",
       "pve": {
         "power": 170,
         "energyDelta": -100,
@@ -6603,7 +6715,15 @@
         "energyDelta": -50,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 362,
+          "slug": "glalie",
+          "formSlug": "mega-evolution",
+          "name": "Mega Glalie",
+          "href": "/en/pokemon/362-glalie/mega-evolution"
+        }
+      ]
     },
     "547": {
       "moveId": "547",
@@ -6614,7 +6734,7 @@
       "moveType": "charged",
       "type": "flying",
       "latestDate": "2026-09-17",
-      "fetchedAt": "2026-12-02T15:01:02.306Z",
+      "fetchedAt": "2026-12-30T13:03:43.240Z",
       "pve": {
         "power": 150,
         "energyDelta": -100,
@@ -6628,7 +6748,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 398,
+          "slug": "staraptor",
+          "formSlug": "mega-evolution",
+          "name": "Mega Staraptor",
+          "href": "/en/pokemon/398-staraptor/mega-evolution"
+        }
+      ]
     },
     "555": {
       "moveId": "555",
@@ -6639,7 +6767,7 @@
       "moveType": "charged",
       "type": "ice",
       "latestDate": "2026-12-16",
-      "fetchedAt": "2026-12-30T12:08:45.142Z",
+      "fetchedAt": "2026-12-30T13:03:42.818Z",
       "pve": {
         "power": 125,
         "energyDelta": -100,
@@ -6653,7 +6781,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 478,
+          "slug": "froslass",
+          "formSlug": "mega-evolution",
+          "name": "Mega Froslass",
+          "href": "/en/pokemon/478-froslass/mega-evolution"
+        }
+      ]
     },
     "564": {
       "moveId": "564",
@@ -6664,7 +6800,7 @@
       "moveType": "charged",
       "type": "ghost",
       "latestDate": "2026-11-16",
-      "fetchedAt": "2026-12-02T15:01:01.667Z",
+      "fetchedAt": "2026-12-30T13:03:43.302Z",
       "pve": {
         "power": 145,
         "energyDelta": -100,
@@ -6678,7 +6814,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 609,
+          "slug": "chandelure",
+          "formSlug": "mega-evolution",
+          "name": "Mega Chandelure",
+          "href": "/en/pokemon/609-chandelure/mega-evolution"
+        }
+      ]
     },
     "566": {
       "moveId": "566",
@@ -6689,7 +6833,7 @@
       "moveType": "charged",
       "type": "grass",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:06.781Z",
+      "fetchedAt": "2026-12-30T13:03:44.471Z",
       "pve": {
         "power": 150,
         "energyDelta": -100,
@@ -6703,7 +6847,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 652,
+          "slug": "chesnaught",
+          "formSlug": "mega-evolution",
+          "name": "Mega Chesnaught",
+          "href": "/en/pokemon/652-chesnaught/mega-evolution"
+        }
+      ]
     },
     "567": {
       "moveId": "567",
@@ -6714,7 +6866,7 @@
       "moveType": "charged",
       "type": "fire",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:06.018Z",
+      "fetchedAt": "2026-12-30T13:03:44.250Z",
       "pve": {
         "power": 140,
         "energyDelta": -100,
@@ -6728,7 +6880,15 @@
         "energyDelta": -40,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 655,
+          "slug": "delphox",
+          "formSlug": "mega-evolution",
+          "name": "Mega Delphox",
+          "href": "/en/pokemon/655-delphox/mega-evolution"
+        }
+      ]
     },
     "568": {
       "moveId": "568",
@@ -6739,7 +6899,7 @@
       "moveType": "charged",
       "type": "water",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:07.437Z",
+      "fetchedAt": "2026-12-30T13:03:45.251Z",
       "pve": {
         "power": 130,
         "energyDelta": -100,
@@ -6753,7 +6913,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 658,
+          "slug": "greninja",
+          "formSlug": "mega-evolution",
+          "name": "Mega Greninja",
+          "href": "/en/pokemon/658-greninja/mega-evolution"
+        }
+      ]
     },
     "572": {
       "moveId": "572",
@@ -6764,7 +6932,7 @@
       "moveType": "charged",
       "type": "psychic",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:06.110Z",
+      "fetchedAt": "2026-12-30T13:03:44.375Z",
       "pve": {
         "power": 170,
         "energyDelta": -100,
@@ -6778,7 +6946,15 @@
         "energyDelta": -45,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 687,
+          "slug": "malamar",
+          "formSlug": "mega-evolution",
+          "name": "Mega Malamar",
+          "href": "/en/pokemon/687-malamar/mega-evolution"
+        }
+      ]
     },
     "583": {
       "moveId": "583",
@@ -6789,7 +6965,7 @@
       "moveType": "charged",
       "type": "fighting",
       "latestDate": "2026-09-08",
-      "fetchedAt": "2026-12-02T15:01:03.591Z",
+      "fetchedAt": "2026-12-30T13:03:43.521Z",
       "pve": {
         "power": 150,
         "energyDelta": -100,
@@ -6803,7 +6979,15 @@
         "energyDelta": -35,
         "turns": null
       },
-      "usedBy": []
+      "usedBy": [
+        {
+          "dexNumber": 870,
+          "slug": "falinks",
+          "formSlug": "mega-evolution",
+          "name": "Mega Falinks",
+          "href": "/en/pokemon/870-falinks/mega-evolution"
+        }
+      ]
     },
     "597": {
       "moveId": "597",

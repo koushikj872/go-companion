@@ -102945,7 +102945,7 @@
     "eliteChargedMoveIds": [],
     "releaseStatus": "released",
     "isShadowEligible": true,
-    "isMegaEligible": false,
+    "isMegaEligible": true,
     "isDynamaxEligible": false,
     "isShadow": false,
     "isMega": false,
@@ -102953,6 +102953,244 @@
     "isGigantamax": false,
     "maxCP": 2306,
     "maxCPLevel51": 2336,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "fire",
+          "multiplier": 2
+        },
+        {
+          "type": "rock",
+          "multiplier": 2
+        },
+        {
+          "type": "ghost",
+          "multiplier": 2
+        },
+        {
+          "type": "dark",
+          "multiplier": 2
+        },
+        {
+          "type": "steel",
+          "multiplier": 2
+        }
+      ],
+      "resistances": [
+        {
+          "type": "ice",
+          "multiplier": 0.5
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.5
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.5
+        }
+      ],
+      "immunities": [
+        "normal",
+        "fighting"
+      ],
+      "defensiveScore": -1
+    },
+    "megaData": {
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
+      "levels": [
+        {
+          "level": 1,
+          "name": "Base Level",
+          "evosRequired": 1,
+          "cooldownDays": 7,
+          "bypassEnergyCost": 40,
+          "catchCandyBonus": 1,
+          "catchXpBonus": 0,
+          "xlCandyChanceBonus": 0,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "plusMoveMultiplier": 1
+        },
+        {
+          "level": 2,
+          "name": "High Level",
+          "evosRequired": 7,
+          "cooldownDays": 5,
+          "bypassEnergyCost": 20,
+          "catchCandyBonus": 1,
+          "catchXpBonus": 50,
+          "xlCandyChanceBonus": 10,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "plusMoveMultiplier": 1.1
+        },
+        {
+          "level": 3,
+          "name": "Max Level",
+          "evosRequired": 30,
+          "cooldownDays": 3,
+          "bypassEnergyCost": 10,
+          "catchCandyBonus": 2,
+          "catchXpBonus": 100,
+          "xlCandyChanceBonus": 25,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "plusMoveMultiplier": 1.2
+        },
+        {
+          "level": 4,
+          "name": "Super Max Level 👑",
+          "evosRequired": 30,
+          "megaEnergyToUnlock": 5000,
+          "cooldownDays": 1,
+          "bypassEnergyCost": 5,
+          "catchCandyBonus": 3,
+          "catchXpBonus": 200,
+          "xlCandyChanceBonus": 30,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "cpBoostAdditionalLevel": 2,
+          "plusMoveMultiplier": 1.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "froslass-mega",
+    "pokedexNumber": 478,
+    "name": "Mega Froslass",
+    "baseName": "Froslass",
+    "form": "FROSLASS_MEGA",
+    "generation": 4,
+    "types": [
+      "ice",
+      "ghost"
+    ],
+    "baseAttack": 289,
+    "baseDefense": 194,
+    "baseStamina": 172,
+    "height": 2.6,
+    "weight": 29.6,
+    "buddyDistanceKm": 3,
+    "evolutionIds": [],
+    "familyId": "FAMILY_SNORUNT",
+    "shinyAvailable": true,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10285.png",
+    "fastMoveIds": [
+      "POWDER_SNOW_FAST",
+      "HEX_FAST"
+    ],
+    "chargedMoveIds": [
+      "AVALANCHE",
+      "CRUNCH",
+      "SHADOW_BALL",
+      "TRIPLE_AXEL",
+      "WEATHER_BALL_PLUS"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "specialMoveIds": [
+      "WEATHER_BALL_PLUS"
+    ],
+    "megaData": {
+      "hasSuperMax": true,
+      "maxMegaLevel": 4,
+      "levels": [
+        {
+          "level": 1,
+          "name": "Base Level",
+          "evosRequired": 1,
+          "cooldownDays": 7,
+          "bypassEnergyCost": 40,
+          "catchCandyBonus": 1,
+          "catchXpBonus": 0,
+          "xlCandyChanceBonus": 0,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "plusMoveMultiplier": 1
+        },
+        {
+          "level": 2,
+          "name": "High Level",
+          "evosRequired": 7,
+          "cooldownDays": 5,
+          "bypassEnergyCost": 20,
+          "catchCandyBonus": 1,
+          "catchXpBonus": 50,
+          "xlCandyChanceBonus": 10,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "plusMoveMultiplier": 1.1
+        },
+        {
+          "level": 3,
+          "name": "Max Level",
+          "evosRequired": 30,
+          "cooldownDays": 3,
+          "bypassEnergyCost": 10,
+          "catchCandyBonus": 2,
+          "catchXpBonus": 100,
+          "xlCandyChanceBonus": 25,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "plusMoveMultiplier": 1.2
+        },
+        {
+          "level": 4,
+          "name": "Super Max Level 👑",
+          "evosRequired": 30,
+          "megaEnergyToUnlock": 5000,
+          "cooldownDays": 1,
+          "bypassEnergyCost": 5,
+          "catchCandyBonus": 3,
+          "catchXpBonus": 200,
+          "xlCandyChanceBonus": 30,
+          "attackBoostSameType": 1.3,
+          "attackBoostOtherType": 1.1,
+          "cpBoostAdditionalLevel": 2,
+          "plusMoveMultiplier": 1.3
+        }
+      ],
+      "plusMove": {
+        "moveId": "WEATHER_BALL_PLUS",
+        "name": "Weather Ball +",
+        "type": "ice",
+        "basePower": 125,
+        "combatPower": 50,
+        "energyDelta": -100,
+        "durationMs": 1500,
+        "damageWindowStartMs": 1250,
+        "damageWindowEndMs": 1500,
+        "baseMoveName": "Weather Ball",
+        "baseMovePower": 55,
+        "adventureEffect": "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
+        "raidEffect": "Super Mega Raid Ice-type Plus Move (125 to 162.5 power).",
+        "powersByLevel": {
+          "1": 125,
+          "2": 137.5,
+          "3": 150,
+          "4": 162.5
+        },
+        "specialCondition": {
+          "badge": "Plus Move (+)",
+          "condition": "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
+          "isAdventureEffect": true
+        }
+      }
+    },
+    "releaseStatus": "released",
+    "isShadowEligible": false,
+    "isMegaEligible": true,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": true,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 4243,
+    "maxCPLevel51": 4298,
     "moveAcquisition": null,
     "typeMatchups": {
       "weaknesses": [
