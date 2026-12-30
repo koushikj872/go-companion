@@ -1,50 +1,64 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { GOOGLE_SITE_VERIFICATION, IS_STAGING, SITE_URL } from "@/lib/base-path";
+
+const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(`${SITE_URL}/`),
   title: {
     default: "GO Companion — Pokémon GO Helper",
     template: "%s | GO Companion",
   },
-  description: "Your complete Pokémon GO companion. Pokédex, IV calculator, type chart, raid counters, PvP rankings, and Max Battle team builder.",
+  description: "Your complete Pokémon GO companion. Pokédex, Move Pool & Plus Moves, live Raid Bosses, Eggs, Events, PvP rankings, IV calculator, and Type Chart.",
   keywords: [
     "Pokémon GO",
     "Pokédex",
+    "Move Pool",
+    "Plus Moves",
     "IV calculator",
     "type chart",
-    "raid counters",
-    "PvP",
+    "raid bosses",
+    "PvP rankings",
     "Max Battles",
     "Dynamax",
     "Gigantamax",
-    "weather boost",
     "best attackers",
   ],
   authors: [{ name: "GO Companion" }],
   creator: "GO Companion",
   publisher: "GO Companion",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+  alternates: {
+    canonical: "./",
   },
+  robots: IS_STAGING
+    ? {
+        index: false,
+        follow: false,
+        googleBot: { index: false, follow: false },
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://go-companion.app",
+    url: `${SITE_URL}/`,
     siteName: "GO Companion",
     title: "GO Companion — Pokémon GO Helper",
-    description: "Your complete Pokémon GO companion. Pokédex, IV calculator, type chart, raid counters, PvP rankings, and Max Battle team builder.",
+    description: "Free, ad-free Pokémon GO companion: Pokédex, Move Pool & Plus Moves, live Raid Bosses, Eggs, Events, PvP rankings, IV calculator, and Type Chart.",
     images: [
       {
-        url: "/og-image.png",
+        url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
         alt: "GO Companion — Pokémon GO Helper",
@@ -54,13 +68,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "GO Companion — Pokémon GO Helper",
-    description: "Your complete Pokémon GO companion. Pokédex, IV calculator, type chart, raid counters, PvP rankings.",
-    images: ["/og-image.png"],
-    creator: "@go_companion",
+    description: "Free Pokémon GO companion: Pokédex, Move Pool & Plus Moves, live Raids, Events, PvP rankings, and IV calculator.",
+    images: [OG_IMAGE_URL],
   },
-  verification: {
-    google: "google-site-verification-code",
-  },
+  ...(GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -93,7 +110,7 @@ export default function RootLayout({
               GO Companion is a fan-made project. Pokémon and Pokémon GO are trademarks of Nintendo, The Pokémon Company, and Niantic.
             </p>
             <p className="mt-2">
-              Data sourced from <a href="https://github.com/PokeMiners/game_masters" target="_blank" rel="noopener" className="text-yellow-400 hover:underline">PokeMiners GameMaster</a> and <a href="https://pokeapi.co" target="_blank" rel="noopener" className="text-yellow-400 hover:underline">PokeAPI</a>.
+              Data sourced from <a href="https://github.com/PokeMiners/game_masters" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PokeMiners GameMaster</a>, <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PokeAPI</a>, <a href="https://pokemon.gameinfo.io" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">GameInfo</a>, <a href="https://leekduck.com" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">LeekDuck</a>, and <a href="https://pvpoke.com" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PvPoke</a>.
             </p>
           </div>
         </footer>
