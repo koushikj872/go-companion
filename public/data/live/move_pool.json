@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30T12:18:37.612Z",
+  "generatedAt": "2026-12-30T12:43:56.597Z",
   "gameInfoGeneratedAt": "2026-12-30T12:08:47.334Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
     "leekDuck": "https://leekduck.com/events/"
   },
   "summary": {
-    "totalEntries": 118,
+    "totalEntries": 98,
     "plusMovesCount": 23,
-    "newMovesCount": 32,
-    "learnsetUpdatesCount": 90,
-    "predictedOrUpcomingCount": 4,
+    "newMovesCount": 13,
+    "learnsetUpdatesCount": 73,
+    "predictedOrUpcomingCount": 1,
     "statRebalancesCount": 43
   },
   "leekDuckMegaSignals": [
@@ -225,184 +225,12 @@
   },
   "entries": [
     {
-      "id": "ld-armorcannon",
-      "moveId": null,
-      "moveName": "Armor Cannon",
-      "moveType": "charged",
-      "element": "fire",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": true,
-      "latestDate": "2027-01-16",
-      "firstDate": "2027-01-16",
-      "pve": {
-        "power": 160,
-        "energyDelta": null,
-        "durationMs": null,
-        "dps": null,
-        "chargeBars": null
-      },
-      "pvp": {
-        "power": 90,
-        "energyDelta": null,
-        "turns": null,
-        "effect": "lowers the user’s Defense by two stages"
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [],
-      "possibleRecipients": [
-        {
-          "pokemonId": "armarouge",
-          "pokedexNumber": 936,
-          "name": "Armarouge",
-          "types": [
-            "fire",
-            "psychic"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/936.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "confidence": "Featured",
-          "source": "LeekDuck",
-          "sourceUrl": "https://leekduck.com/events/january-communityday2027/",
-          "eventDate": "2027-01-16",
-          "reason": "Charcadet Community Day (2027-01-16)",
-          "score": 260
-        }
-      ],
-      "sourceUrl": "https://leekduck.com/events/january-communityday2027/",
-      "changes": [
-        {
-          "date": "2027-01-16",
-          "displayDate": "2027-01-16",
-          "category": "LeekDuck Featured Attack",
-          "summary": "In Trainer Battles, Armor Cannon has 90 power and lowers the user’s Defense by two stages. In Gyms and raids, Armor Cannon has 160 power."
-        }
-      ]
-    },
-    {
-      "id": "ld-bitterblade",
-      "moveId": null,
-      "moveName": "Bitter Blade",
-      "moveType": "charged",
-      "element": "fire",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": true,
-      "latestDate": "2027-01-16",
-      "firstDate": "2027-01-16",
-      "pve": {
-        "power": 75,
-        "energyDelta": null,
-        "durationMs": null,
-        "dps": null,
-        "chargeBars": null
-      },
-      "pvp": {
-        "power": 60,
-        "energyDelta": null,
-        "turns": null,
-        "effect": "raises the user’s Defense by one stage"
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [],
-      "possibleRecipients": [
-        {
-          "pokemonId": "ceruledge",
-          "pokedexNumber": 937,
-          "name": "Ceruledge",
-          "types": [
-            "fire",
-            "ghost"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/937.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "confidence": "Featured",
-          "source": "LeekDuck",
-          "sourceUrl": "https://leekduck.com/events/january-communityday2027/",
-          "eventDate": "2027-01-16",
-          "reason": "Charcadet Community Day (2027-01-16)",
-          "score": 260
-        }
-      ],
-      "sourceUrl": "https://leekduck.com/events/january-communityday2027/",
-      "changes": [
-        {
-          "date": "2027-01-16",
-          "displayDate": "2027-01-16",
-          "category": "LeekDuck Featured Attack",
-          "summary": "In Trainer Battles, Bitter Blade has 60 power and raises the user’s Defense by one stage. In Gyms and raids, Bitter Blade has 75 power."
-        }
-      ]
-    },
-    {
-      "id": "FRENZY_PLANT",
-      "moveId": null,
-      "moveName": "Frenzy Plant",
-      "moveType": "charged",
-      "element": "grass",
-      "isPlusMove": false,
-      "isNewMove": false,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": true,
-      "latestDate": "2027-01-02",
-      "firstDate": "2027-01-02",
-      "pve": {
-        "power": 100,
-        "energyDelta": -50,
-        "durationMs": 2500,
-        "dps": 40,
-        "chargeBars": 2
-      },
-      "pvp": {
-        "power": 100,
-        "energyDelta": null,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [],
-      "possibleRecipients": [
-        {
-          "pokemonId": "sceptile",
-          "pokedexNumber": 254,
-          "name": "Sceptile",
-          "types": [
-            "grass"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/254.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "confidence": "Featured",
-          "source": "LeekDuck",
-          "sourceUrl": "https://leekduck.com/events/january-communitydayclassic2027/",
-          "eventDate": "2027-01-02",
-          "reason": "Treecko Community Day Classic (2027-01-02)",
-          "score": 260
-        }
-      ],
-      "sourceUrl": "https://leekduck.com/events/january-communitydayclassic2027/",
-      "changes": [
-        {
-          "date": "2027-01-02",
-          "displayDate": "2027-01-02",
-          "category": "LeekDuck Featured Attack",
-          "summary": "Trainer Battles: 100 power Gyms and raids: 100 power"
-        }
-      ]
-    },
-    {
       "id": "ICE_BEAM_PLUS",
       "moveId": "541",
       "moveName": "Ice Beam +",
       "moveType": "charged",
       "element": "ice",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -475,6 +303,7 @@
       "moveName": "Weather Ball +",
       "moveType": "charged",
       "element": "ice",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": false,
@@ -562,6 +391,7 @@
       "moveName": "Moonblast +",
       "moveType": "charged",
       "element": "fairy",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": false,
@@ -636,743 +466,31 @@
       ]
     },
     {
-      "id": "MULTI_ATTACK_BUG",
-      "moveId": "603",
-      "moveName": "Multi Attack Bug",
-      "moveType": "charged",
-      "element": "bug",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_bug",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "bug"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/603-multi-attack-bug",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_DARK",
-      "moveId": "613",
-      "moveName": "Multi Attack Dark",
-      "moveType": "charged",
-      "element": "dark",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_dark",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "dark"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/613-multi-attack-dark",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_DRAGON",
-      "moveId": "612",
-      "moveName": "Multi Attack Dragon",
-      "moveType": "charged",
-      "element": "dragon",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_dragon",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "dragon"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/612-multi-attack-dragon",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_ELECTRIC",
-      "moveId": "609",
-      "moveName": "Multi Attack Electric",
-      "moveType": "charged",
-      "element": "electric",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_electric",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "electric"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/609-multi-attack-electric",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_FAIRY",
-      "moveId": "614",
-      "moveName": "Multi Attack Fairy",
-      "moveType": "charged",
-      "element": "fairy",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_fairy",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "fairy"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/614-multi-attack-fairy",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_FIGHTING",
-      "moveId": "598",
-      "moveName": "Multi Attack Fighting",
-      "moveType": "charged",
-      "element": "fighting",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_fighting",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "fighting"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/598-multi-attack-fighting",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_FIRE",
-      "moveId": "606",
-      "moveName": "Multi Attack Fire",
-      "moveType": "charged",
-      "element": "fire",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_fire",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "fire"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/606-multi-attack-fire",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_FLYING",
-      "moveId": "599",
-      "moveName": "Multi Attack Flying",
-      "moveType": "charged",
-      "element": "flying",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_flying",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "flying"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/599-multi-attack-flying",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_GHOST",
-      "moveId": "604",
-      "moveName": "Multi Attack Ghost",
-      "moveType": "charged",
-      "element": "ghost",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_ghost",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "ghost"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/604-multi-attack-ghost",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_GRASS",
-      "moveId": "608",
-      "moveName": "Multi Attack Grass",
-      "moveType": "charged",
-      "element": "grass",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_grass",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "grass"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/608-multi-attack-grass",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_GROUND",
-      "moveId": "601",
-      "moveName": "Multi Attack Ground",
-      "moveType": "charged",
-      "element": "ground",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_ground",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "ground"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/601-multi-attack-ground",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_ICE",
-      "moveId": "611",
-      "moveName": "Multi Attack Ice",
-      "moveType": "charged",
-      "element": "ice",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_ice",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "ice"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/611-multi-attack-ice",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_NORMAL",
+      "id": "MULTI_ATTACK_ALL",
       "moveId": "597",
-      "moveName": "Multi Attack Normal",
+      "moveName": "Multi Attack",
       "moveType": "charged",
       "element": "normal",
+      "variantTypes": [
+        "normal",
+        "bug",
+        "dark",
+        "dragon",
+        "electric",
+        "fairy",
+        "fighting",
+        "fire",
+        "flying",
+        "ghost",
+        "grass",
+        "ground",
+        "ice",
+        "poison",
+        "psychic",
+        "rock",
+        "steel",
+        "water"
+      ],
       "isPlusMove": false,
       "isNewMove": true,
       "hasLearnChanges": false,
@@ -1408,7 +526,7 @@
           "source": "Signature Form",
           "status": "added",
           "addedDate": "2026-12-03",
-          "note": "Silvally Multi-Attack type form"
+          "note": "18 type disks"
         }
       ],
       "possibleRecipients": [],
@@ -1418,330 +536,37 @@
           "date": "2026-12-04",
           "displayDate": "4 December 2026",
           "category": "Raids & gyms",
-          "summary": "Damage 120 → 125 Energy cost 100 → 33 Move duration 2 s → 3 s"
+          "summary": "Damage 125 Energy cost 33 Move duration 3 s (all types)"
+        },
+        {
+          "date": "2026-12-04",
+          "displayDate": "4 December 2026",
+          "category": "Raids & gyms",
+          "summary": "Multi Attack Normal: Damage 120 → 125 Energy cost 100 → 33 Move duration 2 s → 3 s"
         },
         {
           "date": "2026-12-04",
           "displayDate": "4 December 2026",
           "category": "Trainer Battles",
-          "summary": "Damage 120 → 75 Energy cost 55 → 40"
+          "summary": "Damage 75 Energy cost 40 (all types)"
+        },
+        {
+          "date": "2026-12-04",
+          "displayDate": "4 December 2026",
+          "category": "Trainer Battles",
+          "summary": "Multi Attack Normal: Damage 120 → 75 Energy cost 55 → 40"
         },
         {
           "date": "2026-12-03",
           "displayDate": "3 December 2026",
           "category": "Raids & gyms",
-          "summary": "Damage 120 Energy cost 100 Move duration 2 s"
+          "summary": "Damage 120 Energy cost 100 Move duration 2 s (all types)"
         },
         {
           "date": "2026-12-03",
           "displayDate": "3 December 2026",
           "category": "Trainer Battles",
-          "summary": "Damage 120 Energy cost 55"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_POISON",
-      "moveId": "600",
-      "moveName": "Multi Attack Poison",
-      "moveType": "charged",
-      "element": "poison",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_poison",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "poison"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/600-multi-attack-poison",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_PSYCHIC",
-      "moveId": "610",
-      "moveName": "Multi Attack Psychic",
-      "moveType": "charged",
-      "element": "psychic",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_psychic",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "psychic"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/610-multi-attack-psychic",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_ROCK",
-      "moveId": "602",
-      "moveName": "Multi Attack Rock",
-      "moveType": "charged",
-      "element": "rock",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_rock",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "rock"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/602-multi-attack-rock",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_STEEL",
-      "moveId": "605",
-      "moveName": "Multi Attack Steel",
-      "moveType": "charged",
-      "element": "steel",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_steel",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "steel"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/605-multi-attack-steel",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
-        }
-      ]
-    },
-    {
-      "id": "MULTI_ATTACK_WATER",
-      "moveId": "607",
-      "moveName": "Multi Attack Water",
-      "moveType": "charged",
-      "element": "water",
-      "isPlusMove": false,
-      "isNewMove": true,
-      "hasLearnChanges": false,
-      "hasStatChanges": false,
-      "isLeekDuckUpcoming": false,
-      "latestDate": "2026-12-04",
-      "firstDate": "2026-12-04",
-      "pve": {
-        "power": 125,
-        "energyDelta": -33,
-        "durationMs": 3000,
-        "dps": 41.67,
-        "chargeBars": 3
-      },
-      "pvp": {
-        "power": 75,
-        "energyDelta": -40,
-        "turns": null,
-        "effect": null
-      },
-      "plusPowersByLevel": null,
-      "confirmedRecipients": [
-        {
-          "pokemonId": "silvally-silvally_water",
-          "pokedexNumber": 773,
-          "name": "Silvally",
-          "types": [
-            "water"
-          ],
-          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
-          "isMega": false,
-          "source": "Signature Form",
-          "status": "added",
-          "addedDate": "2026-12-04",
-          "note": "Silvally Multi-Attack type form"
-        }
-      ],
-      "possibleRecipients": [],
-      "sourceUrl": "https://pokemon.gameinfo.io/en/moves/607-multi-attack-water",
-      "changes": [
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Raids & gyms",
-          "summary": "Damage 125 Energy cost 33 Move duration 3 s"
-        },
-        {
-          "date": "2026-12-04",
-          "displayDate": "4 December 2026",
-          "category": "Trainer Battles",
-          "summary": "Damage 75 Energy cost 40"
+          "summary": "Damage 120 Energy cost 55 (all types)"
         }
       ]
     },
@@ -1751,6 +576,7 @@
       "moveName": "Chilling Water +",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -1824,6 +650,7 @@
       "moveName": "Aqua Tail",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -1879,6 +706,7 @@
       "moveName": "Blaze Kick",
       "moveType": "charged",
       "element": "fire",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -1957,6 +785,7 @@
       "moveName": "Bleakwind Storm",
       "moveType": "charged",
       "element": "flying",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -1991,6 +820,7 @@
       "moveName": "Brick Break",
       "moveType": "charged",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2116,6 +946,7 @@
       "moveName": "Brutal Swing",
       "moveType": "charged",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2294,6 +1125,7 @@
       "moveName": "Chilling Water",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2427,6 +1259,7 @@
       "moveName": "Cross Chop",
       "moveType": "charged",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2503,6 +1336,7 @@
       "moveName": "Dig",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2564,6 +1398,7 @@
       "moveName": "Dynamic Punch",
       "moveType": "charged",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2640,6 +1475,7 @@
       "moveName": "Earth Power",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2756,6 +1592,7 @@
       "moveName": "Heat Wave",
       "moveType": "charged",
       "element": "fire",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2818,6 +1655,7 @@
       "moveName": "Ice Beam",
       "moveType": "charged",
       "element": "ice",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2888,6 +1726,7 @@
       "moveName": "Karate Chop",
       "moveType": "fast",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -2958,6 +1797,7 @@
       "moveName": "Low Kick",
       "moveType": "fast",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3103,6 +1943,7 @@
       "moveName": "Lunge",
       "moveType": "charged",
       "element": "bug",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3200,6 +2041,7 @@
       "moveName": "Meteor Beam",
       "moveType": "charged",
       "element": "rock",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3270,6 +2112,7 @@
       "moveName": "Mud Bomb",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -3304,6 +2147,7 @@
       "moveName": "Mystical Fire",
       "moveType": "charged",
       "element": "fire",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3395,6 +2239,7 @@
       "moveName": "Psychic Fangs",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3533,6 +2378,7 @@
       "moveName": "Psystrike",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -3567,6 +2413,7 @@
       "moveName": "Rock Slide",
       "moveType": "charged",
       "element": "rock",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3741,6 +2588,7 @@
       "moveName": "Rock Throw",
       "moveType": "fast",
       "element": "rock",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -3775,6 +2623,7 @@
       "moveName": "Sandsear Storm",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -3809,6 +2658,7 @@
       "moveName": "Scald",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -3881,6 +2731,7 @@
       "moveName": "Soak",
       "moveType": "fast",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -3948,6 +2799,7 @@
       "moveName": "Swift",
       "moveType": "charged",
       "element": "normal",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4090,6 +2942,7 @@
       "moveName": "Synchronoise",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -4124,6 +2977,7 @@
       "moveName": "Thunder Shock",
       "moveType": "fast",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4194,6 +3048,7 @@
       "moveName": "Triple Axel",
       "moveType": "charged",
       "element": "ice",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4288,6 +3143,7 @@
       "moveName": "Volt Switch",
       "moveType": "fast",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4358,6 +3214,7 @@
       "moveName": "Waterfall",
       "moveType": "fast",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4428,6 +3285,7 @@
       "moveName": "Wild Charge",
       "moveType": "charged",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4498,6 +3356,7 @@
       "moveName": "Wildbolt Storm",
       "moveType": "charged",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -4532,6 +3391,7 @@
       "moveName": "Kowtow Cleave",
       "moveType": "charged",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -4600,6 +3460,7 @@
       "moveName": "Ominous Wind +",
       "moveType": "charged",
       "element": "ghost",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": false,
@@ -4679,6 +3540,7 @@
       "moveName": "Magnet Bomb",
       "moveType": "charged",
       "element": "steel",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -4757,6 +3619,7 @@
       "moveName": "Night Shade +",
       "moveType": "charged",
       "element": "ghost",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -4830,6 +3693,7 @@
       "moveName": "Discharge +",
       "moveType": "charged",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -4902,6 +3766,7 @@
       "moveName": "Sucker Punch",
       "moveType": "fast",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5046,6 +3911,7 @@
       "moveName": "Brave Bird +",
       "moveType": "charged",
       "element": "flying",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -5119,6 +3985,7 @@
       "moveName": "Dark Pulse +",
       "moveType": "charged",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -5192,6 +4059,7 @@
       "moveName": "Acid Spray +",
       "moveType": "charged",
       "element": "poison",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5251,6 +4119,7 @@
       "moveName": "Brick Break +",
       "moveType": "charged",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5309,6 +4178,7 @@
       "moveName": "Drill Peck +",
       "moveType": "charged",
       "element": "flying",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5368,6 +4238,7 @@
       "moveName": "Dynamic Punch +",
       "moveType": "charged",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5427,6 +4298,7 @@
       "moveName": "Fell Stinger +",
       "moveType": "charged",
       "element": "bug",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": true,
       "hasLearnChanges": true,
@@ -5500,6 +4372,7 @@
       "moveName": "Future Sight +",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5558,6 +4431,7 @@
       "moveName": "Liquidation +",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5617,6 +4491,7 @@
       "moveName": "Mystical Fire +",
       "moveType": "charged",
       "element": "fire",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5676,6 +4551,7 @@
       "moveName": "Outrage +",
       "moveType": "charged",
       "element": "dragon",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5735,6 +4611,7 @@
       "moveName": "Psybeam +",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5794,6 +4671,7 @@
       "moveName": "Seed Bomb +",
       "moveType": "charged",
       "element": "grass",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5853,6 +4731,7 @@
       "moveName": "Surf +",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5912,6 +4791,7 @@
       "moveName": "Volt Tackle +",
       "moveType": "charged",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -5970,6 +4850,7 @@
       "moveName": "Zap Cannon +",
       "moveType": "charged",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": true,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6028,6 +4909,7 @@
       "moveName": "Air Cutter",
       "moveType": "charged",
       "element": "flying",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6062,6 +4944,7 @@
       "moveName": "Astonish",
       "moveType": "fast",
       "element": "ghost",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6134,6 +5017,7 @@
       "moveName": "Avalanche",
       "moveType": "charged",
       "element": "ice",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6206,6 +5090,7 @@
       "moveName": "Bite",
       "moveType": "fast",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6240,6 +5125,7 @@
       "moveName": "Body Slam",
       "moveType": "charged",
       "element": "normal",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6274,6 +5160,7 @@
       "moveName": "Brine",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6308,6 +5195,7 @@
       "moveName": "Bubble Beam",
       "moveType": "charged",
       "element": "water",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6342,6 +5230,7 @@
       "moveName": "Bulldoze",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6376,6 +5265,7 @@
       "moveName": "Charge Beam",
       "moveType": "fast",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6437,6 +5327,7 @@
       "moveName": "Dark Pulse",
       "moveType": "charged",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6471,6 +5362,7 @@
       "moveName": "Double Iron Bash",
       "moveType": "charged",
       "element": "steel",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -6505,6 +5397,7 @@
       "moveName": "Draining Kiss",
       "moveType": "charged",
       "element": "fairy",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6567,6 +5460,7 @@
       "moveName": "Drill Run",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6655,6 +5549,7 @@
       "moveName": "Energy Ball",
       "moveType": "charged",
       "element": "grass",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6725,6 +5620,7 @@
       "moveName": "Foul Play",
       "moveType": "charged",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6827,6 +5723,7 @@
       "moveName": "Gust",
       "moveType": "fast",
       "element": "flying",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6899,6 +5796,7 @@
       "moveName": "High Horsepower",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -6960,6 +5858,7 @@
       "moveName": "Ice Punch",
       "moveType": "charged",
       "element": "ice",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7032,6 +5931,7 @@
       "moveName": "Incinerate",
       "moveType": "fast",
       "element": "fire",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7104,6 +6004,7 @@
       "moveName": "Infestation",
       "moveType": "fast",
       "element": "bug",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7180,6 +6081,7 @@
       "moveName": "Iron Head",
       "moveType": "charged",
       "element": "steel",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7214,6 +6116,7 @@
       "moveName": "Mirror Coat",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7248,6 +6151,7 @@
       "moveName": "Moonblast",
       "moveType": "charged",
       "element": "fairy",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7282,6 +6186,7 @@
       "moveName": "Peck",
       "moveType": "fast",
       "element": "flying",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7338,6 +6243,7 @@
       "moveName": "Poison Fang",
       "moveType": "charged",
       "element": "poison",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7372,6 +6278,7 @@
       "moveName": "Psycho Boost",
       "moveType": "charged",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7417,6 +6324,7 @@
       "moveName": "Psywave",
       "moveType": "fast",
       "element": "psychic",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7487,6 +6395,7 @@
       "moveName": "Rage Fist",
       "moveType": "charged",
       "element": "ghost",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7521,6 +6430,7 @@
       "moveName": "Sacred Sword",
       "moveType": "charged",
       "element": "fighting",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7593,6 +6503,7 @@
       "moveName": "Sand Tomb",
       "moveType": "charged",
       "element": "ground",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7627,6 +6538,7 @@
       "moveName": "Scratch",
       "moveType": "fast",
       "element": "normal",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7721,6 +6633,7 @@
       "moveName": "Shadow Ball",
       "moveType": "charged",
       "element": "ghost",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7782,6 +6695,7 @@
       "moveName": "Shadow Force",
       "moveType": "charged",
       "element": "ghost",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7816,6 +6730,7 @@
       "moveName": "Take Down",
       "moveType": "fast",
       "element": "normal",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": false,
@@ -7850,6 +6765,7 @@
       "moveName": "Trailblaze",
       "moveType": "charged",
       "element": "grass",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7922,6 +6838,7 @@
       "moveName": "Volt Tackle",
       "moveType": "charged",
       "element": "electric",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -7993,6 +6910,7 @@
       "moveName": "Wrap",
       "moveType": "charged",
       "element": "normal",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,
@@ -8063,6 +6981,7 @@
       "moveName": "Payback",
       "moveType": "charged",
       "element": "dark",
+      "variantTypes": null,
       "isPlusMove": false,
       "isNewMove": false,
       "hasLearnChanges": true,

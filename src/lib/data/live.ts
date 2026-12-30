@@ -888,6 +888,7 @@ export interface MovePoolEntry {
   moveName: string;
   moveType: "fast" | "charged";
   element: PokemonType;
+  variantTypes?: PokemonType[] | null;
   isPlusMove: boolean;
   isNewMove: boolean;
   hasLearnChanges: boolean;

@@ -1,10 +1,14 @@
 /**
  * Build structured Move Pool snapshot (`public/data/live/move_pool.json`) combining:
  * 1) Pokémon GameInfo move releases, "Who learns what", Plus Moves (+), and PvE/PvP stat updates
- * 2) Processed Game Master moves & Pokémon learnsets (`src/data/processed/moves.json`, `pokemon.json`)
+ *    (strictly GameInfo-listed moves so existing moves like repeat Community Day Classic attacks
+ *    are never re-listed as new move pools).
+ * 2) Processed Game Master moves & Pokémon learnsets (`src/data/processed/moves.json`, `pokemon.json`).
+ *    Multi-type signature move families (e.g., Silvally's 18 Multi Attack disks) are grouped into
+ *    one entry instead of repeating 18 identical cards.
  * 3) LeekDuck Events & Raid Boss resources (`public/data/live/events.json`, `raid_bosses.json`,
- *    plus live event detail pages for Featured Attacks & Super Mega Raid Days) to surface both
- *    upcoming event moves and likely/possible recipients for newly introduced Plus Moves.
+ *    plus live event detail pages for Super Mega Raid Days) to predict likely/possible Pokémon
+ *    recipients for newly introduced GameInfo Plus Moves (+) that lack confirmed targets yet.
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,7 +21,6 @@ import {
 } from "./lib/live-move-sync.mjs";
 import {
   collectLeekDuckMegaSignals,
-  normalizeLookupKey,
   parseLeekDuckEventPage,
   predictPlusMoveRecipients,
   resolvePokemonByDisplayName,
@@ -33,6 +36,28 @@ const EVENTS_PATH = join(OUT_DIR, "events.json");
 const RAIDS_PATH = join(OUT_DIR, "raid_bosses.json");
 
 const HEADERS = { "User-Agent": "go-companion-live-sync" };
+
+const VARIANT_MOVE_FAMILIES = [
+  {
+    pattern: /^Multi\s+Attack\s+([A-Za-z]+)$/i,
+    groupKey: "MULTI_ATTACK_ALL",
+    displayName: "Multi Attack",
+    dexNumber: 773,
+    note: "All 18 Memory Disk types",
+    source: "Signature Form",
+  },
+];
+
+function matchVariantFamily(rawMoveName) {
+  const clean = String(rawMoveName || "").trim();
+  for (const fam of VARIANT_MOVE_FAMILIES) {
+    const m = clean.match(fam.pattern);
+    if (m) {
+      return { family: fam, variantType: m[1].toLowerCase() };
+    }
+  }
+  return null;
+}
 
 function safeReadJson(path, fallback = null) {
   if (!existsSync(path)) return fallback;
@@ -55,7 +80,7 @@ async function fetchHtmlWithTimeout(url, timeoutMs = 8000) {
   }
 }
 
-async function fetchLeekDuckFeaturedDetails(events, prevParsedPages = {}) {
+async function fetchLeekDuckMegaEventDetails(events, prevParsedPages = {}) {
   const parsedPages = { ...prevParsedPages };
   if (!Array.isArray(events) || events.length === 0) return parsedPages;
 
@@ -71,13 +96,12 @@ async function fetchLeekDuckFeaturedDetails(events, prevParsedPages = {}) {
       if (endMs && endMs < minEndMs) return false;
       if (startMs && startMs > maxStartMs) return false;
       return (
-        ev.eventType === "community-day" ||
         ev.eventType === "raid-day" ||
-        ev.eventType === "max-battles" ||
-        /\bsuper\s+mega\b/i.test(ev.name || "")
+        /\bsuper\s+mega\b/i.test(ev.name || "") ||
+        /\bmega\b/i.test(ev.name || "")
       );
     })
-    .slice(0, 12);
+    .slice(0, 10);
 
   for (let i = 0; i < candidates.length; i += 3) {
     const batch = candidates.slice(i, i + 3);
@@ -86,7 +110,7 @@ async function fetchLeekDuckFeaturedDetails(events, prevParsedPages = {}) {
         try {
           const html = await fetchHtmlWithTimeout(ev.link, 8000);
           const parsed = parseLeekDuckEventPage(html, ev);
-          if (parsed.featuredAttacks.length > 0 || parsed.megaSubjects.length > 0 || parsed.isSuperMega) {
+          if (parsed.megaSubjects.length > 0 || parsed.isSuperMega) {
             parsedPages[ev.eventID] = {
               ...parsed,
               eventName: ev.name,
@@ -123,6 +147,18 @@ function toRecipientCard(p, extra = {}) {
   };
 }
 
+function pokemonAlreadyKnowsMove(pokemon, moveId, rawMoveName) {
+  const targetNorm = normalizeMoveKey(rawMoveName);
+  const ids = [
+    ...(pokemon.fastMoveIds || []),
+    ...(pokemon.chargedMoveIds || []),
+    ...(pokemon.eliteFastMoveIds || []),
+    ...(pokemon.eliteChargedMoveIds || []),
+    ...(pokemon.specialMoveIds || []),
+  ];
+  return ids.some((id) => (moveId && id === moveId) || normalizeMoveKey(id) === targetNorm);
+}
+
 export async function buildAndWriteMovePool() {
   mkdirSync(OUT_DIR, { recursive: true });
 
@@ -134,7 +170,7 @@ export async function buildAndWriteMovePool() {
   const raidBosses = safeReadJson(RAIDS_PATH, {});
 
   const cutoff = gameInfo.postGmCutoff || "2026-09-01";
-  const parsedPages = await fetchLeekDuckFeaturedDetails(
+  const parsedPages = await fetchLeekDuckMegaEventDetails(
     events,
     prevSnapshot?.leekDuckEventCache || {}
   );
@@ -161,16 +197,25 @@ export async function buildAndWriteMovePool() {
     plusHoldersByMoveKey.get(mk).push(p);
   }
 
-  // Group GameInfo changes since cutoff by moveId
+  // Group GameInfo changes since cutoff by moveId (or shared variant family key, e.g. Multi Attack)
   const groupsMap = new Map();
   for (const ch of gameInfo.changes || []) {
     if (!ch || !ch.moveId || ch.datetime < cutoff) continue;
-    let group = groupsMap.get(ch.moveId);
+
+    const variantMatch = matchVariantFamily(ch.moveName);
+    const groupId = variantMatch ? variantMatch.family.groupKey : ch.moveId;
+
+    let group = groupsMap.get(groupId);
     if (!group) {
       group = {
+        groupId,
         moveId: ch.moveId,
-        moveName: ch.isPlusMove ? formatPlusDisplayName(ch.moveName) : ch.moveName,
-        rawMoveName: ch.moveName,
+        moveName: variantMatch
+          ? variantMatch.family.displayName
+          : ch.isPlusMove
+          ? formatPlusDisplayName(ch.moveName)
+          : ch.moveName,
+        rawMoveName: variantMatch ? variantMatch.family.displayName : ch.moveName,
         moveUrl: `https://pokemon.gameinfo.io${ch.moveUrl}`,
         isPlusMove: Boolean(ch.isPlusMove),
         isNewMove: false,
@@ -179,11 +224,23 @@ export async function buildAndWriteMovePool() {
         latestDate: ch.datetime,
         firstDate: ch.datetime,
         changes: [],
+        changeKeys: new Set(),
         giTargetsAdded: [],
         giTargetsRemoved: [],
         pvpBuffEffect: null,
+        variantFamily: variantMatch ? variantMatch.family : null,
+        variantTypes: new Set(),
       };
-      groupsMap.set(ch.moveId, group);
+      groupsMap.set(groupId, group);
+    }
+
+    if (variantMatch) {
+      group.variantTypes.add(variantMatch.variantType);
+      // Prefer the Normal/base move URL if present for the grouped card
+      if (variantMatch.variantType === "normal") {
+        group.moveId = ch.moveId;
+        group.moveUrl = `https://pokemon.gameinfo.io${ch.moveUrl}`;
+      }
     }
 
     if (ch.datetime > group.latestDate) group.latestDate = ch.datetime;
@@ -195,12 +252,23 @@ export async function buildAndWriteMovePool() {
     const effMatch = String(ch.change || "").match(/Effects\s+(.+)$/i);
     if (effMatch) group.pvpBuffEffect = effMatch[1].trim();
 
-    group.changes.push({
-      date: ch.datetime,
-      displayDate: ch.date,
-      category: ch.category,
-      summary: ch.change,
-    });
+    // Deduplicate identical change lines across grouped type variants
+    const changeSummary =
+      variantMatch && !ch.change.includes("→")
+        ? `${ch.change} (all types)`
+        : variantMatch
+        ? `${ch.moveName}: ${ch.change}`
+        : ch.change;
+    const dedupKey = `${ch.datetime}|${ch.category}|${changeSummary}`;
+    if (!group.changeKeys.has(dedupKey)) {
+      group.changeKeys.add(dedupKey);
+      group.changes.push({
+        date: ch.datetime,
+        displayDate: ch.date,
+        category: ch.category,
+        summary: changeSummary,
+      });
+    }
 
     if (ch.isLearnChange && Array.isArray(ch.targets)) {
       const isRemoved = /no longer learned/i.test(ch.change || "");
@@ -213,18 +281,22 @@ export async function buildAndWriteMovePool() {
   }
 
   const entries = [];
-  const seenMoveKeys = new Set();
+  const confirmedPlusPokemonIds = new Set();
 
   for (const g of groupsMap.values()) {
     const detail = gameInfo.moveDetails?.[g.moveId] || null;
-    const normKey = normalizeMoveKey(g.rawMoveName);
-    seenMoveKeys.add(normKey);
-    const procMove = processedMovesByKey.get(normKey) || processedMovesByKey.get(normalizeMoveKey(g.moveName)) || null;
+    const normKey = normalizeMoveKey(
+      g.variantFamily ? `${g.moveName} normal` : g.rawMoveName
+    );
+    const procMove =
+      processedMovesByKey.get(normKey) ||
+      processedMovesByKey.get(normalizeMoveKey(g.moveName)) ||
+      null;
 
     const element = procMove?.type || detail?.type || "normal";
     const moveType = procMove?.moveType || detail?.moveType || "charged";
 
-    // Build confirmed recipients
+    // Build confirmed recipients (deduplicated per pokemonId:status)
     const confirmedMap = new Map();
     const addConfirmed = (rec) => {
       const k = `${rec.pokemonId}:${rec.status}`;
@@ -244,6 +316,7 @@ export async function buildAndWriteMovePool() {
             addedDate: item.date,
           })
         );
+        if (g.isPlusMove) confirmedPlusPokemonIds.add(p.id);
       }
     }
 
@@ -264,7 +337,8 @@ export async function buildAndWriteMovePool() {
       }
     }
 
-    // Include Mega Plus Move holders mapped in our Game Master overrides if GameInfo didn't emit a Who-learns-what row (e.g. Moonblast+ on Mega Clefable, Ominous Wind+ on Mega Chandelure)
+    // Include Mega Plus Move holders mapped in our Game Master overrides if GameInfo
+    // didn't emit a Who-learns-what row (e.g. Moonblast+ on Mega Clefable, Ominous Wind+ on Mega Chandelure)
     if (g.isPlusMove && confirmedMap.size === 0) {
       const holders = plusHoldersByMoveKey.get(normKey) || [];
       for (const p of holders) {
@@ -276,43 +350,37 @@ export async function buildAndWriteMovePool() {
             note: "Plus Move active in Mega form data",
           })
         );
+        confirmedPlusPokemonIds.add(p.id);
       }
     }
 
-    // Multi Attack <Type> maps cleanly to Silvally (<Type>) forms if no target rows exist on GameInfo
-    const multiMatch = g.rawMoveName.match(/^Multi\s+Attack\s+([A-Za-z]+)$/i);
-    if (multiMatch && confirmedMap.size === 0) {
-      const formSuffix = multiMatch[1].toLowerCase();
-      const silvally = pokemon.find(
+    // Grouped signature move family (e.g. Multi Attack -> single Silvally entry covering all 18 disks)
+    if (g.variantFamily && confirmedMap.size === 0) {
+      const baseHolder = pokemon.find(
         (p) =>
-          p.pokedexNumber === 773 &&
-          (formSuffix === "normal"
-            ? p.id === "silvally"
-            : p.id.endsWith(`silvally_${formSuffix}`))
-      );
-      if (silvally) {
+          p.pokedexNumber === g.variantFamily.dexNumber &&
+          !p.isShadow &&
+          !p.isMega &&
+          !p.isDynamax &&
+          !p.isGigantamax &&
+          p.id === "silvally"
+      ) || pokemon.find((p) => p.pokedexNumber === g.variantFamily.dexNumber);
+      if (baseHolder) {
         addConfirmed(
-          toRecipientCard(silvally, {
-            source: "Signature Form",
+          toRecipientCard(baseHolder, {
+            source: g.variantFamily.source,
             status: "added",
             addedDate: g.firstDate,
-            note: "Silvally Multi-Attack type form",
+            note: `${g.variantTypes.size} type disks`,
           })
         );
       }
     }
 
-    // Fallback to existing processed learnsets for newly added regular moves (e.g. Kowtow Cleave -> Kingambit, Soak -> Pyukumuku)
-    if (confirmedMap.size === 0 && g.isNewMove && !g.isPlusMove && procMove) {
+    // Fallback to existing processed learnsets for newly added regular moves (e.g. Kowtow Cleave -> Kingambit)
+    if (confirmedMap.size === 0 && g.isNewMove && !g.isPlusMove && !g.variantFamily && procMove) {
       for (const p of pokemon) {
-        const learnsIt = [
-          ...(p.fastMoveIds || []),
-          ...(p.chargedMoveIds || []),
-          ...(p.eliteFastMoveIds || []),
-          ...(p.eliteChargedMoveIds || []),
-          ...(p.specialMoveIds || []),
-        ].includes(procMove.id);
-        if (learnsIt) {
+        if (pokemonAlreadyKnowsMove(p, procMove.id, g.rawMoveName)) {
           addConfirmed(
             toRecipientCard(p, {
               source: "Game Master",
@@ -326,7 +394,7 @@ export async function buildAndWriteMovePool() {
 
     const confirmedRecipients = Array.from(confirmedMap.values());
 
-    // When a Plus Move has no confirmed recipients yet (e.g. Weather Ball+), predict using LeekDuck resources & learnsets!
+    // Predict likely recipients via LeekDuck only for GameInfo Plus Moves with zero confirmed holders
     let possibleRecipients = [];
     if (g.isPlusMove && confirmedRecipients.length === 0) {
       const baseMoveName = g.rawMoveName.replace(/\s*\+\s*$/, "").trim();
@@ -336,7 +404,7 @@ export async function buildAndWriteMovePool() {
         baseMoveName,
         pokemonList: pokemon,
         leekDuckMegaSignals,
-      });
+      }).filter((cand) => !confirmedPlusPokemonIds.has(cand.pokemonId));
     }
 
     const pve = procMove
@@ -349,21 +417,30 @@ export async function buildAndWriteMovePool() {
         }
       : detail?.pve || null;
 
-    const pvp = detail?.pvp?.power != null || g.pvpBuffEffect
-      ? {
-          power: detail?.pvp?.power ?? null,
-          energyDelta: detail?.pvp?.energyDelta ?? null,
-          turns: detail?.pvp?.turns ?? null,
-          effect: g.pvpBuffEffect || null,
-        }
-      : null;
+    const pvp =
+      detail?.pvp?.power != null || g.pvpBuffEffect
+        ? {
+            power: detail?.pvp?.power ?? null,
+            energyDelta: detail?.pvp?.energyDelta ?? null,
+            turns: detail?.pvp?.turns ?? null,
+            effect: g.pvpBuffEffect || null,
+          }
+        : null;
+
+    const orderedVariantTypes =
+      g.variantTypes.size > 1
+        ? Array.from(g.variantTypes).sort((a, b) =>
+            a === "normal" ? -1 : b === "normal" ? 1 : a.localeCompare(b)
+          )
+        : null;
 
     entries.push({
-      id: procMove?.id || `gi-${g.moveId}`,
+      id: g.variantFamily ? g.variantFamily.groupKey : procMove?.id || `gi-${g.moveId}`,
       moveId: g.moveId,
       moveName: g.moveName,
       moveType,
       element,
+      variantTypes: orderedVariantTypes,
       isPlusMove: g.isPlusMove,
       isNewMove: g.isNewMove,
       hasLearnChanges: g.hasLearnChanges,
@@ -373,14 +450,15 @@ export async function buildAndWriteMovePool() {
       firstDate: g.firstDate,
       pve,
       pvp,
-      plusPowersByLevel: procMove && g.isPlusMove
-        ? {
-            1: procMove.power,
-            2: Math.round(procMove.power * 1.1 * 10) / 10,
-            3: Math.round(procMove.power * 1.2 * 10) / 10,
-            4: Math.round(procMove.power * 1.3 * 10) / 10,
-          }
-        : null,
+      plusPowersByLevel:
+        procMove && g.isPlusMove
+          ? {
+              1: procMove.power,
+              2: Math.round(procMove.power * 1.1 * 10) / 10,
+              3: Math.round(procMove.power * 1.2 * 10) / 10,
+              4: Math.round(procMove.power * 1.3 * 10) / 10,
+            }
+          : null,
       confirmedRecipients,
       possibleRecipients,
       sourceUrl: g.moveUrl,
@@ -388,118 +466,7 @@ export async function buildAndWriteMovePool() {
     });
   }
 
-  // Merge upcoming / active LeekDuck Featured Attack events (e.g. Charcadet CD: Armor Cannon & Bitter Blade, Treecko CD: Frenzy Plant)
-  for (const page of Object.values(parsedPages)) {
-    for (const atk of page.featuredAttacks || []) {
-      const key = normalizeLookupKey(atk.moveName);
-      if (!key) continue;
-
-      const resolved = atk.recipientName ? resolvePokemonByDisplayName(atk.recipientName, pokemon) : null;
-      const inferredElement =
-        atk.element ||
-        (resolved?.pokemon?.types?.[0] || "normal");
-      const existingEntry = entries.find((e) => normalizeLookupKey(e.moveName) === key);
-
-      if (existingEntry) {
-        if (resolved) {
-          const alreadyPredicted = existingEntry.possibleRecipients.some(
-            (r) => r.pokemonId === resolved.pokemon.id
-          );
-          if (!alreadyPredicted) {
-            existingEntry.possibleRecipients.push({
-              pokemonId: resolved.pokemon.id,
-              pokedexNumber: resolved.pokemon.pokedexNumber,
-              name: resolved.displayName,
-              types: resolved.pokemon.types || [],
-              spriteUrl: resolved.pokemon.customSpriteUrl || null,
-              releaseStatus: resolved.pokemon.releaseStatus,
-              isMega: Boolean(resolved.pokemon.isMega),
-              confidence: "Featured",
-              source: "LeekDuck Event",
-              sourceUrl: page.eventUrl,
-              eventDate: page.start ? String(page.start).slice(0, 10) : null,
-              reason: `${page.eventName} Featured Attack`,
-              score: 200,
-            });
-          }
-        }
-        continue;
-      }
-
-      if (seenMoveKeys.has(key)) continue;
-      seenMoveKeys.add(key);
-
-      const procMove = processedMovesByKey.get(key) || null;
-      const eventDate = page.start ? String(page.start).slice(0, 10) : "2027-01-01";
-      const possible = [];
-      if (resolved) {
-        possible.push({
-          pokemonId: resolved.pokemon.id,
-          pokedexNumber: resolved.pokemon.pokedexNumber,
-          name: resolved.displayName,
-          types: resolved.pokemon.types || [],
-          spriteUrl: resolved.pokemon.customSpriteUrl || null,
-          releaseStatus: resolved.pokemon.releaseStatus,
-          isMega: Boolean(resolved.pokemon.isMega),
-          confidence: "Featured",
-          source: "LeekDuck",
-          sourceUrl: page.eventUrl,
-          eventDate,
-          reason: `${page.eventName} (${eventDate})`,
-          score: 260,
-        });
-      }
-
-      entries.push({
-        id: procMove?.id || `ld-${key}`,
-        moveId: null,
-        moveName: atk.moveName,
-        moveType: procMove?.moveType || "charged",
-        element: procMove?.type || inferredElement,
-        isPlusMove: /\+$/.test(atk.moveName),
-        isNewMove: !procMove,
-        hasLearnChanges: false,
-        hasStatChanges: false,
-        isLeekDuckUpcoming: true,
-        latestDate: eventDate,
-        firstDate: eventDate,
-        pve: procMove
-          ? {
-              power: procMove.power,
-              energyDelta: procMove.energyDelta,
-              durationMs: procMove.durationMs,
-              dps: procMove.dps,
-              chargeBars: procMove.chargeBars,
-            }
-          : atk.pvePower
-          ? { power: atk.pvePower, energyDelta: null, durationMs: null, dps: null, chargeBars: null }
-          : null,
-        pvp:
-          atk.pvpPower || atk.effect
-            ? {
-                power: atk.pvpPower,
-                energyDelta: null,
-                turns: null,
-                effect: atk.effect,
-              }
-            : null,
-        plusPowersByLevel: null,
-        confirmedRecipients: [],
-        possibleRecipients: possible,
-        sourceUrl: page.eventUrl,
-        changes: [
-          {
-            date: eventDate,
-            displayDate: eventDate,
-            category: "LeekDuck Featured Attack",
-            summary: atk.summary || `${page.eventName} Featured Attack`,
-          },
-        ],
-      });
-    }
-  }
-
-  // Sort: newest changes & LeekDuck upcoming moves first, Plus Moves highlighted naturally
+  // Sort: newest changes first, Plus Moves ahead on the same day
   entries.sort((a, b) => {
     if (a.latestDate !== b.latestDate) return b.latestDate.localeCompare(a.latestDate);
     if (a.isPlusMove !== b.isPlusMove) return a.isPlusMove ? -1 : 1;
@@ -518,17 +485,21 @@ export async function buildAndWriteMovePool() {
       plusMovesCount: entries.filter((e) => e.isPlusMove).length,
       newMovesCount: entries.filter((e) => e.isNewMove).length,
       learnsetUpdatesCount: entries.filter((e) => e.hasLearnChanges || e.confirmedRecipients.length > 0).length,
-      predictedOrUpcomingCount: entries.filter((e) => e.possibleRecipients.length > 0 || e.isLeekDuckUpcoming).length,
+      predictedOrUpcomingCount: entries.filter((e) => e.possibleRecipients.length > 0).length,
       statRebalancesCount: entries.filter((e) => e.hasStatChanges).length,
     },
     leekDuckMegaSignals: leekDuckMegaSignals.map((sig) => {
       const resolved = resolvePokemonByDisplayName(sig.megaName, pokemon);
+      const hasPlusMove = Boolean(
+        resolved?.pokemon?.megaData?.plusMove ||
+          (resolved?.pokemon?.id && confirmedPlusPokemonIds.has(resolved.pokemon.id))
+      );
       return {
         ...sig,
         pokedexNumber: resolved?.pokemon?.pokedexNumber || null,
         pokemonId: resolved?.pokemon?.id || null,
         types: resolved?.pokemon?.types || [],
-        hasPlusMove: Boolean(resolved?.pokemon?.megaData?.plusMove),
+        hasPlusMove,
         plusMoveName: resolved?.pokemon?.megaData?.plusMove?.name || null,
       };
     }),
@@ -538,7 +509,7 @@ export async function buildAndWriteMovePool() {
 
   writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2));
   console.log(
-    `✅ Updated move_pool.json (${entries.length} moves: ${payload.summary.plusMovesCount} Plus Moves, ${payload.summary.predictedOrUpcomingCount} LeekDuck-linked/predicted)`
+    `✅ Updated move_pool.json (${entries.length} moves: ${payload.summary.plusMovesCount} Plus Moves, ${payload.summary.predictedOrUpcomingCount} LeekDuck-predicted)`
   );
   return payload;
 }
