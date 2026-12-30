@@ -25,6 +25,7 @@ export function PokedexBrowser() {
   const [selectedGen, setSelectedGen] = useState<number | undefined>(undefined);
   const [includeShadow, setIncludeShadow] = useState(false);
   const [includeMax, setIncludeMax] = useState(false);
+  const [releaseFilter, setReleaseFilter] = useState<"all" | "released" | "unreleased">("all");
   const [ready, setReady] = useState(false);
 
   // Restore filters from the URL and load the dataset.
@@ -37,6 +38,8 @@ export function PokedexBrowser() {
     setSelectedGen(gen ? parseInt(gen, 10) : undefined);
     setIncludeShadow(params.get("shadow") === "1");
     setIncludeMax(params.get("max") === "1");
+    const rel = params.get("release");
+    if (rel === "released" || rel === "unreleased") setReleaseFilter(rel);
     setReady(true);
 
     let cancelled = false;
@@ -62,18 +65,21 @@ export function PokedexBrowser() {
     if (selectedGen) params.set("gen", String(selectedGen));
     if (includeShadow) params.set("shadow", "1");
     if (includeMax) params.set("max", "1");
+    if (releaseFilter !== "all") params.set("release", releaseFilter);
     const qs = params.toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [ready, query, selectedType, selectedGen, includeShadow, includeMax]);
+  }, [ready, query, selectedType, selectedGen, includeShadow, includeMax, releaseFilter]);
 
   const filtered = useMemo(() => {
     if (!pokemon) return [];
     return pokemon.filter((p) => {
       // Shadow & Dynamax/Gigantamax forms are hidden from the default browse
-      // list unless searching or explicitly toggled.
-      if (p.isShadow && !query && !includeShadow) return false;
-      if ((p.isDynamax || p.isGigantamax) && !query && !includeMax) return false;
+      // list unless searching or explicitly toggled (or browsing Unreleased Only).
+      if (p.isShadow && !query && !includeShadow && releaseFilter !== "unreleased") return false;
+      if ((p.isDynamax || p.isGigantamax) && !query && !includeMax && releaseFilter !== "unreleased") return false;
+      if (releaseFilter === "released" && p.releaseStatus !== "released") return false;
+      if (releaseFilter === "unreleased" && p.releaseStatus !== "unreleased") return false;
       if (selectedType && !p.types.includes(selectedType)) return false;
       if (selectedGen && p.generation !== selectedGen) return false;
       if (
@@ -87,10 +93,14 @@ export function PokedexBrowser() {
       }
       return true;
     });
-  }, [pokemon, query, selectedType, selectedGen, includeShadow, includeMax]);
+  }, [pokemon, query, selectedType, selectedGen, includeShadow, includeMax, releaseFilter]);
 
   const basePokemonCount = useMemo(
     () => (pokemon ?? []).filter((p) => !p.isShadow && !p.isDynamax && !p.isGigantamax).length,
+    [pokemon]
+  );
+  const unreleasedCount = useMemo(
+    () => (pokemon ?? []).filter((p) => p.releaseStatus === "unreleased").length,
     [pokemon]
   );
   const shadowCount = useMemo(() => (pokemon ?? []).filter((p) => p.isShadow).length, [pokemon]);
@@ -99,7 +109,7 @@ export function PokedexBrowser() {
     [pokemon]
   );
 
-  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax);
+  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || releaseFilter !== "all");
 
   const resetFilters = () => {
     setQuery("");
@@ -107,6 +117,7 @@ export function PokedexBrowser() {
     setSelectedGen(undefined);
     setIncludeShadow(false);
     setIncludeMax(false);
+    setReleaseFilter("all");
   };
 
   return (
@@ -116,7 +127,7 @@ export function PokedexBrowser() {
         <p className="text-gray-400 mt-2">
           {hasFilters
             ? `${filtered.length.toLocaleString()} matching Pokémon`
-            : `${basePokemonCount.toLocaleString()} Pokémon shown (${shadowCount.toLocaleString()} Shadow + ${maxCount.toLocaleString()} Dynamax/Gigantamax forms accessible via Search, Form Switcher & toggles)`}
+            : `${basePokemonCount.toLocaleString()} Pokémon shown · ${unreleasedCount.toLocaleString()} unreleased tagged (${shadowCount.toLocaleString()} Shadow + ${maxCount.toLocaleString()} Max forms via search & toggles)`}
         </p>
       </div>
 
@@ -126,11 +137,13 @@ export function PokedexBrowser() {
         selectedGen={selectedGen}
         includeShadow={includeShadow}
         includeMax={includeMax}
+        releaseFilter={releaseFilter}
         onQueryChange={setQuery}
         onTypeChange={setSelectedType}
         onGenChange={setSelectedGen}
         onShadowChange={setIncludeShadow}
         onMaxChange={setIncludeMax}
+        onReleaseFilterChange={setReleaseFilter}
         onReset={resetFilters}
       />
 

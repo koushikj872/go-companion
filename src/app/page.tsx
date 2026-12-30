@@ -101,6 +101,7 @@ export default function HomePage() {
               ]} />
               <DropdownMenu label="Raids" items={[
                 { label: "Raid Bosses", href: "/raid-bosses" },
+                { label: "Live Raid Counters", href: "/raid-counters" },
                 { label: "Best Attackers", href: "/db/best/raid-attackers" },
                 { label: "Best per Type", href: "/db/best/attackers-per-type" },
                 { label: "Best Defenders", href: "/db/best/gym-defenders" },

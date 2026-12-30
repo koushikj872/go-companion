@@ -2216,8 +2216,25 @@ async function main() {
     "urshifu-single_strike_gmax",
     // Add more unreleased form IDs here as discovered
   ]);
+  // Merge live-verified unreleased species & special forms from src/data/gameinfo-unreleased.json
+  const UNRELEASED_DEXES = new Set();
+  const GI_UNRELEASED_PATH = join(process.cwd(), "src", "data", "gameinfo-unreleased.json");
+  if (existsSync(GI_UNRELEASED_PATH)) {
+    try {
+      const giUnrel = JSON.parse(readFileSync(GI_UNRELEASED_PATH, "utf8"));
+      for (const dex of giUnrel?.unreleasedDexes || []) {
+        if (Number.isFinite(dex)) UNRELEASED_DEXES.add(dex);
+      }
+      for (const fid of giUnrel?.unreleasedFormIds || []) {
+        if (typeof fid === "string" && fid) UNRELEASED_FORMS.add(fid);
+      }
+      console.log(`Loaded unreleased overrides: ${UNRELEASED_DEXES.size} base dexes, ${giUnrel?.unreleasedFormIds?.length || 0} special forms`);
+    } catch (err) {
+      console.warn("Could not parse gameinfo-unreleased.json:", err instanceof Error ? err.message : String(err));
+    }
+  }
   for (const p of pokemon) {
-    if (UNRELEASED_FORMS.has(p.id)) {
+    if (UNRELEASED_FORMS.has(p.id) || UNRELEASED_DEXES.has(p.pokedexNumber)) {
       p.releaseStatus = "unreleased";
       p.releaseDate = undefined;
     } else {

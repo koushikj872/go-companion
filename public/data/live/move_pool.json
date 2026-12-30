@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:09:37.920Z",
+  "generatedAt": "2026-12-30T14:35:06.051Z",
   "gameInfoGeneratedAt": "2026-12-30T13:03:45.252Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
@@ -501,7 +501,7 @@
             "normal"
           ],
           "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
-          "releaseStatus": "released",
+          "releaseStatus": "unreleased",
           "isMega": false,
           "source": "Signature Form",
           "status": "added",

@@ -20,11 +20,13 @@ interface PokedexFilterBarProps {
   selectedGen?: number;
   includeShadow: boolean;
   includeMax: boolean;
+  releaseFilter: "all" | "released" | "unreleased";
   onQueryChange: (value: string) => void;
   onTypeChange: (value: PokemonType | undefined) => void;
   onGenChange: (value: number | undefined) => void;
   onShadowChange: (value: boolean) => void;
   onMaxChange: (value: boolean) => void;
+  onReleaseFilterChange: (value: "all" | "released" | "unreleased") => void;
   onReset: () => void;
 }
 
@@ -34,14 +36,16 @@ export function PokedexFilterBar({
   selectedGen,
   includeShadow,
   includeMax,
+  releaseFilter,
   onQueryChange,
   onTypeChange,
   onGenChange,
   onShadowChange,
   onMaxChange,
+  onReleaseFilterChange,
   onReset,
 }: PokedexFilterBarProps) {
-  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax);
+  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || releaseFilter !== "all");
 
   return (
     <div className="card mb-8">
@@ -145,6 +149,20 @@ export function PokedexFilterBar({
               className="rounded bg-white/10 border-white/20 text-rose-400 focus:ring-purple-400/50 cursor-pointer"
             />
             <span>Include Dynamax & Gigantamax forms</span>
+          </label>
+
+          <label className="flex items-center gap-2">
+            <span className="text-gray-400">Release:</span>
+            <select
+              aria-label="Filter by release status"
+              value={releaseFilter}
+              onChange={(e) => onReleaseFilterChange(e.target.value as "all" | "released" | "unreleased")}
+              className="bg-slate-900 border border-white/15 rounded px-2 py-1 text-xs text-white focus:outline-none focus:ring-1 focus:ring-yellow-400 cursor-pointer"
+            >
+              <option value="all">All (tag Unreleased)</option>
+              <option value="released">Released Only</option>
+              <option value="unreleased">Unreleased Only</option>
+            </select>
           </label>
         </div>
 

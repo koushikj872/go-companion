@@ -11,6 +11,7 @@ const navItems = [
   { href: "/move-pool", label: "Move Pool" },
   { href: "/events", label: "Events" },
   { href: "/raid-bosses", label: "Raid Bosses" },
+  { href: "/raid-counters", label: "Counters" },
   { href: "/eggs", label: "Eggs" },
   { href: "/news", label: "News" },
   { href: "/db/pvp", label: "PvP" },

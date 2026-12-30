@@ -626,3 +626,281 @@ export function computeMaxBattleAttackers(
     tier: assignRaidTier(sortBy === "tank" ? r.tankScore : r.maxDamage, topMetric),
   }));
 }
+
+export interface BossCounterTarget {
+  name: string;
+  types: PokemonType[];
+  tier: number;
+  pokedexNumber?: number | null;
+  baseDefense?: number;
+  baseAttack?: number;
+}
+
+export interface BossCounterOptions {
+  weather?: WeatherCondition | "none";
+  partySize?: 1 | 2 | 3 | 4;
+  pokemonLevel?: 30 | 40 | 50 | 51;
+  megaLevel?: 1 | 2 | 3 | 4;
+  includeShadows?: boolean;
+  includeMegas?: boolean;
+  allowMixedMoves?: boolean;
+  showUnreleased?: boolean;
+  relobbyTimeSec?: number;
+  searchQuery?: string;
+  sortBy?: "edps" | "dps" | "tdo" | "ttw" | "faints" | "er";
+}
+
+export interface BossCounterResult {
+  pokemon: Pokemon;
+  bestFast: Move;
+  bestCharged: Move;
+  fastEff: number;
+  chargedEff: number;
+  dps: number;
+  edps: number;
+  tdo: number;
+  ttw: number;
+  faints: number;
+  er: number;
+  estimator: number;
+  pctOfBest: number;
+  tier: RaidTier;
+  isElite: boolean;
+  isSpecial: boolean;
+  isPlus: boolean;
+}
+
+export function getRaidBossParams(
+  tier: number,
+  pokedexNumber?: number | null
+): { hp: number; timerSec: number; cpm: number } {
+  if (tier <= 1) return { hp: 600, timerSec: 180, cpm: 0.5974 };
+  if (tier === 2) return { hp: 1800, timerSec: 180, cpm: 0.67 };
+  if (tier === 3) return { hp: 3600, timerSec: 180, cpm: 0.73 };
+  if (tier === 4) return { hp: 9000, timerSec: 300, cpm: 0.79 };
+  if (tier >= 6) {
+    const isLegendaryMega = pokedexNumber != null && NON_BUDGET_DEX.has(pokedexNumber);
+    return { hp: isLegendaryMega ? 22500 : 9000, timerSec: 300, cpm: 0.79 };
+  }
+  return { hp: T5_BOSS_HP, timerSec: 300, cpm: 0.79 };
+}
+
+export function computeBossCounters(
+  pokemonList: Pokemon[],
+  movesMap: Map<string, Move>,
+  target: BossCounterTarget,
+  options: BossCounterOptions = {}
+): BossCounterResult[] {
+  const {
+    weather = "none",
+    partySize = 1,
+    pokemonLevel = 40,
+    megaLevel = 4,
+    includeShadows = true,
+    includeMegas = true,
+    allowMixedMoves = true,
+    showUnreleased = false,
+    relobbyTimeSec = 10,
+    searchQuery = "",
+    sortBy = "edps",
+  } = options;
+
+  const bossTypes = target.types;
+  if (!bossTypes || bossTypes.length === 0) return [];
+
+  const params = getRaidBossParams(target.tier, target.pokedexNumber);
+  const bossDef =
+    target.baseDefense && target.baseDefense > 0
+      ? Math.max(40, (target.baseDefense + 15) * params.cpm)
+      : BENCHMARK_BOSS_DEF;
+  const bossAtkScale =
+    target.baseAttack && target.baseAttack > 0
+      ? Math.max(0.55, Math.min(1.6, ((target.baseAttack + 15) * params.cpm) / 193.5))
+      : 1.0;
+
+  const cpm = LEVEL_CPMS[pokemonLevel] ?? LEVEL_CPMS[40];
+  const boostedTypes = weather !== "none" ? WEATHER_BOOSTS[weather] || [] : [];
+  const megaPlusMult = megaLevel === 4 ? 1.3 : megaLevel === 3 ? 1.2 : megaLevel === 2 ? 1.1 : 1.0;
+  const q = searchQuery.trim().toLowerCase();
+
+  const results: Omit<BossCounterResult, "tier" | "pctOfBest">[] = [];
+
+  for (const p of pokemonList) {
+    if (p.pokedexNumber <= 0) continue;
+    if (p.isDynamax || p.isGigantamax) continue;
+    if (!includeShadows && p.isShadow) continue;
+    if (!includeMegas && isMegaOrPrimalPokemon(p)) continue;
+    if (!showUnreleased && (p.releaseStatus === "unreleased" || isUnavailableRaidForm(p))) {
+      continue;
+    }
+
+    if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) continue;
+
+    const fastMoves = Array.from(
+      new Set([
+        ...(p.fastMoveIds || []),
+        ...(p.eliteFastMoveIds || []),
+        ...(p.specialMoveIds || []).filter((id) => id.endsWith("_FAST")),
+      ])
+    )
+      .map((id) => movesMap.get(id))
+      .filter((m): m is Move => !!m && !m.isMaxMove && m.id !== "TRANSFORM_FAST");
+
+    const chargedMoves = Array.from(
+      new Set([
+        ...(p.chargedMoveIds || []),
+        ...(p.eliteChargedMoveIds || []),
+        ...(p.specialMoveIds || []).filter((id) => !id.endsWith("_FAST")),
+      ])
+    )
+      .map((id) => movesMap.get(id))
+      .filter((m): m is Move => {
+        if (!m || m.isMaxMove || m.id === "FRUSTRATION" || m.power <= 0) return false;
+        if (!p.isMega && isMegaPlusMoveId(m.id)) return false;
+        return true;
+      });
+
+    if (p.isMega && p.megaData?.plusMove) {
+      const pm = p.megaData.plusMove;
+      if (!chargedMoves.some((m) => m.id === pm.moveId)) {
+        chargedMoves.push({
+          id: pm.moveId,
+          name: pm.name,
+          type: pm.type,
+          power: pm.basePower,
+          energyDelta: pm.energyDelta,
+          durationMs: pm.durationMs,
+          damageWindowStartMs: pm.damageWindowStartMs,
+          damageWindowEndMs: pm.damageWindowEndMs,
+          moveType: "charged",
+          isElite: false,
+          isLegacy: false,
+          isSpecial: true,
+        });
+      }
+    }
+
+    if (fastMoves.length === 0 || chargedMoves.length === 0) continue;
+
+    const atk = (p.baseAttack + 15) * cpm * (p.isShadow ? 1.2 : 1.0);
+    const def = (p.baseDefense + 15) * cpm * (p.isShadow ? 0.8 : 1.0);
+    const hp = Math.max(10, Math.floor((p.baseStamina + 15) * cpm));
+
+    const y = (DEFAULT_Y_NUMERATOR * bossAtkScale) / def;
+    const inCm = (DEFAULT_CM_NUMERATOR * bossAtkScale) / def;
+    const tof = hp / y;
+
+    let bestMetric = -Infinity;
+    let bestCombo: Omit<BossCounterResult, "tier" | "pctOfBest"> | null = null;
+
+    for (const f of fastMoves) {
+      const tFast = processMoveDuration(f.durationMs);
+      const fPower = processMovePower(f.power, f.durationMs, 1.0);
+      const stabFast = p.types.includes(f.type) && f.id !== "HIDDEN_POWER_FAST" ? 1.2 : 1.0;
+      const weatherFast = boostedTypes.includes(f.type) ? 1.2 : 1.0;
+      const fastEff = getTypeEffectiveness(f.type, bossTypes);
+      const fe = Math.max(f.energyDelta, 1);
+      const fmEps = fe / tFast;
+
+      for (const c of chargedMoves) {
+        if (!allowMixedMoves && f.type !== c.type) continue;
+
+        const tCharged = processMoveDuration(c.durationMs);
+        const isPlus = p.isMega && isMegaPlusMoveId(c.id);
+        const cPower = processMovePower(c.power, c.durationMs, isPlus ? megaPlusMult : 1.0);
+        const stabCharged = p.types.includes(c.type) ? 1.2 : 1.0;
+        const weatherCharged = boostedTypes.includes(c.type) ? 1.2 : 1.0;
+        const chargedEff = getTypeEffectiveness(c.type, bossTypes);
+
+        const fDmg = 0.5 * fPower * (atk / bossDef) * stabFast * fastEff * weatherFast + 0.5;
+        const cDmg = 0.5 * cPower * (atk / bossDef) * stabCharged * chargedEff * weatherCharged + 0.5;
+
+        const fDps = fDmg / tFast;
+        const ce = Math.max(Math.abs(c.energyDelta), 33);
+        const cDps = cDmg / tCharged;
+
+        const x = 0.5 * ce + 0.5 * fe + 0.5 * inCm;
+        const fToCRatio =
+          (tof * ce + tCharged * (x - 0.5 * hp)) /
+          Math.max(1, tof * fe - tCharged * (x - 0.5 * hp));
+        const ppBoost = getPartyBoost(fToCRatio, partySize);
+        const cDpsAdj = cDps * (1 + ppBoost);
+
+        let cmEps = ce / tCharged;
+        if (Math.round(c.energyDelta) === -100) {
+          cmEps = (ce + 0.5 * fe) / tCharged;
+        }
+
+        const dps0 = (fDps * cmEps + cDpsAdj * fmEps) / (cmEps + fmEps);
+        const compDps = Math.max(
+          fDps,
+          dps0 + ((cDpsAdj - fDps) / (cmEps + fmEps)) * (0.5 - x / hp) * y
+        );
+
+        const tdo = compDps * tof;
+        const lives = params.hp / Math.max(1, tdo);
+        const deaths = Math.max(0, lives - 0.5);
+        const relobbies = Math.max(0, deaths / 6 - 0.5);
+        const ttw = lives * tof + Math.max(0, deaths - relobbies) * 1.0 + relobbyTimeSec * relobbies;
+        const edps = params.hp / Math.max(1, ttw);
+        const er = Math.pow(compDps, 0.75) * Math.pow(tdo, 0.25);
+
+        const rankMetric =
+          sortBy === "dps"
+            ? compDps
+            : sortBy === "tdo"
+            ? tdo
+            : sortBy === "ttw"
+            ? -ttw
+            : sortBy === "faints"
+            ? -lives
+            : sortBy === "er"
+            ? er
+            : edps;
+
+        if (rankMetric > bestMetric) {
+          bestMetric = rankMetric;
+          bestCombo = {
+            pokemon: p,
+            bestFast: f,
+            bestCharged: c,
+            fastEff,
+            chargedEff,
+            dps: Math.round(compDps * 100) / 100,
+            edps: Math.round(edps * 100) / 100,
+            tdo: Math.round(tdo * 10) / 10,
+            ttw: Math.round(ttw * 10) / 10,
+            faints: Math.round(lives * 10) / 10,
+            er: Math.round(er * 100) / 100,
+            estimator: Math.round((ttw / params.timerSec) * 100) / 100,
+            isElite:
+              (p.eliteFastMoveIds || []).includes(f.id) || (p.eliteChargedMoveIds || []).includes(c.id),
+            isSpecial:
+              (p.specialMoveIds || []).includes(f.id) ||
+              (p.specialMoveIds || []).includes(c.id) ||
+              isPlus,
+            isPlus,
+          };
+        }
+      }
+    }
+
+    if (bestCombo) results.push(bestCombo);
+  }
+
+  results.sort((a, b) => {
+    if (sortBy === "dps") return b.dps - a.dps;
+    if (sortBy === "tdo") return b.tdo - a.tdo;
+    if (sortBy === "ttw") return a.ttw - b.ttw;
+    if (sortBy === "faints") return a.faints - b.faints;
+    if (sortBy === "er") return b.er - a.er;
+    return b.edps - a.edps;
+  });
+
+  const topEdps = results.reduce((max, r) => Math.max(max, r.edps), 0);
+  return results.map((r) => ({
+    ...r,
+    pctOfBest: topEdps > 0 ? Math.round((r.edps / topEdps) * 1000) / 10 : 100,
+    tier: assignRaidTier(r.edps, topEdps),
+  }));
+}

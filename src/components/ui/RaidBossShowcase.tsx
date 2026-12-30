@@ -266,13 +266,22 @@ export function RaidBossShowcase() {
               </div>
             );
 
-            return boss.pokedexId ? (
-              <Link key={boss.id} href={`/pokedex/${boss.pokedexId}`} className="block h-full">
-                {cardContent}
-              </Link>
-            ) : (
-              <div key={boss.id} className="h-full">
-                {cardContent}
+            const countersHref = `/raid-counters?boss=${encodeURIComponent((boss.pokedexId || boss.name).toLowerCase())}`;
+            return (
+              <div key={boss.id} className="h-full flex flex-col gap-1.5">
+                {boss.pokedexId ? (
+                  <Link href={`/pokedex/${boss.pokedexId}`} className="block flex-1">
+                    {cardContent}
+                  </Link>
+                ) : (
+                  <div className="flex-1">{cardContent}</div>
+                )}
+                <Link
+                  href={countersHref}
+                  className="text-center text-xs font-semibold py-1.5 px-3 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 hover:text-white transition-colors"
+                >
+                  ⚔️ Best Counters →
+                </Link>
               </div>
             );
           })}
