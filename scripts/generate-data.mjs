@@ -2216,19 +2216,36 @@ async function main() {
     "urshifu-single_strike_gmax",
     // Add more unreleased form IDs here as discovered
   ]);
-  // Merge live-verified unreleased species & special forms from src/data/gameinfo-unreleased.json
+  // Merge live-verified unreleased species, special forms, future Megas & unobtainable Shadows
+  // from src/data/gameinfo-unreleased.json
   const UNRELEASED_DEXES = new Set();
   const GI_UNRELEASED_PATH = join(process.cwd(), "src", "data", "gameinfo-unreleased.json");
   if (existsSync(GI_UNRELEASED_PATH)) {
     try {
+      const todayIso = new Date().toISOString().slice(0, 10);
       const giUnrel = JSON.parse(readFileSync(GI_UNRELEASED_PATH, "utf8"));
       for (const dex of giUnrel?.unreleasedDexes || []) {
         if (Number.isFinite(dex)) UNRELEASED_DEXES.add(dex);
       }
-      for (const fid of giUnrel?.unreleasedFormIds || []) {
+      for (const fid of [
+        ...(giUnrel?.unreleasedFormIds || []),
+        ...(giUnrel?.unreleasedMegaIds || []),
+        ...(giUnrel?.unreleasedShadowIds || []),
+      ]) {
         if (typeof fid === "string" && fid) UNRELEASED_FORMS.add(fid);
       }
-      console.log(`Loaded unreleased overrides: ${UNRELEASED_DEXES.size} base dexes, ${giUnrel?.unreleasedFormIds?.length || 0} special forms`);
+      // Also auto-enforce Mega release dates locally so future Megas unlock on their debut day
+      for (const [megaId, relDate] of Object.entries(giUnrel?.megaReleaseDates || {})) {
+        if (typeof relDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(relDate) && relDate > todayIso) {
+          UNRELEASED_FORMS.add(megaId);
+        }
+      }
+      console.log(
+        `Loaded unreleased overrides: ${UNRELEASED_DEXES.size} base dexes, ` +
+        `${giUnrel?.unreleasedFormIds?.length || 0} special forms, ` +
+        `${giUnrel?.unreleasedMegaIds?.length || 0} Megas, ` +
+        `${giUnrel?.unreleasedShadowIds?.length || 0} Shadows`
+      );
     } catch (err) {
       console.warn("Could not parse gameinfo-unreleased.json:", err instanceof Error ? err.message : String(err));
     }

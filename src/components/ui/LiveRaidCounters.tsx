@@ -386,6 +386,11 @@ export function LiveRaidCounters() {
                     {activeBossInfo.isShadow ? "Shadow " : ""}
                     {activeBossInfo.tierLabel}
                   </span>
+                  {customBoss?.releaseStatus === "unreleased" && (
+                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                      Upcoming / Unreleased
+                    </span>
+                  )}
                   {customBoss && (
                     <select
                       aria-label="Custom boss raid tier"
