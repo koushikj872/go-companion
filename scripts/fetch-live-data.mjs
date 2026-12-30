@@ -12,6 +12,7 @@ import {
   parseLeekDuckRaidHtml,
   parseLeekDuckEggsHtml,
 } from "../src/lib/data/leekduck-parser.mjs";
+import { buildAndWriteMovePool } from "./generate-move-pool.mjs";
 
 const ROOT = process.cwd();
 const OUT_DIR = join(ROOT, "public", "data", "live");
@@ -240,6 +241,13 @@ async function main() {
   const results = await Promise.all([syncEvents(), syncRaidBosses(), syncEggPools()]);
   const okCount = results.filter(Boolean).length;
   console.log(`Done live sync (${okCount}/3 updated).`);
+  try {
+    await buildAndWriteMovePool();
+  } catch (err) {
+    console.warn(
+      `⚠️  Failed to update move_pool.json (${err instanceof Error ? err.message : String(err)}).`
+    );
+  }
 }
 
 main().catch((err) => {

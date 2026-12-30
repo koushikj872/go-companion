@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/pokedex", label: "Pokédex" },
+  { href: "/move-pool", label: "Move Pool" },
   { href: "/events", label: "Events" },
   { href: "/raid-bosses", label: "Raid Bosses" },
   { href: "/eggs", label: "Eggs" },

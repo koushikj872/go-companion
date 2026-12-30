@@ -9,6 +9,10 @@ import {
   parseManifestTimestamp,
   selectActiveRaidRotation,
 } from "@/lib/data/leekduck-parser.mjs";
+import {
+  collectLeekDuckMegaSignals,
+  predictPlusMoveRecipients,
+} from "@/lib/data/move-pool-helpers.mjs";
 
 interface LeekDuckManifestEntry {
   slug: string;
@@ -851,4 +855,195 @@ export async function fetchLiveEggs(): Promise<LiveEgg[]> {
   }
 
   return eggs;
+}
+
+export interface MovePoolRecipient {
+  pokemonId: string;
+  pokedexNumber: number;
+  name: string;
+  types: PokemonType[];
+  spriteUrl: string | null;
+  releaseStatus?: string;
+  isMega?: boolean;
+  source: string;
+  status?: "added" | "removed";
+  addedDate?: string | null;
+  note?: string | null;
+  confidence?: string;
+  sourceUrl?: string | null;
+  eventDate?: string | null;
+  reason?: string;
+}
+
+export interface MovePoolChange {
+  date: string;
+  displayDate: string;
+  category: string;
+  summary: string;
+}
+
+export interface MovePoolEntry {
+  id: string;
+  moveId: string | null;
+  moveName: string;
+  moveType: "fast" | "charged";
+  element: PokemonType;
+  isPlusMove: boolean;
+  isNewMove: boolean;
+  hasLearnChanges: boolean;
+  hasStatChanges: boolean;
+  isLeekDuckUpcoming?: boolean;
+  latestDate: string;
+  firstDate: string;
+  pve: {
+    power: number | null;
+    energyDelta: number | null;
+    durationMs: number | null;
+    dps: number | null;
+    chargeBars: number | null;
+  } | null;
+  pvp: {
+    power: number | null;
+    energyDelta: number | null;
+    turns: number | null;
+    effect: string | null;
+  } | null;
+  plusPowersByLevel: Record<number, number> | null;
+  confirmedRecipients: MovePoolRecipient[];
+  possibleRecipients: MovePoolRecipient[];
+  sourceUrl: string;
+  changes: MovePoolChange[];
+}
+
+export interface MovePoolSignal {
+  megaName: string;
+  priority: number;
+  isSuperMega: boolean;
+  eventName: string;
+  eventId: string;
+  eventUrl: string;
+  start: string | null;
+  end: string | null;
+  source: string;
+  pokedexNumber: number | null;
+  pokemonId: string | null;
+  types: PokemonType[];
+  hasPlusMove: boolean;
+  plusMoveName: string | null;
+}
+
+export interface LiveMovePool {
+  generatedAt: string;
+  gameInfoGeneratedAt: string | null;
+  sources: { gameInfo: string; leekDuck: string };
+  summary: {
+    totalEntries: number;
+    plusMovesCount: number;
+    newMovesCount: number;
+    learnsetUpdatesCount: number;
+    predictedOrUpcomingCount: number;
+    statRebalancesCount: number;
+  };
+  leekDuckMegaSignals: MovePoolSignal[];
+  entries: MovePoolEntry[];
+}
+
+/**
+ * Fetch baked Move Pool snapshot (`/data/live/move_pool.json`) and live-enrich any unconfirmed
+ * Plus Moves against fresh LeekDuck events in the browser so new announcements surface promptly.
+ */
+export async function fetchLiveMovePool(): Promise<LiveMovePool> {
+  const [snapshot, liveEventsFeed, pokemonList] = await Promise.all([
+    fetchBakedSnapshot<LiveMovePool>("/data/live/move_pool.json"),
+    fetchJsonCandidate<Array<Record<string, unknown>>>(LEEKDUCK_URLS.eventsFeed, 4000).catch(
+      () => null
+    ),
+    getAllPokemon().catch(() => [] as Pokemon[]),
+  ]);
+
+  if (!Array.isArray(liveEventsFeed) || liveEventsFeed.length === 0 || pokemonList.length === 0) {
+    return snapshot;
+  }
+
+  try {
+    const liveSignals = collectLeekDuckMegaSignals({
+      events: liveEventsFeed,
+      raidBosses: null,
+      parsedEventPages: {},
+    }) as Array<Record<string, unknown>>;
+
+    if (liveSignals.length === 0) return snapshot;
+
+    const mergedSignalsMap = new Map<string, MovePoolSignal>();
+    for (const sig of snapshot.leekDuckMegaSignals || []) {
+      mergedSignalsMap.set(sig.megaName.toLowerCase(), sig);
+    }
+
+    const byName = new Map<string, Pokemon>();
+    for (const p of pokemonList) {
+      if (!byName.has(p.name.toLowerCase())) byName.set(p.name.toLowerCase(), p);
+    }
+
+    for (const sig of liveSignals) {
+      const name = String(sig.megaName || "");
+      const key = name.toLowerCase();
+      if (!mergedSignalsMap.has(key)) {
+        const baseName = name.replace(/^Mega\s+/i, "").toLowerCase();
+        const match = byName.get(key) || byName.get(baseName);
+        mergedSignalsMap.set(key, {
+          megaName: name,
+          priority: Number(sig.priority || 150),
+          isSuperMega: Boolean(sig.isSuperMega),
+          eventName: String(sig.eventName || ""),
+          eventId: String(sig.eventId || ""),
+          eventUrl: String(sig.eventUrl || "https://leekduck.com/events/"),
+          start: (sig.start as string) || null,
+          end: (sig.end as string) || null,
+          source: String(sig.source || "LeekDuck Live"),
+          pokedexNumber: match?.pokedexNumber ?? null,
+          pokemonId: match?.id ?? null,
+          types: (match?.types as PokemonType[]) || [],
+          hasPlusMove: Boolean(match?.megaData?.plusMove),
+          plusMoveName: match?.megaData?.plusMove?.name || null,
+        });
+      }
+    }
+
+    const enrichedEntries = snapshot.entries.map((entry) => {
+      if (!entry.isPlusMove || entry.confirmedRecipients.length > 0) return entry;
+      const baseMoveName = entry.moveName.replace(/\s*\+\s*$/, "").trim();
+      const predicted = predictPlusMoveRecipients({
+        moveName: entry.moveName,
+        element: entry.element,
+        baseMoveName,
+        pokemonList,
+        leekDuckMegaSignals: Array.from(mergedSignalsMap.values()),
+      }) as MovePoolRecipient[];
+
+      if (predicted.length === 0) return entry;
+      const mergedMap = new Map<string, MovePoolRecipient>();
+      for (const r of entry.possibleRecipients) {
+        mergedMap.set(r.name.toLowerCase(), r);
+      }
+      for (const r of predicted) {
+        if (!mergedMap.has(r.name.toLowerCase())) {
+          mergedMap.set(r.name.toLowerCase(), r);
+        }
+      }
+      return {
+        ...entry,
+        possibleRecipients: Array.from(mergedMap.values()),
+      };
+    });
+
+    return {
+      ...snapshot,
+      leekDuckMegaSignals: Array.from(mergedSignalsMap.values()).sort(
+        (a, b) => b.priority - a.priority
+      ),
+      entries: enrichedEntries,
+    };
+  } catch {
+    return snapshot;
+  }
 }

@@ -1,78 +1,58 @@
 {
   "1-Star Raids": [
     {
-      "name": "Alolan Diglett",
+      "name": "Party Top Hat Pikachu",
       "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm50.fALOLA.icon.png",
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm25.cJAN_2023_NOEVOLVE.icon.png",
       "tier": 1,
       "cp_range": {
-        "min": 352,
-        "max": 389
+        "min": 493,
+        "max": 536
       },
       "boosted_cp_range": {
-        "min": 440,
-        "max": 486
+        "min": 616,
+        "max": 670
       },
       "types": [
-        "Ground",
-        "Steel"
+        "Electric"
       ],
       "is_shadow": false
     },
     {
-      "name": "Frillish",
+      "name": "Jigglypuff wearing a ribbon",
       "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm592.icon.png",
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm39.cJAN_2024.icon.png",
       "tier": 1,
       "cp_range": {
-        "min": 668,
-        "max": 718
+        "min": 370,
+        "max": 413
       },
       "boosted_cp_range": {
-        "min": 835,
-        "max": 898
+        "min": 463,
+        "max": 517
       },
       "types": [
-        "Water",
-        "Ghost"
+        "Normal",
+        "Fairy"
       ],
       "is_shadow": false
     },
     {
-      "name": "Frillish (Female)",
+      "name": "Hoothoot wearing a New Year's outfit",
       "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm592.fFEMALE.icon.png",
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm163.cJAN_2022_NOEVOLVE.icon.png",
       "tier": 1,
       "cp_range": {
-        "min": 668,
-        "max": 718
+        "min": 349,
+        "max": 387
       },
       "boosted_cp_range": {
-        "min": 835,
-        "max": 898
+        "min": 436,
+        "max": 484
       },
       "types": [
-        "Water",
-        "Ghost"
-      ],
-      "is_shadow": false
-    },
-    {
-      "name": "Sandygast",
-      "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm769.icon.png",
-      "tier": 1,
-      "cp_range": {
-        "min": 655,
-        "max": 705
-      },
-      "boosted_cp_range": {
-        "min": 819,
-        "max": 881
-      },
-      "types": [
-        "Ghost",
-        "Ground"
+        "Normal",
+        "Flying"
       ],
       "is_shadow": false
     },
@@ -134,20 +114,59 @@
   ],
   "3-Star Raids": [
     {
-      "name": "Pyukumuku",
+      "name": "Galarian Mr. Mime",
       "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm771.icon.png",
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm122.fGALARIAN.icon.png",
       "tier": 3,
       "cp_range": {
-        "min": 729,
-        "max": 784
+        "min": 1117,
+        "max": 1181
       },
       "boosted_cp_range": {
-        "min": 912,
-        "max": 980
+        "min": 1396,
+        "max": 1477
       },
       "types": [
-        "Water"
+        "Ice",
+        "Psychic"
+      ],
+      "is_shadow": false
+    },
+    {
+      "name": "Aggron",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm306.icon.png",
+      "tier": 3,
+      "cp_range": {
+        "min": 1636,
+        "max": 1714
+      },
+      "boosted_cp_range": {
+        "min": 2045,
+        "max": 2143
+      },
+      "types": [
+        "Steel",
+        "Rock"
+      ],
+      "is_shadow": false
+    },
+    {
+      "name": "Hisuian Avalugg",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm713.fHISUIAN.icon.png",
+      "tier": 3,
+      "cp_range": {
+        "min": 1892,
+        "max": 1975
+      },
+      "boosted_cp_range": {
+        "min": 2365,
+        "max": 2469
+      },
+      "types": [
+        "Ice",
+        "Rock"
       ],
       "is_shadow": false
     },
@@ -210,20 +229,58 @@
   ],
   "5-Star Raids": [
     {
-      "name": "Regidrago",
+      "name": "Tornadus (Therian)",
       "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm895.icon.png",
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm641.fTHERIAN.icon.png",
       "tier": 5,
       "cp_range": {
-        "min": 1614,
-        "max": 1699
+        "min": 1756,
+        "max": 1837
       },
       "boosted_cp_range": {
-        "min": 2017,
-        "max": 2124
+        "min": 2196,
+        "max": 2296
       },
       "types": [
-        "Dragon"
+        "Flying"
+      ],
+      "is_shadow": false
+    },
+    {
+      "name": "Thundurus (Therian)",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm642.fTHERIAN.icon.png",
+      "tier": 5,
+      "cp_range": {
+        "min": 2002,
+        "max": 2091
+      },
+      "boosted_cp_range": {
+        "min": 2503,
+        "max": 2614
+      },
+      "types": [
+        "Electric",
+        "Flying"
+      ],
+      "is_shadow": false
+    },
+    {
+      "name": "Landorus (Therian)",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm645.fTHERIAN.icon.png",
+      "tier": 5,
+      "cp_range": {
+        "min": 2151,
+        "max": 2241
+      },
+      "boosted_cp_range": {
+        "min": 2688,
+        "max": 2801
+      },
+      "types": [
+        "Ground",
+        "Flying"
       ],
       "is_shadow": false
     },
@@ -249,21 +306,20 @@
   ],
   "Mega Raids": [
     {
-      "name": "Mega Slowbro",
-      "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm80.fMEGA.icon.png",
+      "name": "Mega Falinks",
+      "shiny_available": false,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons/pm870.fMEGA.icon.png",
       "tier": 6,
       "cp_range": {
-        "min": 1382,
-        "max": 1454
+        "min": 1278,
+        "max": 1347
       },
       "boosted_cp_range": {
-        "min": 1728,
-        "max": 1817
+        "min": 1598,
+        "max": 1683
       },
       "types": [
-        "Water",
-        "Psychic"
+        "Fighting"
       ],
       "is_shadow": false
     }
@@ -271,10 +327,10 @@
   "_rotations": [
     {
       "type": "regular",
-      "slug": "tropical-paradise-2026-regidrago",
-      "title": "Tropical Paradise 2026 (Regidrago)",
-      "start_date": "2026-12-02 06:00:00 -0800",
-      "end_date": "2026-12-07 20:00:00 -0800",
+      "slug": "new-years-2027-therian-formes",
+      "title": "New Year's 2027 (Therian Formes and Mega Falinks)",
+      "start_date": "2026-12-30 06:00:00 -0800",
+      "end_date": "2027-01-04 20:00:00 -0800",
       "local_time": true
     },
     {

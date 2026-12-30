@@ -417,12 +417,12 @@
   ],
   "5 km Eggs (Adventure Sync Rewards)": [
     {
-      "name": "Tyrogue",
+      "name": "Chingling",
       "shiny_available": true,
-      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm433.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": null,
-      "max_cp": 281,
+      "rarity_tier": 2,
+      "max_cp": 574,
       "is_regional": false,
       "is_gift": false
     },
@@ -431,8 +431,28 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm440.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": null,
+      "rarity_tier": 2,
       "max_cp": 212,
+      "is_regional": false,
+      "is_gift": false
+    },
+    {
+      "name": "Sableye",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm302.icon.png",
+      "hatch_distance": 5,
+      "rarity_tier": 2,
+      "max_cp": 843,
+      "is_regional": false,
+      "is_gift": false
+    },
+    {
+      "name": "Tyrogue",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm236.icon.png",
+      "hatch_distance": 5,
+      "rarity_tier": 2,
+      "max_cp": 281,
       "is_regional": false,
       "is_gift": false
     },
@@ -441,7 +461,7 @@
       "shiny_available": false,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm942.icon.png",
       "hatch_distance": 5,
-      "rarity_tier": null,
+      "rarity_tier": 2,
       "max_cp": 799,
       "is_regional": false,
       "is_gift": false
@@ -639,8 +659,28 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm443.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": null,
+      "rarity_tier": 2,
       "max_cp": 635,
+      "is_regional": false,
+      "is_gift": false
+    },
+    {
+      "name": "Toxel",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm848.icon.png",
+      "hatch_distance": 10,
+      "rarity_tier": 2,
+      "max_cp": 415,
+      "is_regional": false,
+      "is_gift": false
+    },
+    {
+      "name": "Druddigon",
+      "shiny_available": true,
+      "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm621.icon.png",
+      "hatch_distance": 10,
+      "rarity_tier": 2,
+      "max_cp": 1561,
       "is_regional": false,
       "is_gift": false
     },
@@ -649,7 +689,7 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm780.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": null,
+      "rarity_tier": 2,
       "max_cp": 1665,
       "is_regional": false,
       "is_gift": false
@@ -659,7 +699,7 @@
       "shiny_available": true,
       "asset_url": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm996.icon.png",
       "hatch_distance": 10,
-      "rarity_tier": null,
+      "rarity_tier": 2,
       "max_cp": 712,
       "is_regional": false,
       "is_gift": false

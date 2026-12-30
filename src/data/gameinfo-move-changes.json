@@ -1,14 +1,1258 @@
 {
-  "generatedAt": "2026-12-02T15:01:08.067Z",
+  "generatedAt": "2026-12-30T12:08:47.334Z",
   "source": "https://pokemon.gameinfo.io/en/moves/changes",
   "postGmCutoff": "2026-09-01",
-  "totalChanges": 145,
-  "newMovesCount": 20,
-  "statChangesCount": 44,
-  "learnChangesCount": 81,
-  "plusMoveEventsCount": 38,
-  "cachedDetailCount": 72,
+  "totalChanges": 189,
+  "newMovesCount": 60,
+  "statChangesCount": 47,
+  "learnChangesCount": 82,
+  "plusMoveEventsCount": 44,
+  "cachedDetailCount": 92,
   "changes": [
+    {
+      "date": "22 December 2026",
+      "datetime": "2026-12-22",
+      "category": "Raids & gyms",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "moveSlug": "ice-beam-plus",
+      "moveId": "541",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 170 Energy cost 100 Move duration 3.5 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 170
+        },
+        "energyCost": {
+          "from": null,
+          "to": 100
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3.5
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "22 December 2026",
+      "datetime": "2026-12-22",
+      "category": "Trainer Battles",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "moveSlug": "ice-beam-plus",
+      "moveId": "541",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 80 Energy cost 50",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 80
+        },
+        "energyCost": {
+          "from": null,
+          "to": 50
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "22 December 2026",
+      "datetime": "2026-12-22",
+      "category": "Who learns what",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "moveSlug": "ice-beam-plus",
+      "moveId": "541",
+      "isPlusMove": true,
+      "isNew": false,
+      "isLearnChange": true,
+      "change": "Now learned by Mega Glalie",
+      "statsDelta": null,
+      "targets": [
+        {
+          "dexNumber": 362,
+          "slug": "glalie",
+          "formSlug": "mega-evolution",
+          "name": "Mega Glalie",
+          "href": "/en/pokemon/362-glalie/mega-evolution"
+        }
+      ]
+    },
+    {
+      "date": "16 December 2026",
+      "datetime": "2026-12-16",
+      "category": "Raids & gyms",
+      "moveName": "Weather Ball+",
+      "moveUrl": "/en/moves/555-weather-ball-plus",
+      "moveSlug": "weather-ball-plus",
+      "moveId": "555",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 100 Move duration 1.5 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 100
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 1.5
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "16 December 2026",
+      "datetime": "2026-12-16",
+      "category": "Trainer Battles",
+      "moveName": "Weather Ball+",
+      "moveUrl": "/en/moves/555-weather-ball-plus",
+      "moveSlug": "weather-ball-plus",
+      "moveId": "555",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 50 Energy cost 35",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 50
+        },
+        "energyCost": {
+          "from": null,
+          "to": 35
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "15 December 2026",
+      "datetime": "2026-12-15",
+      "category": "Raids & gyms",
+      "moveName": "Moonblast+",
+      "moveUrl": "/en/moves/506-moonblast-plus",
+      "moveSlug": "moonblast-plus",
+      "moveId": "506",
+      "isPlusMove": true,
+      "isNew": false,
+      "isLearnChange": false,
+      "change": "Damage 192 → 160",
+      "statsDelta": {
+        "damage": {
+          "from": 192,
+          "to": 160
+        },
+        "energyCost": null,
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Bug",
+      "moveUrl": "/en/moves/603-multi-attack-bug",
+      "moveSlug": "multi-attack-bug",
+      "moveId": "603",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Dark",
+      "moveUrl": "/en/moves/613-multi-attack-dark",
+      "moveSlug": "multi-attack-dark",
+      "moveId": "613",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Dragon",
+      "moveUrl": "/en/moves/612-multi-attack-dragon",
+      "moveSlug": "multi-attack-dragon",
+      "moveId": "612",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Electric",
+      "moveUrl": "/en/moves/609-multi-attack-electric",
+      "moveSlug": "multi-attack-electric",
+      "moveId": "609",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Fairy",
+      "moveUrl": "/en/moves/614-multi-attack-fairy",
+      "moveSlug": "multi-attack-fairy",
+      "moveId": "614",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Fighting",
+      "moveUrl": "/en/moves/598-multi-attack-fighting",
+      "moveSlug": "multi-attack-fighting",
+      "moveId": "598",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Fire",
+      "moveUrl": "/en/moves/606-multi-attack-fire",
+      "moveSlug": "multi-attack-fire",
+      "moveId": "606",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Flying",
+      "moveUrl": "/en/moves/599-multi-attack-flying",
+      "moveSlug": "multi-attack-flying",
+      "moveId": "599",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Ghost",
+      "moveUrl": "/en/moves/604-multi-attack-ghost",
+      "moveSlug": "multi-attack-ghost",
+      "moveId": "604",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Grass",
+      "moveUrl": "/en/moves/608-multi-attack-grass",
+      "moveSlug": "multi-attack-grass",
+      "moveId": "608",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Ground",
+      "moveUrl": "/en/moves/601-multi-attack-ground",
+      "moveSlug": "multi-attack-ground",
+      "moveId": "601",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Ice",
+      "moveUrl": "/en/moves/611-multi-attack-ice",
+      "moveSlug": "multi-attack-ice",
+      "moveId": "611",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Poison",
+      "moveUrl": "/en/moves/600-multi-attack-poison",
+      "moveSlug": "multi-attack-poison",
+      "moveId": "600",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Psychic",
+      "moveUrl": "/en/moves/610-multi-attack-psychic",
+      "moveSlug": "multi-attack-psychic",
+      "moveId": "610",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Rock",
+      "moveUrl": "/en/moves/602-multi-attack-rock",
+      "moveSlug": "multi-attack-rock",
+      "moveId": "602",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Steel",
+      "moveUrl": "/en/moves/605-multi-attack-steel",
+      "moveSlug": "multi-attack-steel",
+      "moveId": "605",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Water",
+      "moveUrl": "/en/moves/607-multi-attack-water",
+      "moveSlug": "multi-attack-water",
+      "moveId": "607",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": false,
+      "isLearnChange": false,
+      "change": "Damage 120 → 125 Energy cost 100 → 33 Move duration 2 s → 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": 120,
+          "to": 125
+        },
+        "energyCost": {
+          "from": 100,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": 2,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Bug",
+      "moveUrl": "/en/moves/603-multi-attack-bug",
+      "moveSlug": "multi-attack-bug",
+      "moveId": "603",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Dark",
+      "moveUrl": "/en/moves/613-multi-attack-dark",
+      "moveSlug": "multi-attack-dark",
+      "moveId": "613",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Dragon",
+      "moveUrl": "/en/moves/612-multi-attack-dragon",
+      "moveSlug": "multi-attack-dragon",
+      "moveId": "612",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Electric",
+      "moveUrl": "/en/moves/609-multi-attack-electric",
+      "moveSlug": "multi-attack-electric",
+      "moveId": "609",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Fairy",
+      "moveUrl": "/en/moves/614-multi-attack-fairy",
+      "moveSlug": "multi-attack-fairy",
+      "moveId": "614",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Fighting",
+      "moveUrl": "/en/moves/598-multi-attack-fighting",
+      "moveSlug": "multi-attack-fighting",
+      "moveId": "598",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Fire",
+      "moveUrl": "/en/moves/606-multi-attack-fire",
+      "moveSlug": "multi-attack-fire",
+      "moveId": "606",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Flying",
+      "moveUrl": "/en/moves/599-multi-attack-flying",
+      "moveSlug": "multi-attack-flying",
+      "moveId": "599",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Ghost",
+      "moveUrl": "/en/moves/604-multi-attack-ghost",
+      "moveSlug": "multi-attack-ghost",
+      "moveId": "604",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Grass",
+      "moveUrl": "/en/moves/608-multi-attack-grass",
+      "moveSlug": "multi-attack-grass",
+      "moveId": "608",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Ground",
+      "moveUrl": "/en/moves/601-multi-attack-ground",
+      "moveSlug": "multi-attack-ground",
+      "moveId": "601",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Ice",
+      "moveUrl": "/en/moves/611-multi-attack-ice",
+      "moveSlug": "multi-attack-ice",
+      "moveId": "611",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Poison",
+      "moveUrl": "/en/moves/600-multi-attack-poison",
+      "moveSlug": "multi-attack-poison",
+      "moveId": "600",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Psychic",
+      "moveUrl": "/en/moves/610-multi-attack-psychic",
+      "moveSlug": "multi-attack-psychic",
+      "moveId": "610",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Rock",
+      "moveUrl": "/en/moves/602-multi-attack-rock",
+      "moveSlug": "multi-attack-rock",
+      "moveId": "602",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Steel",
+      "moveUrl": "/en/moves/605-multi-attack-steel",
+      "moveSlug": "multi-attack-steel",
+      "moveId": "605",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Water",
+      "moveUrl": "/en/moves/607-multi-attack-water",
+      "moveSlug": "multi-attack-water",
+      "moveId": "607",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": false,
+      "isLearnChange": false,
+      "change": "Damage 120 → 75 Energy cost 55 → 40",
+      "statsDelta": {
+        "damage": {
+          "from": 120,
+          "to": 75
+        },
+        "energyCost": {
+          "from": 55,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "3 December 2026",
+      "datetime": "2026-12-03",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 120 Energy cost 100 Move duration 2 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 120
+        },
+        "energyCost": {
+          "from": null,
+          "to": 100
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 2
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "3 December 2026",
+      "datetime": "2026-12-03",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 120 Energy cost 55",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 120
+        },
+        "energyCost": {
+          "from": null,
+          "to": 55
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
     {
       "date": "1 December 2026",
       "datetime": "2026-12-01",
@@ -5119,10 +6363,10 @@
       "isPlusMove": true,
       "moveType": "charged",
       "type": "fairy",
-      "latestDate": "2026-12-01",
-      "fetchedAt": "2026-12-02T15:00:57.144Z",
+      "latestDate": "2026-12-15",
+      "fetchedAt": "2026-12-30T12:08:45.096Z",
       "pve": {
-        "power": 192,
+        "power": 160,
         "energyDelta": -100,
         "chargeBars": 1,
         "durationMs": 4000,
@@ -5336,6 +6580,31 @@
       },
       "usedBy": []
     },
+    "541": {
+      "moveId": "541",
+      "moveSlug": "ice-beam-plus",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "isPlusMove": true,
+      "moveType": "charged",
+      "type": "ice",
+      "latestDate": "2026-12-22",
+      "fetchedAt": "2026-12-30T12:08:44.788Z",
+      "pve": {
+        "power": 170,
+        "energyDelta": -100,
+        "chargeBars": 1,
+        "durationMs": 3500,
+        "damageWindowStartMs": 1500,
+        "damageWindowEndMs": 3000
+      },
+      "pvp": {
+        "power": 80,
+        "energyDelta": -50,
+        "turns": null
+      },
+      "usedBy": []
+    },
     "547": {
       "moveId": "547",
       "moveSlug": "brave-bird-plus",
@@ -5357,6 +6626,31 @@
       "pvp": {
         "power": 70,
         "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "555": {
+      "moveId": "555",
+      "moveSlug": "weather-ball-plus",
+      "moveName": "Weather Ball+",
+      "moveUrl": "/en/moves/555-weather-ball-plus",
+      "isPlusMove": true,
+      "moveType": "charged",
+      "type": "ice",
+      "latestDate": "2026-12-16",
+      "fetchedAt": "2026-12-30T12:08:45.142Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -100,
+        "chargeBars": 1,
+        "durationMs": 1500,
+        "damageWindowStartMs": 1250,
+        "damageWindowEndMs": 1500
+      },
+      "pvp": {
+        "power": 50,
+        "energyDelta": -35,
         "turns": null
       },
       "usedBy": []
@@ -5511,6 +6805,456 @@
       },
       "usedBy": []
     },
+    "597": {
+      "moveId": "597",
+      "moveSlug": "multi-attack-normal",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "normal",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:47.334Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "598": {
+      "moveId": "598",
+      "moveSlug": "multi-attack-fighting",
+      "moveName": "Multi Attack Fighting",
+      "moveUrl": "/en/moves/598-multi-attack-fighting",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "fighting",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.941Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "599": {
+      "moveId": "599",
+      "moveSlug": "multi-attack-flying",
+      "moveName": "Multi Attack Flying",
+      "moveUrl": "/en/moves/599-multi-attack-flying",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "flying",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.991Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "600": {
+      "moveId": "600",
+      "moveSlug": "multi-attack-poison",
+      "moveName": "Multi Attack Poison",
+      "moveUrl": "/en/moves/600-multi-attack-poison",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "poison",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.470Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "601": {
+      "moveId": "601",
+      "moveSlug": "multi-attack-ground",
+      "moveName": "Multi Attack Ground",
+      "moveUrl": "/en/moves/601-multi-attack-ground",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "ground",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.476Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "602": {
+      "moveId": "602",
+      "moveSlug": "multi-attack-rock",
+      "moveName": "Multi Attack Rock",
+      "moveUrl": "/en/moves/602-multi-attack-rock",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "rock",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.915Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "603": {
+      "moveId": "603",
+      "moveSlug": "multi-attack-bug",
+      "moveName": "Multi Attack Bug",
+      "moveUrl": "/en/moves/603-multi-attack-bug",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "bug",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:44.780Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "604": {
+      "moveId": "604",
+      "moveSlug": "multi-attack-ghost",
+      "moveName": "Multi Attack Ghost",
+      "moveUrl": "/en/moves/604-multi-attack-ghost",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "ghost",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.969Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "605": {
+      "moveId": "605",
+      "moveSlug": "multi-attack-steel",
+      "moveName": "Multi Attack Steel",
+      "moveUrl": "/en/moves/605-multi-attack-steel",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "steel",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.916Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "606": {
+      "moveId": "606",
+      "moveSlug": "multi-attack-fire",
+      "moveName": "Multi Attack Fire",
+      "moveUrl": "/en/moves/606-multi-attack-fire",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "fire",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.070Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "607": {
+      "moveId": "607",
+      "moveSlug": "multi-attack-water",
+      "moveName": "Multi Attack Water",
+      "moveUrl": "/en/moves/607-multi-attack-water",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "water",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.922Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "608": {
+      "moveId": "608",
+      "moveSlug": "multi-attack-grass",
+      "moveName": "Multi Attack Grass",
+      "moveUrl": "/en/moves/608-multi-attack-grass",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "grass",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.471Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "609": {
+      "moveId": "609",
+      "moveSlug": "multi-attack-electric",
+      "moveName": "Multi Attack Electric",
+      "moveUrl": "/en/moves/609-multi-attack-electric",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "electric",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.562Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "610": {
+      "moveId": "610",
+      "moveSlug": "multi-attack-psychic",
+      "moveName": "Multi Attack Psychic",
+      "moveUrl": "/en/moves/610-multi-attack-psychic",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "psychic",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.915Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "611": {
+      "moveId": "611",
+      "moveSlug": "multi-attack-ice",
+      "moveName": "Multi Attack Ice",
+      "moveUrl": "/en/moves/611-multi-attack-ice",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "ice",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:46.225Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "612": {
+      "moveId": "612",
+      "moveSlug": "multi-attack-dragon",
+      "moveName": "Multi Attack Dragon",
+      "moveUrl": "/en/moves/612-multi-attack-dragon",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "dragon",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.573Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "613": {
+      "moveId": "613",
+      "moveSlug": "multi-attack-dark",
+      "moveName": "Multi Attack Dark",
+      "moveUrl": "/en/moves/613-multi-attack-dark",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "dark",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.579Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
+    "614": {
+      "moveId": "614",
+      "moveSlug": "multi-attack-fairy",
+      "moveName": "Multi Attack Fairy",
+      "moveUrl": "/en/moves/614-multi-attack-fairy",
+      "isPlusMove": false,
+      "moveType": "charged",
+      "type": "fairy",
+      "latestDate": "2026-12-04",
+      "fetchedAt": "2026-12-30T12:08:45.563Z",
+      "pve": {
+        "power": 125,
+        "energyDelta": -33,
+        "chargeBars": 3,
+        "durationMs": 3000,
+        "damageWindowStartMs": 1600,
+        "damageWindowEndMs": 2000
+      },
+      "pvp": {
+        "power": 75,
+        "energyDelta": -40,
+        "turns": null
+      },
+      "usedBy": []
+    },
     "615": {
       "moveId": "615",
       "moveSlug": "kowtow-cleave",
@@ -5563,6 +7307,1146 @@
     }
   },
   "newMoves": [
+    {
+      "date": "22 December 2026",
+      "datetime": "2026-12-22",
+      "category": "Raids & gyms",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "moveSlug": "ice-beam-plus",
+      "moveId": "541",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 170 Energy cost 100 Move duration 3.5 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 170
+        },
+        "energyCost": {
+          "from": null,
+          "to": 100
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3.5
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "22 December 2026",
+      "datetime": "2026-12-22",
+      "category": "Trainer Battles",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "moveSlug": "ice-beam-plus",
+      "moveId": "541",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 80 Energy cost 50",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 80
+        },
+        "energyCost": {
+          "from": null,
+          "to": 50
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "16 December 2026",
+      "datetime": "2026-12-16",
+      "category": "Raids & gyms",
+      "moveName": "Weather Ball+",
+      "moveUrl": "/en/moves/555-weather-ball-plus",
+      "moveSlug": "weather-ball-plus",
+      "moveId": "555",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 100 Move duration 1.5 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 100
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 1.5
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "16 December 2026",
+      "datetime": "2026-12-16",
+      "category": "Trainer Battles",
+      "moveName": "Weather Ball+",
+      "moveUrl": "/en/moves/555-weather-ball-plus",
+      "moveSlug": "weather-ball-plus",
+      "moveId": "555",
+      "isPlusMove": true,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 50 Energy cost 35",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 50
+        },
+        "energyCost": {
+          "from": null,
+          "to": 35
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Bug",
+      "moveUrl": "/en/moves/603-multi-attack-bug",
+      "moveSlug": "multi-attack-bug",
+      "moveId": "603",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Dark",
+      "moveUrl": "/en/moves/613-multi-attack-dark",
+      "moveSlug": "multi-attack-dark",
+      "moveId": "613",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Dragon",
+      "moveUrl": "/en/moves/612-multi-attack-dragon",
+      "moveSlug": "multi-attack-dragon",
+      "moveId": "612",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Electric",
+      "moveUrl": "/en/moves/609-multi-attack-electric",
+      "moveSlug": "multi-attack-electric",
+      "moveId": "609",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Fairy",
+      "moveUrl": "/en/moves/614-multi-attack-fairy",
+      "moveSlug": "multi-attack-fairy",
+      "moveId": "614",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Fighting",
+      "moveUrl": "/en/moves/598-multi-attack-fighting",
+      "moveSlug": "multi-attack-fighting",
+      "moveId": "598",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Fire",
+      "moveUrl": "/en/moves/606-multi-attack-fire",
+      "moveSlug": "multi-attack-fire",
+      "moveId": "606",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Flying",
+      "moveUrl": "/en/moves/599-multi-attack-flying",
+      "moveSlug": "multi-attack-flying",
+      "moveId": "599",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Ghost",
+      "moveUrl": "/en/moves/604-multi-attack-ghost",
+      "moveSlug": "multi-attack-ghost",
+      "moveId": "604",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Grass",
+      "moveUrl": "/en/moves/608-multi-attack-grass",
+      "moveSlug": "multi-attack-grass",
+      "moveId": "608",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Ground",
+      "moveUrl": "/en/moves/601-multi-attack-ground",
+      "moveSlug": "multi-attack-ground",
+      "moveId": "601",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Ice",
+      "moveUrl": "/en/moves/611-multi-attack-ice",
+      "moveSlug": "multi-attack-ice",
+      "moveId": "611",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Poison",
+      "moveUrl": "/en/moves/600-multi-attack-poison",
+      "moveSlug": "multi-attack-poison",
+      "moveId": "600",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Psychic",
+      "moveUrl": "/en/moves/610-multi-attack-psychic",
+      "moveSlug": "multi-attack-psychic",
+      "moveId": "610",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Rock",
+      "moveUrl": "/en/moves/602-multi-attack-rock",
+      "moveSlug": "multi-attack-rock",
+      "moveId": "602",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Steel",
+      "moveUrl": "/en/moves/605-multi-attack-steel",
+      "moveSlug": "multi-attack-steel",
+      "moveId": "605",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Water",
+      "moveUrl": "/en/moves/607-multi-attack-water",
+      "moveSlug": "multi-attack-water",
+      "moveId": "607",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 125 Energy cost 33 Move duration 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 125
+        },
+        "energyCost": {
+          "from": null,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Bug",
+      "moveUrl": "/en/moves/603-multi-attack-bug",
+      "moveSlug": "multi-attack-bug",
+      "moveId": "603",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Dark",
+      "moveUrl": "/en/moves/613-multi-attack-dark",
+      "moveSlug": "multi-attack-dark",
+      "moveId": "613",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Dragon",
+      "moveUrl": "/en/moves/612-multi-attack-dragon",
+      "moveSlug": "multi-attack-dragon",
+      "moveId": "612",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Electric",
+      "moveUrl": "/en/moves/609-multi-attack-electric",
+      "moveSlug": "multi-attack-electric",
+      "moveId": "609",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Fairy",
+      "moveUrl": "/en/moves/614-multi-attack-fairy",
+      "moveSlug": "multi-attack-fairy",
+      "moveId": "614",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Fighting",
+      "moveUrl": "/en/moves/598-multi-attack-fighting",
+      "moveSlug": "multi-attack-fighting",
+      "moveId": "598",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Fire",
+      "moveUrl": "/en/moves/606-multi-attack-fire",
+      "moveSlug": "multi-attack-fire",
+      "moveId": "606",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Flying",
+      "moveUrl": "/en/moves/599-multi-attack-flying",
+      "moveSlug": "multi-attack-flying",
+      "moveId": "599",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Ghost",
+      "moveUrl": "/en/moves/604-multi-attack-ghost",
+      "moveSlug": "multi-attack-ghost",
+      "moveId": "604",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Grass",
+      "moveUrl": "/en/moves/608-multi-attack-grass",
+      "moveSlug": "multi-attack-grass",
+      "moveId": "608",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Ground",
+      "moveUrl": "/en/moves/601-multi-attack-ground",
+      "moveSlug": "multi-attack-ground",
+      "moveId": "601",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Ice",
+      "moveUrl": "/en/moves/611-multi-attack-ice",
+      "moveSlug": "multi-attack-ice",
+      "moveId": "611",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Poison",
+      "moveUrl": "/en/moves/600-multi-attack-poison",
+      "moveSlug": "multi-attack-poison",
+      "moveId": "600",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Psychic",
+      "moveUrl": "/en/moves/610-multi-attack-psychic",
+      "moveSlug": "multi-attack-psychic",
+      "moveId": "610",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Rock",
+      "moveUrl": "/en/moves/602-multi-attack-rock",
+      "moveSlug": "multi-attack-rock",
+      "moveId": "602",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Steel",
+      "moveUrl": "/en/moves/605-multi-attack-steel",
+      "moveSlug": "multi-attack-steel",
+      "moveId": "605",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Water",
+      "moveUrl": "/en/moves/607-multi-attack-water",
+      "moveSlug": "multi-attack-water",
+      "moveId": "607",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 75 Energy cost 40",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 75
+        },
+        "energyCost": {
+          "from": null,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "3 December 2026",
+      "datetime": "2026-12-03",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 120 Energy cost 100 Move duration 2 s",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 120
+        },
+        "energyCost": {
+          "from": null,
+          "to": 100
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": null,
+          "to": 2
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "3 December 2026",
+      "datetime": "2026-12-03",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": true,
+      "isLearnChange": false,
+      "change": "Damage 120 Energy cost 55",
+      "statsDelta": {
+        "damage": {
+          "from": null,
+          "to": 120
+        },
+        "energyCost": {
+          "from": null,
+          "to": 55
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
     {
       "date": "1 December 2026",
       "datetime": "2026-12-01",
@@ -6138,6 +9022,87 @@
     }
   ],
   "statChanges": [
+    {
+      "date": "15 December 2026",
+      "datetime": "2026-12-15",
+      "category": "Raids & gyms",
+      "moveName": "Moonblast+",
+      "moveUrl": "/en/moves/506-moonblast-plus",
+      "moveSlug": "moonblast-plus",
+      "moveId": "506",
+      "isPlusMove": true,
+      "isNew": false,
+      "isLearnChange": false,
+      "change": "Damage 192 → 160",
+      "statsDelta": {
+        "damage": {
+          "from": 192,
+          "to": 160
+        },
+        "energyCost": null,
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Raids & gyms",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": false,
+      "isLearnChange": false,
+      "change": "Damage 120 → 125 Energy cost 100 → 33 Move duration 2 s → 3 s",
+      "statsDelta": {
+        "damage": {
+          "from": 120,
+          "to": 125
+        },
+        "energyCost": {
+          "from": 100,
+          "to": 33
+        },
+        "energyGain": null,
+        "durationS": {
+          "from": 2,
+          "to": 3
+        },
+        "turns": null
+      },
+      "targets": []
+    },
+    {
+      "date": "4 December 2026",
+      "datetime": "2026-12-04",
+      "category": "Trainer Battles",
+      "moveName": "Multi Attack Normal",
+      "moveUrl": "/en/moves/597-multi-attack-normal",
+      "moveSlug": "multi-attack-normal",
+      "moveId": "597",
+      "isPlusMove": false,
+      "isNew": false,
+      "isLearnChange": false,
+      "change": "Damage 120 → 75 Energy cost 55 → 40",
+      "statsDelta": {
+        "damage": {
+          "from": 120,
+          "to": 75
+        },
+        "energyCost": {
+          "from": 55,
+          "to": 40
+        },
+        "energyGain": null,
+        "durationS": null,
+        "turns": null
+      },
+      "targets": []
+    },
     {
       "date": "1 December 2026",
       "datetime": "2026-12-01",
@@ -7244,6 +10209,29 @@
     }
   ],
   "learnChanges": [
+    {
+      "date": "22 December 2026",
+      "datetime": "2026-12-22",
+      "category": "Who learns what",
+      "moveName": "Ice Beam+",
+      "moveUrl": "/en/moves/541-ice-beam-plus",
+      "moveSlug": "ice-beam-plus",
+      "moveId": "541",
+      "isPlusMove": true,
+      "isNew": false,
+      "isLearnChange": true,
+      "change": "Now learned by Mega Glalie",
+      "statsDelta": null,
+      "targets": [
+        {
+          "dexNumber": 362,
+          "slug": "glalie",
+          "formSlug": "mega-evolution",
+          "name": "Mega Glalie",
+          "href": "/en/pokemon/362-glalie/mega-evolution"
+        }
+      ]
+    },
     {
       "date": "1 December 2026",
       "datetime": "2026-12-01",

@@ -1,5 +1,7 @@
 "use client";
 
+import { useState, FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -10,60 +12,35 @@ interface SearchInputProps {
 }
 
 export function SearchInput({ defaultValue = "", placeholder = "Search...", className = "" }: SearchInputProps) {
+  const router = useRouter();
+  const [value, setValue] = useState(defaultValue);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const q = value.trim();
+    router.push(q ? `/pokedex?q=${encodeURIComponent(q)}` : "/pokedex");
+  };
+
   return (
-    <div className="relative">
+    <form onSubmit={handleSubmit} className="relative">
       <input
         type="search"
-        defaultValue={defaultValue}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
         className={cn("w-64 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus-ring focus:border-yellow-400 pr-10", className)}
       />
-      <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-    </div>
-  );
-}
-
-interface LanguageSelectorProps {
-  className?: string;
-}
-
-export function LanguageSelector({ className = "" }: LanguageSelectorProps) {
-  const languages = [
-    { code: "en", label: "🇬🇧 English" },
-    { code: "de", label: "🇩🇪 German" },
-    { code: "es", label: "🇪🇸 Spanish" },
-    { code: "pt", label: "🇵🇹 Portuguese" },
-    { code: "fr", label: "🇫🇷 French" },
-    { code: "nl", label: "🇳🇱 Dutch" },
-  ];
-
-  return (
-    <div className={cn("relative group", className)}>
-      <button className="px-3 py-2 text-sm font-medium text-gray-300 hover:text-white transition-colors flex items-center gap-1">
-        🇬🇧 English
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+      <button
+        type="submit"
+        aria-label="Search Pokédex"
+        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-white transition-colors"
+      >
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
       </button>
-      <div className="absolute right-0 top-full mt-2 w-40 bg-slate-900 border border-white/10 rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-        <div className="py-2">
-          {languages.map((lang) => (
-            <Link key={lang.code} href={`/${lang.code}`} className="block px-4 py-2 text-sm text-gray-300 hover:bg-white/10 hover:text-white transition-colors">
-              {lang.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
+    </form>
   );
-}
-
-interface SearchInputProps {
-  defaultValue?: string;
-  placeholder?: string;
-  className?: string;
 }
 
 interface DropdownMenuProps {

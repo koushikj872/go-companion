@@ -4,7 +4,7 @@ import { getAllPokemon } from "@/lib/data/loaders.server";
 import { PokemonCard } from "@/components/ui/PokemonCard";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { FormBadge } from "@/components/ui/FormSelect";
-import { DropdownMenu, SearchInput, LanguageSelector } from "@/components/ui/SharedComponents";
+import { DropdownMenu, SearchInput } from "@/components/ui/SharedComponents";
 
 export const metadata: Metadata = {
   title: "GO Companion – Pokémon GO Database & Tools",
@@ -98,40 +98,36 @@ export default function HomePage() {
                 { label: "Pokedex", href: "/pokedex" },
                 { label: "Type Chart", href: "/type-chart" },
                 { label: "IV Calculator", href: "/iv-calculator" },
-                { label: "Shiny Pokemon", href: "/shiny" },
-                { label: "Mega Pokemon", href: "/mega" },
               ]} />
               <DropdownMenu label="Raids" items={[
                 { label: "Raid Bosses", href: "/raid-bosses" },
                 { label: "Best Attackers", href: "/db/best/raid-attackers" },
+                { label: "Best per Type", href: "/db/best/attackers-per-type" },
                 { label: "Best Defenders", href: "/db/best/gym-defenders" },
-                { label: "Counters", href: "/db/raid-counters" },
               ]} />
               <DropdownMenu label="PvP" items={[
+                { label: "PvP Hub", href: "/db/pvp" },
                 { label: "Great League", href: "/db/best/great-league" },
                 { label: "Ultra League", href: "/db/best/ultra-league" },
                 { label: "Master League", href: "/db/best/master-league" },
-                { label: "Predominant League", href: "/db/best/predominant-league" },
               ]} />
               <DropdownMenu label="Tools" items={[
-                { label: "CP Calculator", href: "/iv-calculator" },
-                { label: "DPS/TDO Calculator", href: "/db/tools/compare" },
+                { label: "Move Pool", href: "/move-pool" },
+                { label: "CP & IV Calculator", href: "/iv-calculator" },
                 { label: "Type Chart", href: "/type-chart" },
-                { label: "Evolution Tools", href: "/db/tools/evolution" },
-                { label: "Moves", href: "/moves" },
+                { label: "Database Hub", href: "/db" },
               ]} />
               <DropdownMenu label="More" items={[
                 { label: "Live Events", href: "/events" },
                 { label: "News & Updates", href: "/news" },
+                { label: "Move Pool", href: "/move-pool" },
                 { label: "Raid Bosses", href: "/raid-bosses" },
                 { label: "Eggs", href: "/eggs" },
-                { label: "Type Chart", href: "/type-chart" },
               ]} />
             </nav>
 
             <div className="flex items-center gap-4">
               <SearchInput />
-              <LanguageSelector />
             </div>
           </div>
         </div>
@@ -405,6 +401,7 @@ export default function HomePage() {
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link href="/pokedex" className="hover:text-white">Pokedex</Link></li>
+                <li><Link href="/move-pool" className="hover:text-white">Move Pool</Link></li>
                 <li><Link href="/type-chart" className="hover:text-white">Type Chart</Link></li>
                 <li><Link href="/iv-calculator" className="hover:text-white">IV Calculator</Link></li>
                 <li><Link href="/db" className="hover:text-white">Database</Link></li>

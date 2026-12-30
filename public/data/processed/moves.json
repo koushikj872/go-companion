@@ -8511,15 +8511,15 @@
     "id": "MOONBLAST_PLUS",
     "name": "Moonblast +",
     "type": "fairy",
-    "power": 192,
+    "power": 160,
     "energyDelta": -100,
     "durationMs": 4000,
     "damageWindowStartMs": 2300,
     "damageWindowEndMs": 3800,
     "chargeBars": 1,
-    "dps": 48,
+    "dps": 40,
     "eps": 25,
-    "dpe": 1.92,
+    "dpe": 1.6,
     "moveType": "charged",
     "isElite": false,
     "isLegacy": false,
@@ -8529,7 +8529,7 @@
     ],
     "specialCondition": {
       "badge": "Plus Move (+)",
-      "condition": "Mega Evolution exclusive. Scales in power from 192 to 249.6 across Mega Levels 1–4.",
+      "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
       "isAdventureEffect": true
     }
   },
@@ -8620,6 +8620,384 @@
     "eps": 18,
     "dpe": 0.33,
     "moveType": "fast",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_NORMAL",
+    "name": "Multi Attack Normal",
+    "type": "normal",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_BUG",
+    "name": "Multi Attack Bug",
+    "type": "bug",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_DARK",
+    "name": "Multi Attack Dark",
+    "type": "dark",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_DRAGON",
+    "name": "Multi Attack Dragon",
+    "type": "dragon",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_ELECTRIC",
+    "name": "Multi Attack Electric",
+    "type": "electric",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_FAIRY",
+    "name": "Multi Attack Fairy",
+    "type": "fairy",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_FIGHTING",
+    "name": "Multi Attack Fighting",
+    "type": "fighting",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_FIRE",
+    "name": "Multi Attack Fire",
+    "type": "fire",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_FLYING",
+    "name": "Multi Attack Flying",
+    "type": "flying",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_GHOST",
+    "name": "Multi Attack Ghost",
+    "type": "ghost",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_GRASS",
+    "name": "Multi Attack Grass",
+    "type": "grass",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_GROUND",
+    "name": "Multi Attack Ground",
+    "type": "ground",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_ICE",
+    "name": "Multi Attack Ice",
+    "type": "ice",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_POISON",
+    "name": "Multi Attack Poison",
+    "type": "poison",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_PSYCHIC",
+    "name": "Multi Attack Psychic",
+    "type": "psychic",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_ROCK",
+    "name": "Multi Attack Rock",
+    "type": "rock",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_STEEL",
+    "name": "Multi Attack Steel",
+    "type": "steel",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": false,
+    "learnMethods": [
+      "TM"
+    ]
+  },
+  {
+    "id": "MULTI_ATTACK_WATER",
+    "name": "Multi Attack Water",
+    "type": "water",
+    "power": 125,
+    "energyDelta": -33,
+    "durationMs": 3000,
+    "damageWindowStartMs": 1600,
+    "damageWindowEndMs": 2000,
+    "chargeBars": 3,
+    "dps": 41.67,
+    "eps": 11,
+    "dpe": 3.79,
+    "moveType": "charged",
     "isElite": false,
     "isLegacy": false,
     "isSpecial": false,
@@ -9018,6 +9396,58 @@
     "specialCondition": {
       "badge": "Plus Move (+)",
       "condition": "Mega Evolution exclusive. Scales in power from 160 to 208 across Mega Levels 1–4.",
+      "isAdventureEffect": true
+    }
+  },
+  {
+    "id": "WEATHER_BALL_PLUS",
+    "name": "Weather Ball +",
+    "type": "ice",
+    "power": 125,
+    "energyDelta": -100,
+    "durationMs": 1500,
+    "damageWindowStartMs": 1250,
+    "damageWindowEndMs": 1500,
+    "chargeBars": 1,
+    "dps": 83.33,
+    "eps": 66.67,
+    "dpe": 1.25,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": true,
+    "learnMethods": [
+      "Mega Evolution"
+    ],
+    "specialCondition": {
+      "badge": "Plus Move (+)",
+      "condition": "Mega Evolution exclusive. Scales in power from 125 to 162.5 across Mega Levels 1–4.",
+      "isAdventureEffect": true
+    }
+  },
+  {
+    "id": "ICE_BEAM_PLUS",
+    "name": "Ice Beam +",
+    "type": "ice",
+    "power": 170,
+    "energyDelta": -100,
+    "durationMs": 3500,
+    "damageWindowStartMs": 1500,
+    "damageWindowEndMs": 3000,
+    "chargeBars": 1,
+    "dps": 48.57,
+    "eps": 28.57,
+    "dpe": 1.7,
+    "moveType": "charged",
+    "isElite": false,
+    "isLegacy": false,
+    "isSpecial": true,
+    "learnMethods": [
+      "Mega Evolution"
+    ],
+    "specialCondition": {
+      "badge": "Plus Move (+)",
+      "condition": "Mega Evolution exclusive. Scales in power from 170 to 221 across Mega Levels 1–4.",
       "isAdventureEffect": true
     }
   }
