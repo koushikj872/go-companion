@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -44,6 +44,22 @@ jobs:
       - name: Run math & data regression tests
         run: npm run test:regression
 
+      - name: Commit refreshed live & PvP data (scheduled / manual)
+        id: commit_data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/live public/data/pvp public/data/processed/metadata.json
+          if git diff --cached --quiet; then
+            echo "No live/PvP data changes to commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(data): auto-sync live feeds & PvPoke rankings"
+            git push origin HEAD:main
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build (GitHub Pages staging)
         env:
           # Production is hosted on Cloudflare Pages (https://go-companion.pages.dev).
@@ -52,7 +68,7 @@ jobs:
         run: npm run build
 
       - name: Trigger Cloudflare Pages refresh (scheduled / manual)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && steps.commit_data.outputs.pushed != 'true'
         env:
           CF_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
         run: |

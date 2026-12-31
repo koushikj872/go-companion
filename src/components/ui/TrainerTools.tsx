@@ -9,12 +9,13 @@ import { cn } from "@/lib/utils";
 const CHECKLIST_KEY = "go-companion-checklists-v1";
 
 interface ChecklistState {
+  caught?: string[];
   shiny: string[];
   lucky: string[];
   megaLevels: Record<string, number>;
 }
 
-const DEFAULT_CHECKLIST: ChecklistState = { shiny: [], lucky: [], megaLevels: {} };
+const DEFAULT_CHECKLIST: ChecklistState = { caught: [], shiny: [], lucky: [], megaLevels: {} };
 
 const SEARCH_PRESETS = [
   { label: "4* Hundos", query: "4*" },
@@ -52,6 +53,7 @@ export function TrainerTools() {
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<ChecklistState>;
         setChecklist({
+          caught: Array.isArray(parsed.caught) ? parsed.caught : [],
           shiny: Array.isArray(parsed.shiny) ? parsed.shiny : [],
           lucky: Array.isArray(parsed.lucky) ? parsed.lucky : [],
           megaLevels: parsed.megaLevels && typeof parsed.megaLevels === "object" ? parsed.megaLevels : {},
@@ -147,6 +149,7 @@ export function TrainerTools() {
       try {
         const parsed = JSON.parse(txt) as Partial<ChecklistState>;
         setChecklist({
+          caught: Array.isArray(parsed.caught) ? parsed.caught.filter((x) => typeof x === "string") : [],
           shiny: Array.isArray(parsed.shiny) ? parsed.shiny.filter((x) => typeof x === "string") : [],
           lucky: Array.isArray(parsed.lucky) ? parsed.lucky.filter((x) => typeof x === "string") : [],
           megaLevels: parsed.megaLevels && typeof parsed.megaLevels === "object" ? parsed.megaLevels : {},
@@ -338,6 +341,7 @@ export function TrainerTools() {
           {/* Summary + Backup */}
           <section className="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap gap-4">
+              <span>🔴 Caught: <strong className="text-red-300 font-mono">{checklist.caught?.length ?? 0}</strong></span>
               <span>✨ Shinies: <strong className="text-yellow-300 font-mono">{checklist.shiny.length}</strong></span>
               <span>🍀 Luckies: <strong className="text-emerald-300 font-mono">{checklist.lucky.length}</strong></span>
               <span>🧬 Megas Tracked: <strong className="text-fuchsia-300 font-mono">{megaTrackedCount}</strong></span>

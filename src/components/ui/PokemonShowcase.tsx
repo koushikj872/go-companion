@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Pokemon, PokemonFormSummary } from "@/lib/data/types";
+import { WEATHER_BOOSTS } from "@/lib/data/raid-tiering";
+import { PokemonType, WeatherCondition } from "@/lib/types/game";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { formatFormName } from "@/components/ui/FormSelect";
 import { cn } from "@/lib/utils";
@@ -12,6 +14,25 @@ import { cn } from "@/lib/utils";
 const POKEAPI_SPRITE_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 const POKEAPI_SPRITE_SHINY = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny";
 const POKEAPI_ICON_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
+const POKEAPI_CRY_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest";
+const CHECKLIST_KEY = "go-companion-checklists-v1";
+
+const WEATHER_META: Record<WeatherCondition, { icon: string; label: string }> = {
+  clear: { icon: "☀️", label: "Sunny / Clear" },
+  rainy: { icon: "🌧️", label: "Rainy" },
+  partly_cloudy: { icon: "⛅", label: "Partly Cloudy" },
+  cloudy: { icon: "☁️", label: "Cloudy" },
+  windy: { icon: "🌬️", label: "Windy" },
+  fog: { icon: "🌫️", label: "Fog" },
+  snow: { icon: "❄️", label: "Snow" },
+};
+
+interface ChecklistSnapshot {
+  caught?: string[];
+  shiny: string[];
+  lucky: string[];
+  megaLevels: Record<string, number>;
+}
 
 interface PokemonShowcaseProps {
   pokemon: Pokemon;
@@ -34,6 +55,113 @@ export function PokemonShowcase({
   const [isShiny, setIsShiny] = useState(false);
   const [tocOpen, setTocOpen] = useState(false);
   const [imgFallback, setImgFallback] = useState(false);
+  const [weatherOpen, setWeatherOpen] = useState(false);
+  const [cryState, setCryState] = useState<"idle" | "playing" | "unavailable">("idle");
+  const [isCaught, setIsCaught] = useState(false);
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const boostingWeathers = useMemo(() => {
+    const entries = Object.entries(WEATHER_BOOSTS) as Array<[WeatherCondition, PokemonType[]]>;
+    return entries
+      .filter(([, types]) => types.some((t) => pokemon.types.includes(t)))
+      .map(([key, types]) => ({
+        key,
+        ...WEATHER_META[key],
+        matchedTypes: types.filter((t) => pokemon.types.includes(t)),
+      }));
+  }, [pokemon.types]);
+
+  const primaryWeather = boostingWeathers[0] ?? {
+    key: "clear" as WeatherCondition,
+    icon: "☀️",
+    label: "Sunny / Clear",
+    matchedTypes: [] as PokemonType[],
+  };
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(CHECKLIST_KEY);
+      if (!raw) {
+        setIsCaught(false);
+        return;
+      }
+      const parsed = JSON.parse(raw) as Partial<ChecklistSnapshot>;
+      const caughtList = Array.isArray(parsed.caught) ? parsed.caught : [];
+      setIsCaught(caughtList.includes(pokemon.id));
+    } catch {
+      setIsCaught(false);
+    }
+  }, [pokemon.id]);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToastMsg(null), 2200);
+  };
+
+  const handleToggleCaught = () => {
+    try {
+      const raw = window.localStorage.getItem(CHECKLIST_KEY);
+      const parsed: ChecklistSnapshot = raw
+        ? {
+            caught: [],
+            shiny: [],
+            lucky: [],
+            megaLevels: {},
+            ...(JSON.parse(raw) as Partial<ChecklistSnapshot>),
+          }
+        : { caught: [], shiny: [], lucky: [], megaLevels: {} };
+      const caughtSet = new Set(Array.isArray(parsed.caught) ? parsed.caught : []);
+      if (caughtSet.has(pokemon.id)) {
+        caughtSet.delete(pokemon.id);
+        setIsCaught(false);
+        showToast(`Removed ${pokemon.name} from Caught`);
+      } else {
+        caughtSet.add(pokemon.id);
+        setIsCaught(true);
+        showToast(`Marked ${pokemon.name} as Caught`);
+      }
+      parsed.caught = Array.from(caughtSet);
+      window.localStorage.setItem(CHECKLIST_KEY, JSON.stringify(parsed));
+    } catch {
+      showToast("Could not update local checklist");
+    }
+  };
+
+  const handlePlayCry = async () => {
+    try {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+      const audio = new Audio(`${POKEAPI_CRY_BASE}/${pokemon.pokedexNumber}.ogg`);
+      audioRef.current = audio;
+      setCryState("playing");
+      audio.onended = () => setCryState("idle");
+      audio.onerror = () => {
+        setCryState("unavailable");
+        showToast(`Cry audio unavailable for #${pokemon.pokedexNumber}`);
+        setTimeout(() => setCryState("idle"), 1500);
+      };
+      await audio.play();
+    } catch {
+      setCryState("unavailable");
+      showToast(`Cry audio unavailable for ${pokemon.name}`);
+      setTimeout(() => setCryState("idle"), 1500);
+    }
+  };
 
   const fallbackSprite = `${POKEAPI_SPRITE_BASE}/${pokemon.pokedexNumber}.png`;
   const normalSprite = pokemon.customSpriteUrl || fallbackSprite;
@@ -173,23 +301,79 @@ export function PokemonShowcase({
         <div className="relative p-6 flex flex-col items-center justify-center min-h-[300px]">
           {/* Floating Action Controls */}
           {/* Left Controls */}
-          <div className="absolute left-4 top-4 flex flex-col gap-2 z-10">
-            <span
-              title="Sunny / Clear Weather Active"
-              className="w-8 h-8 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-xs text-yellow-300 shadow cursor-default"
+          <div className="absolute left-4 top-4 flex flex-col gap-2 z-20">
+            <button
+              type="button"
+              onClick={() => setWeatherOpen((v) => !v)}
+              title={`Weather Boost: ${boostingWeathers.map((w) => w.label).join(", ")}`}
+              aria-label={`Weather boost info for ${pokemon.name}`}
+              aria-expanded={weatherOpen}
+              className={cn(
+                "w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all shadow cursor-pointer",
+                weatherOpen
+                  ? "bg-yellow-400 text-slate-950 border-yellow-300 ring-2 ring-yellow-400/50 scale-105"
+                  : "bg-black/40 text-yellow-300 border-white/15 hover:border-yellow-400/60"
+              )}
             >
-              ☀️
-            </span>
-            <span
-              title="Sound / Cry"
-              className="w-8 h-8 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-xs text-gray-400 shadow cursor-default"
+              {primaryWeather.icon}
+            </button>
+            <button
+              type="button"
+              onClick={handlePlayCry}
+              title={`Play ${pokemon.name} cry`}
+              aria-label={`Play ${pokemon.name} cry`}
+              className={cn(
+                "w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all shadow cursor-pointer",
+                cryState === "playing"
+                  ? "bg-emerald-400 text-slate-950 border-emerald-300 ring-2 ring-emerald-400/50 animate-pulse"
+                  : cryState === "unavailable"
+                  ? "bg-red-900/50 text-red-200 border-red-400/40"
+                  : "bg-black/40 text-gray-300 border-white/15 hover:border-white/40 hover:text-white"
+              )}
             >
-              🔊
-            </span>
+              {cryState === "playing" ? "🎶" : "🔊"}
+            </button>
           </div>
 
+          {/* Weather Boost Popover */}
+          {weatherOpen && (
+            <div className="absolute left-14 top-4 z-30 w-56 rounded-xl bg-slate-900/95 border border-yellow-400/35 p-2.5 text-[11px] shadow-2xl space-y-1.5 backdrop-blur-md">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-yellow-300">Weather Boost (+20%)</span>
+                <button
+                  type="button"
+                  onClick={() => setWeatherOpen(false)}
+                  aria-label="Close weather boost panel"
+                  className="text-gray-400 hover:text-white px-1 cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+              <p className="text-[10px] text-gray-400 leading-snug">
+                Boosts wild/raid catches to Lv.25 and adds +20% attack damage.
+              </p>
+              <div className="space-y-1">
+                {boostingWeathers.map((w) => (
+                  <div
+                    key={w.key}
+                    className="flex items-center justify-between gap-1.5 rounded-lg bg-white/5 px-2 py-1"
+                  >
+                    <span className="text-white font-medium">
+                      {w.icon} {w.label}
+                    </span>
+                    <div className="flex gap-1">
+                      {w.matchedTypes.map((t) => (
+                        <TypeBadge key={t} type={t} size="xs" variant="pill" />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Right Controls */}
-          <div className="absolute right-4 top-4 flex flex-col gap-2 z-10">
+          <div className="absolute right-4 top-4 flex flex-col gap-2 z-20">
             <button
               type="button"
               onClick={() => {
@@ -197,6 +381,8 @@ export function PokemonShowcase({
                 setIsShiny(!isShiny);
               }}
               title={isShiny ? "View Normal Artwork" : "View Shiny Artwork"}
+              aria-label={isShiny ? "View normal artwork" : "View shiny artwork"}
+              aria-pressed={isShiny}
               className={cn(
                 "w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all shadow cursor-pointer",
                 isShiny
@@ -206,13 +392,42 @@ export function PokemonShowcase({
             >
               ✨
             </button>
-            <span
-              title="Poké Ball Registered"
-              className="w-8 h-8 rounded-full bg-black/40 border border-white/10 flex items-center justify-center text-xs text-red-400 shadow cursor-default"
+            <button
+              type="button"
+              onClick={handleToggleCaught}
+              title={isCaught ? "Caught! Click to remove from checklist" : "Mark Caught in Checklist"}
+              aria-label={isCaught ? `Remove ${pokemon.name} from caught checklist` : `Mark ${pokemon.name} as caught`}
+              aria-pressed={isCaught}
+              className={cn(
+                "w-8 h-8 rounded-full border flex items-center justify-center text-xs transition-all shadow cursor-pointer",
+                isCaught
+                  ? "bg-red-500/90 text-white border-red-300 ring-2 ring-red-400/50 scale-105"
+                  : "bg-black/40 text-gray-300 border-white/15 hover:border-red-400/50 hover:text-white"
+              )}
             >
-              ⚪
-            </span>
+              {isCaught ? (
+                <svg viewBox="0 0 24 24" className="w-4 h-4" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="#ffffff" stroke="#1e293b" strokeWidth="2" />
+                  <path d="M2 12a10 10 0 0 1 20 0z" fill="#ef4444" stroke="#1e293b" strokeWidth="1.5" />
+                  <line x1="2" y1="12" x2="22" y2="12" stroke="#1e293b" strokeWidth="2" />
+                  <circle cx="12" cy="12" r="3" fill="#ffffff" stroke="#1e293b" strokeWidth="2" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" className="w-4 h-4 opacity-80" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="2" />
+                  <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="currentColor" strokeWidth="2" />
+                  <circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" strokeWidth="2" />
+                </svg>
+              )}
+            </button>
           </div>
+
+          {/* Feedback Toast */}
+          {toastMsg && (
+            <div className="absolute bottom-14 left-1/2 -translate-x-1/2 z-30 rounded-full bg-slate-900/95 border border-white/20 px-3 py-1 text-[11px] font-medium text-white shadow-xl whitespace-nowrap">
+              {toastMsg}
+            </div>
+          )}
 
           {/* Central Sprite */}
           <div className="relative w-64 h-64 my-2">
