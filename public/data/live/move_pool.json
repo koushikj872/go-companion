@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T15:33:21.580Z",
-  "gameInfoGeneratedAt": "2026-12-30T13:03:45.252Z",
+  "generatedAt": "2026-12-31T23:17:29.961Z",
+  "gameInfoGeneratedAt": "2026-12-31T23:17:21.892Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
     "leekDuck": "https://leekduck.com/events/"
@@ -32,24 +32,6 @@
       ],
       "hasPlusMove": true,
       "plusMoveName": "Weather Ball +"
-    },
-    {
-      "megaName": "Mega Glalie",
-      "priority": 150,
-      "isSuperMega": false,
-      "eventName": "Mega Glalie in Mega Raids",
-      "eventId": "mega-glalie-in-mega-raids-december-2026",
-      "eventUrl": "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026/",
-      "start": "2026-12-23T06:00:00.000",
-      "end": "2026-12-29T22:00:00.000",
-      "source": "LeekDuck Event",
-      "pokedexNumber": 362,
-      "pokemonId": "glalie-mega",
-      "types": [
-        "ice"
-      ],
-      "hasPlusMove": true,
-      "plusMoveName": "Ice Beam +"
     },
     {
       "megaName": "Mega Falinks",
@@ -158,7 +140,7 @@
       "eventUrl": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
       "start": "2027-01-09T14:00:00.000",
       "end": "2027-01-09T17:00:00.000",
-      "fetchedAt": "2026-12-31T15:33:18.944Z"
+      "fetchedAt": "2026-12-31T23:17:29.784Z"
     },
     "january-communitydayclassic2027": {
       "featuredAttacks": [
@@ -246,7 +228,7 @@
       "eventUrl": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
       "start": "2026-12-30T06:00:00.000",
       "end": "2027-01-05T22:00:00.000",
-      "fetchedAt": "2026-12-31T15:33:17.730Z"
+      "fetchedAt": "2026-12-31T23:17:29.735Z"
     },
     "raidhour20270106": {
       "featuredAttacks": [],
@@ -259,7 +241,7 @@
       "eventUrl": "https://leekduck.com/events/raidhour20270106/",
       "start": "2027-01-06T18:00:00.000",
       "end": "2027-01-06T19:00:00.000",
-      "fetchedAt": "2026-12-31T15:33:18.951Z"
+      "fetchedAt": "2026-12-31T23:17:29.740Z"
     },
     "raidhour20270113": {
       "featuredAttacks": [],
@@ -272,7 +254,7 @@
       "eventUrl": "https://leekduck.com/events/raidhour20270113/",
       "start": "2027-01-13T18:00:00.000",
       "end": "2027-01-13T19:00:00.000",
-      "fetchedAt": "2026-12-31T15:33:19.502Z"
+      "fetchedAt": "2026-12-31T23:17:29.825Z"
     },
     "mega-latios-in-mega-raids-january-2027": {
       "featuredAttacks": [],
@@ -285,7 +267,7 @@
       "eventUrl": "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/",
       "start": "2027-01-06T06:00:00.000",
       "end": "2027-01-12T22:00:00.000",
-      "fetchedAt": "2026-12-31T15:33:19.236Z"
+      "fetchedAt": "2026-12-31T23:17:29.790Z"
     },
     "mega-latias-in-mega-raids-january-2027": {
       "featuredAttacks": [],
@@ -298,7 +280,7 @@
       "eventUrl": "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/",
       "start": "2027-01-13T06:00:00.000",
       "end": "2027-01-19T22:00:00.000",
-      "fetchedAt": "2026-12-31T15:33:21.498Z"
+      "fetchedAt": "2026-12-31T23:17:29.844Z"
     }
   },
   "entries": [
@@ -15191,6 +15173,276 @@
           ],
           "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/758.png",
           "releaseStatus": "released",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "normal"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_bug",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "bug"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_dark",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "dark"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_dragon",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "dragon"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_electric",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "electric"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_fairy",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "fairy"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_fighting",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "fighting"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_fire",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "fire"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_flying",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "flying"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_ghost",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "ghost"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_grass",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "grass"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_ground",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "ground"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_ice",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "ice"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_poison",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "poison"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_psychic",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "psychic"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_rock",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "rock"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_steel",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "steel"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "silvally-silvally_water",
+          "pokedexNumber": 773,
+          "name": "Silvally",
+          "types": [
+            "water"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/773.png",
+          "releaseStatus": "unreleased",
           "isMega": false,
           "source": "Game Master",
           "status": "added",
