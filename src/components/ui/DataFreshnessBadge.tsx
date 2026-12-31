@@ -55,6 +55,7 @@ export function DataFreshnessBadge({
   maxAgeHours = 36,
   className,
 }: DataFreshnessBadgeProps) {
+  const [mounted, setMounted] = useState(false);
   const [entry, setEntry] = useState<SourceFreshnessEntry | null>(
     propUpdatedAt !== undefined
       ? {
@@ -65,6 +66,10 @@ export function DataFreshnessBadge({
         }
       : null
   );
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!feedKey) return;
@@ -110,7 +115,10 @@ export function DataFreshnessBadge({
 
   if (!effective) return null;
 
-  const parsed = formatAgeAndDate(effective.updatedAt);
+  // Defer Date.now() relative time and locale formatting until client mount
+  // so SSR HTML and initial client hydration always match (prevents React #418).
+  const parsed = mounted ? formatAgeAndDate(effective.updatedAt) : null;
+  const staticDate = effective.updatedAt ? String(effective.updatedAt).slice(0, 10) : "Unknown";
   const isAged = parsed ? parsed.ageHours > maxAgeHours : false;
   const isFallback = effective.status === "stale_fallback";
   const showWarning = isFallback || isAged;
@@ -134,7 +142,7 @@ export function DataFreshnessBadge({
       <span className="font-medium">
         {label}:{" "}
         <strong className="font-mono text-white">
-          {parsed ? parsed.text : "Unknown"}
+          {parsed ? parsed.text : staticDate}
         </strong>
       </span>
       {effective.source && (

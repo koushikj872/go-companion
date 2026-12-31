@@ -15,7 +15,44 @@ const POKEAPI_SPRITE_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/m
 const POKEAPI_SPRITE_SHINY = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny";
 const POKEAPI_ICON_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon";
 const POKEAPI_CRY_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest";
+const POGO_CRY_ADDR_BASE =
+  "https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Sounds/Pokemon%20Cries/Addressable%20Assets";
+const POGO_CRY_LEGACY_BASE =
+  "https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Sounds/Pokemon%20Cries";
 const CHECKLIST_KEY = "go-companion-checklists-v1";
+
+function getCryCandidates(pokemon: Pokemon): string[] {
+  const dex = pokemon.pokedexNumber;
+  const candidates: string[] = [];
+  const formUpper = String(pokemon.form || "").toUpperCase();
+
+  // Form-specific authentic Pokémon GO cries (e.g., pm6.fMEGA_X.cry.wav, pm905.fTHERIAN.cry.wav)
+  if (pokemon.isMega) {
+    if (formUpper.includes("MEGA_X")) candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fMEGA_X.cry.wav`);
+    else if (formUpper.includes("MEGA_Y")) candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fMEGA_Y.cry.wav`);
+    else if (formUpper.includes("PRIMAL")) candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fPRIMAL.cry.wav`);
+    else candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fMEGA.cry.wav`);
+  } else if (formUpper.includes("THERIAN")) {
+    candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fTHERIAN.cry.wav`);
+  } else if (formUpper.includes("ORIGIN")) {
+    candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fORIGIN.cry.wav`);
+  } else if (formUpper.includes("ALOLA")) {
+    candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fALOLA.cry.wav`);
+  } else if (formUpper.includes("GALAR")) {
+    candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fGALARIAN.cry.wav`);
+  } else if (formUpper.includes("HISUI")) {
+    candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.fHISUIAN.cry.wav`);
+  }
+
+  // Authentic Pokémon GO base cry (e.g., pm25.cry.wav = "Pikachu!")
+  candidates.push(`${POGO_CRY_ADDR_BASE}/pm${dex}.cry.wav`);
+  // Legacy PokeMiners pvXXX.wav fallback
+  candidates.push(`${POGO_CRY_LEGACY_BASE}/pv${String(dex).padStart(3, "0")}.wav`);
+  // Final fallback: PokeAPI main-series OGG cry
+  candidates.push(`${POKEAPI_CRY_BASE}/${dex}.ogg`);
+
+  return Array.from(new Set(candidates));
+}
 
 const WEATHER_META: Record<WeatherCondition, { icon: string; label: string }> = {
   clear: { icon: "☀️", label: "Sunny / Clear" },
@@ -60,6 +97,7 @@ export function PokemonShowcase({
   const [isCaught, setIsCaught] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const cryRunRef = useRef(0);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const boostingWeathers = useMemo(() => {
@@ -141,25 +179,40 @@ export function PokemonShowcase({
   };
 
   const handlePlayCry = async () => {
-    try {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-      }
-      const audio = new Audio(`${POKEAPI_CRY_BASE}/${pokemon.pokedexNumber}.ogg`);
-      audioRef.current = audio;
-      setCryState("playing");
-      audio.onended = () => setCryState("idle");
-      audio.onerror = () => {
-        setCryState("unavailable");
-        showToast(`Cry audio unavailable for #${pokemon.pokedexNumber}`);
-        setTimeout(() => setCryState("idle"), 1500);
-      };
-      await audio.play();
-    } catch {
+    const runId = ++cryRunRef.current;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    const candidates = getCryCandidates(pokemon);
+    setCryState("playing");
+
+    for (const url of candidates) {
+      if (cryRunRef.current !== runId) return;
+      const started = await new Promise<boolean>((resolve) => {
+        const audio = new Audio(url);
+        audioRef.current = audio;
+        let settled = false;
+        const done = (ok: boolean) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
+        audio.onended = () => {
+          if (cryRunRef.current === runId) setCryState("idle");
+        };
+        audio.onerror = () => done(false);
+        audio.play().then(() => done(true)).catch(() => done(false));
+      });
+      if (started) return;
+    }
+
+    if (cryRunRef.current === runId) {
       setCryState("unavailable");
       showToast(`Cry audio unavailable for ${pokemon.name}`);
-      setTimeout(() => setCryState("idle"), 1500);
+      setTimeout(() => {
+        if (cryRunRef.current === runId) setCryState("idle");
+      }, 1500);
     }
   };
 
