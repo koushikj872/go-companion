@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { fetchLiveEvents, LiveEvent } from "@/lib/data/live";
-import { cn } from "@/lib/utils";
+import { cn, safeExternalUrl } from "@/lib/utils";
 
 function formatEventDateRange(startMs: number | null, endMs: number | null, isLocalTime: boolean): string {
   if (!startMs) return "Schedule TBA";
@@ -324,7 +324,7 @@ function EventCard({ event, isActive = false }: { event: LiveEvent; isActive?: b
 
       <div className="px-4 py-3 border-t border-white/10 flex items-center justify-between text-xs">
         <a
-          href={event.articleUrl}
+          href={safeExternalUrl(event.articleUrl) || "https://leekduck.com/events/"}
           target="_blank"
           rel="noopener noreferrer"
           className="font-semibold text-yellow-400 hover:underline"

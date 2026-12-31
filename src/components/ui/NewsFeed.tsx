@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { fetchLiveEvents, LiveEvent } from "@/lib/data/live";
-import { cn } from "@/lib/utils";
+import { cn, safeExternalUrl } from "@/lib/utils";
 
 const NEWS_PRIORITY_CATEGORIES = new Set([
   "Season",
@@ -222,7 +222,7 @@ export function NewsFeed() {
 
                 <div className="pt-2 border-t border-white/10 flex justify-end">
                   <a
-                    href={item.articleUrl}
+                    href={safeExternalUrl(item.articleUrl) || "https://leekduck.com/events/"}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-semibold text-yellow-400 hover:underline"

@@ -38,8 +38,23 @@ jobs:
       - name: Fetch fresh data from upstream sources
         run: npm run data:fetch || echo "Data fetch failed, continuing with existing data"
 
-      - name: Build
+      - name: Build (GitHub Pages staging)
+        env:
+          # Production is hosted on Cloudflare Pages (https://go-companion.pages.dev).
+          # Keep GitHub Pages as noindex staging so search engines don't see duplicates.
+          NEXT_PUBLIC_SITE_ENV: staging
         run: npm run build
+
+      - name: Trigger Cloudflare Pages refresh (scheduled / manual)
+        if: github.event_name != 'push'
+        env:
+          CF_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$CF_HOOK" ]; then
+            curl -fsS -X POST "$CF_HOOK" || echo "Cloudflare deploy hook failed"
+          else
+            echo "CLOUDFLARE_DEPLOY_HOOK_URL not configured; skipping."
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

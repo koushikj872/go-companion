@@ -10,7 +10,7 @@ import {
 } from "@/lib/data/live";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { ALL_TYPES } from "@/lib/types/game";
-import { cn } from "@/lib/utils";
+import { cn, safeExternalUrl } from "@/lib/utils";
 
 type FilterTab = "all" | "plus" | "new" | "learnset" | "predicted" | "rebalance";
 
@@ -100,17 +100,20 @@ function RecipientChip({
           )}
         </div>
       </Link>
-      {recipient.sourceUrl && (
-        <a
-          href={recipient.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[10px] text-violet-300 hover:text-yellow-400 shrink-0 px-1.5 py-0.5 rounded bg-white/5"
-          title="View LeekDuck event"
-        >
-          LeekDuck ↗
-        </a>
-      )}
+      {(() => {
+        const safeUrl = safeExternalUrl(recipient.sourceUrl);
+        return safeUrl ? (
+          <a
+            href={safeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[10px] text-violet-300 hover:text-yellow-400 shrink-0 px-1.5 py-0.5 rounded bg-white/5"
+            title="View LeekDuck event"
+          >
+            LeekDuck ↗
+          </a>
+        ) : null;
+      })()}
     </div>
   );
 }
@@ -154,14 +157,19 @@ function MovePoolCard({ entry }: { entry: MovePoolEntry }) {
 
         <div className="flex items-center gap-3 text-[11px] text-gray-400 shrink-0">
           <span>{formatShortDate(entry.latestDate)}</span>
-          <a
-            href={entry.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-yellow-400 transition-colors"
-          >
-            GameInfo ↗
-          </a>
+          {(() => {
+            const safeUrl = safeExternalUrl(entry.sourceUrl);
+            return safeUrl ? (
+              <a
+                href={safeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-yellow-400 transition-colors"
+              >
+                GameInfo ↗
+              </a>
+            ) : null;
+          })()}
         </div>
       </div>
 
@@ -467,10 +475,12 @@ export function MovePoolExplorer() {
             LeekDuck Mega Radar:
           </span>
           <div className="flex flex-wrap gap-1.5 flex-1">
-            {unconfirmedMegasOnRadar.map((sig) => (
+            {unconfirmedMegasOnRadar.map((sig) => {
+              const safeEventUrl = safeExternalUrl(sig.eventUrl) || "https://leekduck.com/events/";
+              return (
               <a
                 key={sig.megaName}
-                href={sig.eventUrl}
+                href={safeEventUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded bg-slate-900/80 border border-violet-500/30 hover:border-yellow-400/50 px-2 py-0.5 text-[11px] transition-colors"
@@ -485,7 +495,8 @@ export function MovePoolExplorer() {
                   <TypeBadge key={t} type={t} size="xs" variant="pill" />
                 ))}
               </a>
-            ))}
+              );
+            })}
           </div>
           <span className="text-[10px] text-gray-400 shrink-0">
             Synced {formatShortDate(pool.gameInfoGeneratedAt)}

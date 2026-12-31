@@ -376,13 +376,13 @@ export default function HomePage() {
               This site is not affiliated with Niantic, The Pokémon Company, or Nintendo.
             </p>
             <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
-              <a href="https://github.com/PokeMiners/game_masters" target="_blank" rel="noopener" className="text-yellow-400 hover:underline">PokeMiners GameMaster</a>
+              <a href="https://github.com/PokeMiners/game_masters" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PokeMiners GameMaster</a>
               <span>•</span>
-              <a href="https://pokeapi.co" target="_blank" rel="noopener" className="text-yellow-400 hover:underline">PokeAPI</a>
+              <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PokeAPI</a>
               <span>•</span>
-              <a href="https://github.com/pvpoke" target="_blank" rel="noopener" className="text-yellow-400 hover:underline">PvPoke</a>
+              <a href="https://github.com/pvpoke" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PvPoke</a>
               <span>•</span>
-              <a href="https://pogoapi.net" target="_blank" rel="noopener" className="text-yellow-400 hover:underline">PoGoAPI</a>
+              <a href="https://pogoapi.net" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PoGoAPI</a>
             </div>
           </div>
         </section>

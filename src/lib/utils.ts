@@ -18,3 +18,16 @@ export function capitalize(str: string): string {
 export function slugify(str: string): string {
   return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
+
+/**
+ * Only allow external `https:` links (blocks `javascript:`, `data:`, `http:`, etc.).
+ */
+export function safeExternalUrl(url: string | null | undefined): string | null {
+  if (!url || typeof url !== "string") return null;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === "https:" ? parsed.toString() : null;
+  } catch {
+    return null;
+  }
+}
