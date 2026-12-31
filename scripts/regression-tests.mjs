@@ -385,4 +385,14 @@ test("Gym Defenders and Raid Tiering assign globalRank before searchQuery filter
   );
 });
 
+// 10) Cleanup preset never uses unsupported parentheses in Pokémon GO search syntax
+test("TrainerTools cleanup preset uses flat valid GO syntax (no parentheses)", () => {
+  const toolsSrc = readFileSync(join(ROOT, "src/components/ui/TrainerTools.tsx"), "utf8");
+  const cleanupMatch = toolsSrc.match(/Cleanup candidates[\s\S]*?query:\s*"([^"]+)"/);
+  assert.ok(cleanupMatch, "Missing Cleanup candidates preset");
+  const query = cleanupMatch[1];
+  assert.equal(/[()]/.test(query), false, `Cleanup query must not contain parentheses: ${query}`);
+  assert.ok(query.includes("!#"), "Cleanup query should exclude tagged Pokémon via !#");
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

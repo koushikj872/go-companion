@@ -182,12 +182,12 @@ export function MovesDatabase() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap gap-1.5">
             {[
-              { id: "standard", label: `Standard Raid (${counts.standard})` },
-              { id: "fast", label: `Fast (${counts.fast})` },
-              { id: "charged", label: `Charged (${counts.charged})` },
-              { id: "plus", label: `Plus + (${counts.plus})` },
-              { id: "max", label: `Max / G-Max (${counts.max})` },
-              { id: "all", label: `All (${counts.total})` },
+              { id: "standard", label: `Standard Raid (${loading ? "…" : counts.standard})` },
+              { id: "fast", label: `Fast (${loading ? "…" : counts.fast})` },
+              { id: "charged", label: `Charged (${loading ? "…" : counts.charged})` },
+              { id: "plus", label: `Plus + (${loading ? "…" : counts.plus})` },
+              { id: "max", label: `Max / G-Max (${loading ? "…" : counts.max})` },
+              { id: "all", label: `All (${loading ? "…" : counts.total})` },
             ].map((t) => (
               <button
                 key={t.id}
@@ -215,7 +215,7 @@ export function MovesDatabase() {
               <span>Hide unavailable / 0-learner moves</span>
             </label>
             <span className="text-gray-400 font-mono">
-              {filtered.length} matching moves
+              {loading ? "Loading…" : `${filtered.length} matching moves`}
             </span>
           </div>
         </div>

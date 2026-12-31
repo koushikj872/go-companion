@@ -378,6 +378,14 @@ export function PvpRankingsTable({
                                   {r.name}
                                 </span>
                               )}
+                              {r.name.includes("(Busted)") && r.pokedexId?.includes("disguised") && (
+                                <span
+                                  title="Pokédex only contains the Disguised form entry; this link opens Mimikyu (Disguised)."
+                                  className="px-1 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/30 text-[9px] font-medium whitespace-nowrap"
+                                >
+                                  Links to Disguised
+                                </span>
+                              )}
                               {r.isShadow && (
                                 <span className="text-[10px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 px-1.5 py-0.5 rounded">
                                   Shadow

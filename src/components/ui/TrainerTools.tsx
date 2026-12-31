@@ -23,8 +23,8 @@ const SEARCH_PRESETS = [
   {
     label: "Cleanup candidates — review before transfer",
     query:
-      "0*,1*,2*&!4*&!shiny&!shadow&!lucky&!legendary&!mythical&!ultrabeasts&!costume&!favorite&!xxl&!xxs&!(0-1attack&3-4defense&3-4hp)",
-    note: "Always review before transferring — protects PvP IVs, XXL/XXS, costumes, shiny, shadow, lucky & Legendaries.",
+      "0*,1*,2*&!4*&!shiny&!shadow&!lucky&!legendary&!mythical&!ultrabeasts&!costume&!favorite&!xxl&!xxs&!#",
+    note: "No parentheses (unsupported in Pokémon GO). `!#` excludes ALL tagged Pokémon — run the PvP Candidates search first and tag/favorite any keepers before reviewing cleanup!",
   },
   { label: "Raid Legends", query: "legendary,mythical,ultrabeasts&3*,4*", note: "High-IV Legendaries, Mythicals & Ultra Beasts." },
   { label: "Mega Ready (< Lv.3)", query: "megaevolve&!mega3&!mega4", note: "Mega-eligible Pokémon not yet at Max (Lv.3) or Super Max (Lv.4)." },
@@ -250,6 +250,20 @@ export function TrainerTools() {
               {SEARCH_PRESETS.find((pr) => pr.query === customOut)?.note ||
                 "Click a preset above or build your own filter below. Always verify Pokémon before mass-transferring."}
             </p>
+            {customOut.includes("!#") && (
+              <div className="rounded-lg bg-amber-500/10 border border-amber-400/30 p-2.5 text-[11px] text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <span>
+                  <strong>Step 1 (Protect PvP first):</strong> Pokémon GO doesn&apos;t support parentheses in search strings. Tag or favorite your keepers from <code className="font-mono text-amber-300">0-1attack&amp;3-4defense&amp;3-4hp</code> first — <code className="font-mono text-amber-300">!#</code> then hides all tagged Pokémon.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => copyString("0-1attack&3-4defense&3-4hp")}
+                  className="btn-secondary text-[11px] py-1 px-2.5 shrink-0 cursor-pointer"
+                >
+                  {copiedText === "0-1attack&3-4defense&3-4hp" ? "✓ Copied!" : "Copy Step 1"}
+                </button>
+              </div>
+            )}
           </section>
 
           {/* Custom Builder */}

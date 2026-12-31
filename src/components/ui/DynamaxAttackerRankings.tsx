@@ -137,7 +137,7 @@ export function DynamaxAttackerRankings({
               Filter by Max Move Type:
             </span>
             <span className="text-xs font-mono text-gray-400">
-              {ranked.length} Max Battle Pokémon
+              {loading && !pokemonList ? "Loading…" : `${ranked.length} Max Battle Pokémon`}
             </span>
           </div>
 

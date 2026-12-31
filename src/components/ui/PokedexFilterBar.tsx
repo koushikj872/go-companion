@@ -113,17 +113,17 @@ export function PokedexFilterBar({
           </select>
         </div>
 
-        <div className="flex items-end gap-2">
-          <button type="button" onClick={onReset} className="btn-primary w-full sm:w-auto cursor-pointer">
-            Filter
-          </button>
+        <div className="flex items-end justify-between gap-2">
+          <span className="text-xs text-gray-400 pb-2.5">
+            Filters apply instantly
+          </span>
           {hasFilters && (
             <button
               type="button"
               onClick={onReset}
-              className="btn-secondary text-xs px-3 py-2.5 text-center cursor-pointer"
+              className="btn-secondary text-xs px-3 py-2.5 text-center cursor-pointer shrink-0"
             >
-              Reset
+              Reset Filters
             </button>
           )}
         </div>
