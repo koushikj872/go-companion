@@ -10,6 +10,7 @@ import {
 } from "@/lib/data/live";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { ALL_TYPES } from "@/lib/types/game";
+import { useGameData } from "@/lib/data/use-game-data";
 import { cn, safeExternalUrl } from "@/lib/utils";
 
 type FilterTab = "all" | "plus" | "new" | "learnset" | "predicted" | "rebalance";
@@ -373,6 +374,7 @@ function MovePoolCard({ entry, isNewSinceVisit }: { entry: MovePoolEntry; isNewS
 const LAST_SEEN_KEY = "go-companion-movepool-seen-v1";
 
 export function MovePoolExplorer() {
+  const { moves: existingMoves } = useGameData();
   const [pool, setPool] = useState<LiveMovePool | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -483,11 +485,12 @@ export function MovePoolExplorer() {
     (s) => !s.hasPlusMove
   );
 
-  // Extract LeekDuck-announced featured moves NOT already in GameInfo-tracked entries
-  // (keeps repeat Community Day moves like Frenzy Plant out while surfacing brand-new attacks).
-  const trackedMoveNames = new Set(
-    pool.entries.map((e) => e.moveName.toLowerCase().replace(/\s*\+\s*$/, "").trim())
-  );
+  // Extract LeekDuck-announced featured moves NOT already in GameInfo-tracked entries OR
+  // already released in moves.json (keeps repeat Community Day moves like Frenzy Plant out).
+  const trackedMoveNames = new Set([
+    ...pool.entries.map((e) => e.moveName.toLowerCase().replace(/\s*\+\s*$/, "").trim()),
+    ...(existingMoves ?? []).map((m) => m.name.toLowerCase().replace(/\s*\+\s*$/, "").trim()),
+  ]);
   const upcomingEventMoves = Object.values(pool.leekDuckEventCache || {})
     .flatMap((ev) =>
       (ev.featuredAttacks || [])
