@@ -75,6 +75,11 @@ function RecipientChip({
                 Mega
               </span>
             )}
+            {recipient.releaseStatus === "unreleased" && (
+              <span className="px-1 py-0.5 rounded text-[9px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/40">
+                Unreleased
+              </span>
+            )}
             {isRemoved && (
               <span className="px-1 py-0.5 rounded text-[9px] font-semibold bg-red-500/20 text-red-300 border border-red-500/30">
                 Removed
@@ -118,12 +123,20 @@ function RecipientChip({
   );
 }
 
-function MovePoolCard({ entry }: { entry: MovePoolEntry }) {
+function MovePoolCard({ entry, isNewSinceVisit }: { entry: MovePoolEntry; isNewSinceVisit?: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const hasMultipleTypes = Boolean(entry.variantTypes && entry.variantTypes.length > 1);
+  const statDeltas = (entry.changes || [])
+    .filter((c) => c.summary && c.summary.includes("→"))
+    .slice(0, 2);
 
   return (
-    <article className="card p-3.5 border-white/10 hover:border-white/20 transition-colors flex flex-col gap-2.5">
+    <article
+      className={cn(
+        "card p-3.5 transition-colors flex flex-col gap-2.5",
+        isNewSinceVisit ? "border-yellow-400/50 bg-yellow-950/10" : "border-white/10 hover:border-white/20"
+      )}
+    >
       {/* Header row */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
@@ -151,6 +164,11 @@ function MovePoolCard({ entry }: { entry: MovePoolEntry }) {
           {entry.hasStatChanges && !entry.isNewMove && (
             <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30">
               Rebalanced
+            </span>
+          )}
+          {isNewSinceVisit && (
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-yellow-400/20 text-yellow-300 border border-yellow-400/50">
+              Updated
             </span>
           )}
         </div>
@@ -256,6 +274,21 @@ function MovePoolCard({ entry }: { entry: MovePoolEntry }) {
         </div>
       </div>
 
+      {/* Inline Before → After Rebalance Diff Pills */}
+      {statDeltas.length > 0 && (
+        <div className="flex flex-wrap gap-1.5">
+          {statDeltas.map((d, i) => (
+            <span
+              key={`${d.date}-${i}`}
+              className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] bg-amber-500/15 border border-amber-400/30 text-amber-200 font-mono"
+            >
+              <span className="text-amber-400 font-sans font-semibold">{d.category}:</span>
+              <span>{d.summary}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
       {/* Confirmed Recipients */}
       {entry.confirmedRecipients.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1.5">
@@ -337,6 +370,8 @@ function MovePoolCard({ entry }: { entry: MovePoolEntry }) {
   );
 }
 
+const LAST_SEEN_KEY = "go-companion-movepool-seen-v1";
+
 export function MovePoolExplorer() {
   const [pool, setPool] = useState<LiveMovePool | null>(null);
   const [loading, setLoading] = useState(true);
@@ -344,8 +379,14 @@ export function MovePoolExplorer() {
   const [tab, setTab] = useState<FilterTab>("all");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
+  const [lastSeen, setLastSeen] = useState<string | null>(null);
 
   useEffect(() => {
+    try {
+      setLastSeen(window.localStorage.getItem(LAST_SEEN_KEY));
+    } catch {
+      // Ignore storage errors
+    }
     let cancelled = false;
     fetchLiveMovePool()
       .then((data) => {
@@ -442,8 +483,67 @@ export function MovePoolExplorer() {
     (s) => !s.hasPlusMove
   );
 
+  // Extract LeekDuck-announced featured moves NOT already in GameInfo-tracked entries
+  // (keeps repeat Community Day moves like Frenzy Plant out while surfacing brand-new attacks).
+  const trackedMoveNames = new Set(
+    pool.entries.map((e) => e.moveName.toLowerCase().replace(/\s*\+\s*$/, "").trim())
+  );
+  const upcomingEventMoves = Object.values(pool.leekDuckEventCache || {})
+    .flatMap((ev) =>
+      (ev.featuredAttacks || [])
+        .filter((atk) => atk.moveName && !trackedMoveNames.has(atk.moveName.toLowerCase().trim()))
+        .map((atk) => ({
+          ...atk,
+          eventName: ev.eventName || "Upcoming Event",
+          eventUrl: ev.eventUrl || "https://leekduck.com/events/",
+          start: ev.start || null,
+        }))
+    )
+    .filter((item, idx, arr) => arr.findIndex((x) => x.moveName.toLowerCase() === item.moveName.toLowerCase()) === idx);
+
+  const lastSeenDate = lastSeen ? lastSeen.slice(0, 10) : null;
+  const newSinceCount = lastSeenDate
+    ? pool.entries.filter((e) => (e.latestDate || "") > lastSeenDate).length
+    : 0;
+
+  const markAllSeen = () => {
+    const nowIso = new Date().toISOString();
+    setLastSeen(nowIso);
+    try {
+      window.localStorage.setItem(LAST_SEEN_KEY, nowIso);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
   return (
     <div className="space-y-3.5">
+      {/* "What Changed Since Last Visit" Banner */}
+      {newSinceCount > 0 ? (
+        <div className="card px-3.5 py-2 border-yellow-400/40 bg-yellow-950/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="text-yellow-200 font-semibold">
+            ✨ {newSinceCount} move{newSinceCount === 1 ? "" : "s"} updated since your last visit ({formatShortDate(lastSeen)})
+          </span>
+          <button
+            type="button"
+            onClick={markAllSeen}
+            className="px-2.5 py-1 rounded bg-yellow-400/20 hover:bg-yellow-400/30 border border-yellow-400/40 text-yellow-200 font-semibold cursor-pointer"
+          >
+            Mark seen
+          </button>
+        </div>
+      ) : !lastSeen ? (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={markAllSeen}
+            className="text-[11px] text-gray-400 hover:text-yellow-400 cursor-pointer"
+          >
+            Save visit checkpoint to highlight future move updates
+          </button>
+        </div>
+      ) : null}
+
       {/* Compact Summary Bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
         <div className="card px-3 py-2 flex items-center justify-between">
@@ -467,6 +567,47 @@ export function MovePoolExplorer() {
           </span>
         </div>
       </div>
+
+      {/* Separate Upcoming New Event Moves Strip (LeekDuck-only, not yet on GameInfo) */}
+      {upcomingEventMoves.length > 0 && (
+        <section className="card px-3.5 py-2.5 border-amber-500/35 bg-amber-950/15 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold text-amber-200 uppercase tracking-wider">
+              Upcoming New Event Moves (Not Yet on GameInfo)
+            </span>
+            <span className="text-[10px] text-amber-200/70">Via LeekDuck announcements</span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {upcomingEventMoves.map((mv) => {
+              const safeUrl = safeExternalUrl(mv.eventUrl) || "https://leekduck.com/events/";
+              return (
+                <a
+                  key={mv.moveName}
+                  href={safeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg bg-slate-900/80 border border-amber-500/25 hover:border-yellow-400/50 px-3 py-2 space-y-0.5 transition-colors"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-white">{mv.moveName}</span>
+                    {mv.element && <TypeBadge type={mv.element} size="xs" variant="solid" />}
+                  </div>
+                  <div className="text-[11px] text-gray-300">
+                    {mv.recipientName ? `Featured for ${mv.recipientName} · ` : ""}
+                    {mv.eventName}
+                  </div>
+                  <div className="text-[10px] font-mono text-amber-300/90">
+                    {mv.pvePower ? `PvE ${mv.pvePower}` : ""}
+                    {mv.pvePower && mv.pvpPower ? " · " : ""}
+                    {mv.pvpPower ? `PvP ${mv.pvpPower}` : ""}
+                    {mv.start ? ` · ${formatShortDate(mv.start)}` : ""}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Compact LeekDuck Mega Radar */}
       {unconfirmedMegasOnRadar.length > 0 && (
@@ -562,7 +703,11 @@ export function MovePoolExplorer() {
       ) : (
         <div className="grid grid-cols-1 gap-3">
           {filteredEntries.map((entry) => (
-            <MovePoolCard key={entry.id} entry={entry} />
+            <MovePoolCard
+              key={entry.id}
+              entry={entry}
+              isNewSinceVisit={Boolean(lastSeenDate && (entry.latestDate || "") > lastSeenDate)}
+            />
           ))}
         </div>
       )}

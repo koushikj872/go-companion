@@ -31,7 +31,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/pokedex/`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/moves/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/move-pool/`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
+    { url: `${SITE_URL}/compare/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${SITE_URL}/tools/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
     { url: `${SITE_URL}/events/`, lastModified: new Date(), changeFrequency: "hourly", priority: 0.9 },
     { url: `${SITE_URL}/news/`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
     { url: `${SITE_URL}/raid-bosses/`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },

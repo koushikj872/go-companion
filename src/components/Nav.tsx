@@ -8,18 +8,18 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { href: "/", label: "Home" },
   { href: "/pokedex", label: "Pokédex" },
+  { href: "/moves", label: "Moves" },
   { href: "/move-pool", label: "Move Pool" },
   { href: "/events", label: "Events" },
-  { href: "/raid-bosses", label: "Raid Bosses" },
+  { href: "/raid-bosses", label: "Raids" },
   { href: "/raid-counters", label: "Counters" },
   { href: "/rocket", label: "Rocket" },
-  { href: "/eggs", label: "Eggs" },
-  { href: "/news", label: "News" },
   { href: "/db/pvp", label: "PvP" },
-  { href: "/db/best/raid-attackers", label: "Raid Attackers" },
-  { href: "/db/best/dynamax-attackers-per-type", label: "Max Battles" },
-  { href: "/type-chart", label: "Type Chart" },
-  { href: "/iv-calculator", label: "IV Calc" },
+  { href: "/db/best/dynamax-attackers-per-type", label: "Max" },
+  { href: "/compare", label: "Compare" },
+  { href: "/type-chart", label: "Types" },
+  { href: "/iv-calculator", label: "IVs" },
+  { href: "/tools", label: "Tools" },
 ];
 
 export function Nav() {

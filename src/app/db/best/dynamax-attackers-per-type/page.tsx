@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { DynamaxAttackerRankings } from "@/components/ui/DynamaxAttackerRankings";
+import { LiveMaxBattles } from "@/components/ui/LiveMaxBattles";
 
 export const metadata: Metadata = {
   title: "Best Dynamax & Gigantamax Attackers | Pokémon GO",
@@ -31,6 +32,8 @@ export default function DynamaxAttackersPage() {
           </div>
         </div>
       </section>
+
+      <LiveMaxBattles />
 
       <DynamaxAttackerRankings />
     </div>

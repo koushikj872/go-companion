@@ -109,6 +109,11 @@ function PokemonSearch({ onSelect, selected }: { onSelect: (p: Pokemon) => void;
 
 export default function IVCalculatorPage() {
   const [selectedPokemon, setSelectedPokemon] = useState<Pokemon | null>(null);
+  const [mode, setMode] = useState<"exact" | "cp">("exact");
+  const [exactAtk, setExactAtk] = useState(0);
+  const [exactDef, setExactDef] = useState(15);
+  const [exactSta, setExactSta] = useState(15);
+  const [maxLevel, setMaxLevel] = useState<50 | 51>(50);
   const [cp, setCp] = useState("");
   const [hp, setHp] = useState("");
   const [dust, setDust] = useState("");
@@ -169,13 +174,84 @@ export default function IVCalculatorPage() {
 
   return (
     <div className="container-main py-8">
-      <header className="mb-8"><h1 className="section-title">IV Calculator</h1><p className="text-gray-400 mt-2">Enter your Pokémon's CP, HP, and Stardust cost to calculate exact IVs.</p></header>
-      <div className="grid lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-1 space-y-6">
-          <section className="card"><h2 className="text-lg font-semibold mb-4">Select Pokémon</h2><PokemonSearch onSelect={handlePokemonSelect} selected={selectedPokemon} /></section>
-          {selectedPokemon && (
-            <section className="card">
-              <h2 className="text-lg font-semibold mb-4">Enter Details</h2>
+      <header className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h1 className="section-title">IV Calculator &amp; PvP Rank Checker</h1>
+          <p className="text-gray-400 mt-1 text-sm">
+            Check exact PvP Rank (#1–#4096) for Little, Great, Ultra &amp; Master League — or reverse-calculate IVs from CP, HP &amp; Stardust.
+          </p>
+        </div>
+        <div className="flex gap-2 text-xs shrink-0">
+          <button
+            type="button"
+            onClick={() => setMode("exact")}
+            className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
+              mode === "exact"
+                ? "bg-yellow-400 text-slate-950 border-yellow-400"
+                : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+            }`}
+          >
+            PvP Rank (#1–#4096)
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("cp")}
+            className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer ${
+              mode === "cp"
+                ? "bg-yellow-400 text-slate-950 border-yellow-400"
+                : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+            }`}
+          >
+            From CP / HP / Dust
+          </button>
+        </div>
+      </header>
+      <div className="grid lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-1 space-y-4">
+          <section className="card p-4"><h2 className="text-base font-semibold mb-3">Select Pokémon</h2><PokemonSearch onSelect={handlePokemonSelect} selected={selectedPokemon} /></section>
+          {selectedPokemon && mode === "exact" && (
+            <section className="card p-4 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="text-base font-semibold">Enter Exact IVs (0–15)</h2>
+                <select
+                  aria-label="Max level cap"
+                  value={maxLevel}
+                  onChange={(e) => setMaxLevel(Number(e.target.value) as 50 | 51)}
+                  className="bg-slate-900 border border-white/15 rounded px-2 py-1 text-xs text-white cursor-pointer"
+                >
+                  <option value={50}>Max Lv.50</option>
+                  <option value={51}>Max Lv.51 (BB)</option>
+                </select>
+              </div>
+              {([
+                { label: "Attack IV", val: exactAtk, set: setExactAtk, color: "accent-rose-400" },
+                { label: "Defense IV", val: exactDef, set: setExactDef, color: "accent-sky-400" },
+                { label: "Stamina IV", val: exactSta, set: setExactSta, color: "accent-emerald-400" },
+              ] as const).map((item) => (
+                <div key={item.label} className="space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="text-gray-300 font-medium">{item.label}</span>
+                    <span className="font-mono font-bold text-white">{item.val} / 15</span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={15}
+                    value={item.val}
+                    onChange={(e) => item.set(Number(e.target.value))}
+                    className={`w-full cursor-pointer ${item.color}`}
+                  />
+                </div>
+              ))}
+              <div className="pt-2 border-t border-white/10 text-xs text-gray-400 flex justify-between font-mono">
+                <span>Total: {exactAtk + exactDef + exactSta}/45</span>
+                <span>{(((exactAtk + exactDef + exactSta) / 45) * 100).toFixed(1)}% IV</span>
+              </div>
+            </section>
+          )}
+          {selectedPokemon && mode === "cp" && (
+            <section className="card p-4">
+              <h2 className="text-base font-semibold mb-4">Enter Details</h2>
               <div className="grid grid-cols-2 gap-4 mb-4">
                 <div><label className="block text-sm font-medium text-gray-300 mb-1">CP</label><input type="number" min="10" value={cp} onChange={e => setCp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
                 <div><label className="block text-sm font-medium text-gray-300 mb-1">HP</label><input type="number" min="10" value={hp} onChange={e => setHp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
@@ -187,33 +263,51 @@ export default function IVCalculatorPage() {
           )}
         </div>
         <div className="lg:col-span-2">
-          {error && <div className="card bg-red-500/10 border-red-500/30 mb-6"><p className="text-red-400">{error}</p></div>}
-          {selectedPokemon && results.length > 0 && (
+          {mode === "exact" && selectedPokemon && (
+            <section className="card p-4 space-y-4">
+              <div>
+                <h2 className="text-lg font-semibold">
+                  PvP Stat Product Ranks ({exactAtk}/{exactDef}/{exactSta}, Max Lv.{maxLevel})
+                </h2>
+                <p className="text-xs text-gray-400 mt-0.5">
+                  Ranked across all 4,096 IV combinations (0/0/0 – 15/15/15) by Attack × Defense × HP stat product.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <PvPRankCard league="Little Cup (500)" cap={500} maxLevel={maxLevel} results={[{ attack: exactAtk, defense: exactDef, stamina: exactSta, level: 1, perfection: ((exactAtk + exactDef + exactSta) / 45) * 100, cp: 10, hp: 10 }]} pokemon={selectedPokemon} />
+                <PvPRankCard league="Great League (1500)" cap={1500} maxLevel={maxLevel} results={[{ attack: exactAtk, defense: exactDef, stamina: exactSta, level: 1, perfection: ((exactAtk + exactDef + exactSta) / 45) * 100, cp: 10, hp: 10 }]} pokemon={selectedPokemon} />
+                <PvPRankCard league="Ultra League (2500)" cap={2500} maxLevel={maxLevel} results={[{ attack: exactAtk, defense: exactDef, stamina: exactSta, level: 1, perfection: ((exactAtk + exactDef + exactSta) / 45) * 100, cp: 10, hp: 10 }]} pokemon={selectedPokemon} />
+                <PvPRankCard league="Master League (∞)" cap={Infinity} maxLevel={maxLevel} results={[{ attack: exactAtk, defense: exactDef, stamina: exactSta, level: 1, perfection: ((exactAtk + exactDef + exactSta) / 45) * 100, cp: 10, hp: 10 }]} pokemon={selectedPokemon} />
+              </div>
+            </section>
+          )}
+          {mode === "cp" && error && <div className="card bg-red-500/10 border-red-500/30 mb-6"><p className="text-red-400">{error}</p></div>}
+          {mode === "cp" && selectedPokemon && results.length > 0 && (
             <>
               <section className="card mb-6">
                 <div className="flex items-center justify-between mb-4"><h2 className="text-lg font-semibold">Possible IV Combinations ({results.length})</h2><select value={appraise} onChange={e => setAppraise(e.target.value as keyof typeof APPRAISE_TIERS)} className="bg-white/5 border border-white/10 rounded-lg px-3 py-1 text-white text-sm focus-ring focus:border-yellow-400"><option value="3*" className="bg-slate-900 text-white">3★ (82.2–100%)</option><option value="2*" className="bg-slate-900 text-white">2★ (66.7–82.1%)</option><option value="1*" className="bg-slate-900 text-white">1★ (51.1–66.6%)</option><option value="0*" className="bg-slate-900 text-white">0★ (0–51.0%)</option></select></div>
                 <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-gray-400 border-b border-white/10"><th className="pb-2">Level</th><th className="pb-2">ATK / DEF / STA</th><th className="pb-2">Total / 45</th><th className="pb-2">Perfection</th><th className="pb-2">Appraisal</th><th className="pb-2">CP / HP</th></tr></thead><tbody>{filteredResults.length === 0 ? (<tr><td colSpan={6} className="py-8 text-center text-gray-500">No results match the selected appraisal tier.</td></tr>) : (filteredResults.slice(0, 50).map((r, i) => (<tr key={i} className="border-b border-white/5 hover:bg-white/5"><td className="py-2 font-mono">{r.level}</td><td className="py-2 font-mono font-medium">{r.attack} / {r.defense} / {r.stamina}</td><td className="py-2 font-mono">{r.attack + r.defense + r.stamina} / 45</td><td className="py-2"><div className="flex items-center gap-2"><div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden"><div className="h-full rounded-full transition-all" style={{width: `${r.perfection}%`, backgroundColor: r.perfection >= 82.2 ? "#22c55e" : r.perfection >= 66.7 ? "#facc15" : r.perfection >= 51.1 ? "#f97316" : "#ef4444"}}/></div><span className="font-mono w-12 text-right">{r.perfection}%</span></div></td><td className="py-2"><span className={`px-2 py-0.5 rounded text-xs font-medium ${r.perfection >= 82.2 ? "bg-green-500/20 text-green-400" : r.perfection >= 66.7 ? "bg-yellow-500/20 text-yellow-400" : r.perfection >= 51.1 ? "bg-orange-500/20 text-orange-400" : "bg-red-500/20 text-red-400"}`}>{getAppraiseTier(r.perfection).replace("*", "★")}</span></td><td className="py-2 font-mono">{r.cp} / {r.hp}</td></tr>)))}</tbody></table></div>{filteredResults.length > 50 && <p className="mt-4 text-sm text-gray-500 text-center">Showing first 50 of {filteredResults.length} results.</p>}</section>
-              <section className="card"><h2 className="text-lg font-semibold mb-4">PvP IV Rankings (Estimated)</h2><p className="text-gray-400 mb-4">Based on stat product optimization. Exact rankings depend on specific matchups.</p><div className="grid grid-cols-3 gap-4"><PvPRankCard league="Great League" cap={1500} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Ultra League" cap={2500} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Master League" cap={Infinity} results={filteredResults} pokemon={selectedPokemon} /></div></section>
+              <section className="card p-4"><h2 className="text-lg font-semibold mb-4">PvP IV Rankings</h2><p className="text-xs text-gray-400 mb-4">Based on stat product optimization. Exact matchup wins depend on breakpoints.</p><div className="grid grid-cols-1 sm:grid-cols-2 gap-3"><PvPRankCard league="Little Cup (500)" cap={500} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Great League (1500)" cap={1500} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Ultra League (2500)" cap={2500} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Master League (∞)" cap={Infinity} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /></div></section>
             </>
-          )}{!selectedPokemon && <div className="card text-center py-12"><p className="text-gray-400 text-lg">Select a Pokémon and enter its details to calculate IVs.</p></div>}
+          )}{!selectedPokemon && <div className="card text-center py-12"><p className="text-gray-400 text-lg">Select a Pokémon on the left to check PvP Ranks (#1–#4096) or reverse-calculate IVs.</p></div>}
         </div>
       </div>
     </div>
   );
 }
 
-function PvPRankCard({ league, cap, results, pokemon }: { league: string; cap: number; results: IVResult[]; pokemon: Pokemon }) {
-  // Compute all legal IV spreads (0-15) under cap across Levels 1.0 - 50.0 to rank Stat Product accurately
+function PvPRankCard({ league, cap, maxLevel = 50, results, pokemon }: { league: string; cap: number; maxLevel?: 50 | 51; results: IVResult[]; pokemon: Pokemon }) {
+  // Compute all legal IV spreads (0-15) under cap across Levels 1.0 - maxLevel to rank Stat Product accurately
   const spreadStatProd = (atkIV: number, defIV: number, staIV: number) => {
     const ba = pokemon.baseAttack + atkIV;
     const bd = pokemon.baseDefense + defIV;
     const bs = pokemon.baseStamina + staIV;
 
     if (!Number.isFinite(cap)) {
-      const cpm = getCPM(50);
-      const cp = getCP(pokemon.baseAttack, pokemon.baseDefense, pokemon.baseStamina, atkIV, defIV, staIV, 50);
-      const hp = getHP(pokemon.baseStamina, staIV, 50);
-      return { prod: (ba * cpm) * (bd * cpm) * hp, cp, level: 50 };
+      const cpm = getCPM(maxLevel);
+      const cp = getCP(pokemon.baseAttack, pokemon.baseDefense, pokemon.baseStamina, atkIV, defIV, staIV, maxLevel);
+      const hp = getHP(pokemon.baseStamina, staIV, maxLevel);
+      return { prod: (ba * cpm) * (bd * cpm) * hp, cp, level: maxLevel };
     }
 
     const baseFactor = (ba * Math.sqrt(bd) * Math.sqrt(bs)) / 10;
@@ -221,7 +315,7 @@ function PvPRankCard({ league, cap, results, pokemon }: { league: string; cap: n
 
     let bestLevel = 1;
     let bestCp = 10;
-    for (let lvl = 50; lvl >= 1; lvl -= 0.5) {
+    for (let lvl = maxLevel; lvl >= 1; lvl -= 0.5) {
       const cpm = getCPM(lvl);
       const cp = Math.max(10, Math.floor(baseFactor * cpm * cpm));
       if (cp <= cap) {

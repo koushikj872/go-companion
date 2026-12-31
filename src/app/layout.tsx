@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
+import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { BASE_PATH, GOOGLE_SITE_VERIFICATION, IS_STAGING, SITE_URL } from "@/lib/base-path";
 
 const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
@@ -132,6 +133,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-slate-950 text-white font-sans">
+        <ServiceWorkerRegister />
         <Nav />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-white/10 bg-slate-900/60 py-10 px-4">
@@ -150,7 +152,9 @@ export default function RootLayout({
                 <h3 className="font-semibold text-gray-200 mb-2.5">Database</h3>
                 <ul className="space-y-1.5 text-xs text-gray-400">
                   <li><Link href="/pokedex" className="hover:text-yellow-400">Pokédex</Link></li>
+                  <li><Link href="/moves" className="hover:text-yellow-400">Moves Database</Link></li>
                   <li><Link href="/move-pool" className="hover:text-yellow-400">Move Pool &amp; Plus Moves</Link></li>
+                  <li><Link href="/compare" className="hover:text-yellow-400">Pokémon Comparer</Link></li>
                   <li><Link href="/db" className="hover:text-yellow-400">Database Hub</Link></li>
                   <li><Link href="/type-chart" className="hover:text-yellow-400">Type Chart</Link></li>
                 </ul>
@@ -168,10 +172,12 @@ export default function RootLayout({
                 <h3 className="font-semibold text-gray-200 mb-2.5">Live &amp; Tools</h3>
                 <ul className="space-y-1.5 text-xs text-gray-400">
                   <li><Link href="/events" className="hover:text-yellow-400">Events</Link></li>
+                  <li><Link href="/news" className="hover:text-yellow-400">News</Link></li>
                   <li><Link href="/raid-bosses" className="hover:text-yellow-400">Raid Bosses</Link></li>
                   <li><Link href="/rocket" className="hover:text-yellow-400">Rocket Hub</Link></li>
                   <li><Link href="/eggs" className="hover:text-yellow-400">Eggs</Link></li>
-                  <li><Link href="/iv-calculator" className="hover:text-yellow-400">IV Calculator</Link></li>
+                  <li><Link href="/iv-calculator" className="hover:text-yellow-400">IV &amp; PvP Rank Calc</Link></li>
+                  <li><Link href="/tools" className="hover:text-yellow-400">Search Strings &amp; Checklists</Link></li>
                 </ul>
               </div>
             </div>

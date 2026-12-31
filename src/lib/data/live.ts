@@ -946,6 +946,24 @@ export interface LiveMovePool {
     statRebalancesCount: number;
   };
   leekDuckMegaSignals: MovePoolSignal[];
+  leekDuckEventCache?: Record<
+    string,
+    {
+      featuredAttacks?: Array<{
+        moveName: string;
+        element?: PokemonType | null;
+        recipientName?: string | null;
+        pvePower?: number | null;
+        pvpPower?: number | null;
+        effect?: string | null;
+        summary?: string | null;
+      }>;
+      eventName?: string;
+      eventUrl?: string;
+      start?: string | null;
+      end?: string | null;
+    }
+  >;
   entries: MovePoolEntry[];
 }
 

@@ -641,12 +641,12 @@ export function RocketHub() {
                     {topCounters.length === 0 ? (
                       <p className="text-xs text-gray-400">Loading counter simulation…</p>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-1.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                         {topCounters.map((row) => (
                           <Link
                             key={row.pokemon.id}
                             href={`/pokedex/${row.pokemon.id}`}
-                            className="rounded-md bg-slate-900 border border-white/10 hover:border-yellow-400/40 p-2 text-[11px] space-y-0.5 transition-colors"
+                            className="rounded-md bg-slate-900 border border-white/10 hover:border-yellow-400/40 p-2.5 text-xs space-y-0.5 transition-colors"
                           >
                             <div className="flex items-center justify-between gap-1">
                               <span className="font-bold text-white truncate">

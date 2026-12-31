@@ -23,6 +23,9 @@ const GENERATIONS = [
 const TIER_LISTS = [
   { label: "Live Raid Counters", desc: "Top Counters for Active Raid Bosses", href: "/raid-counters" },
   { label: "Team GO Rocket Hub", desc: "Giovanni, Leaders, Grunts & Radar Tracker", href: "/rocket" },
+  { label: "Moves Database", desc: "All 424 Fast, Charged, Plus & Max Moves", href: "/moves" },
+  { label: "Pokémon Comparer", desc: "Side-by-Side Stats, Moves & eDPS", href: "/compare" },
+  { label: "Search Strings & Checklists", desc: "Copy-Paste Filters & Shiny/Mega Tracker", href: "/tools" },
   { label: "Best Raid Attackers", desc: "Top DPS, TDO & Mega Tier Rankings", href: "/db/best/raid-attackers" },
   { label: "Best per Type", desc: "Top Attackers Across All 18 Types", href: "/db/best/attackers-per-type" },
   { label: "Dynamax & Gigantamax", desc: "Max Battle Attackers Tier List", href: "/db/best/dynamax-attackers-per-type" },

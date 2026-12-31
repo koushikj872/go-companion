@@ -12,5 +12,9 @@
 /data/*
   Cache-Control: public, max-age=300, stale-while-revalidate=600
 
+/sw.js
+  Cache-Control: no-cache, must-revalidate
+  Service-Worker-Allowed: /
+
 https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex

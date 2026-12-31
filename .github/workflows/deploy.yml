@@ -38,6 +38,9 @@ jobs:
       - name: Fetch fresh data from upstream sources
         run: npm run data:fetch || echo "Data fetch failed, continuing with existing data"
 
+      - name: Run scraper & data smoke tests
+        run: npm run test:scrapers
+
       - name: Build (GitHub Pages staging)
         env:
           # Production is hosted on Cloudflare Pages (https://go-companion.pages.dev).
