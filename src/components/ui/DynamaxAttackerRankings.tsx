@@ -264,22 +264,24 @@ export function DynamaxAttackerRankings({
           <tbody className="divide-y divide-white/5">
             {ranked.slice(0, 120).map((row, index) => {
               const p = row.pokemon;
+              const rank = row.globalRank;
               return (
                 <tr key={`${p.id}-${row.maxMove.id}-${index}`} className="hover:bg-white/5 transition-colors">
                   <td className="py-3.5 pr-3 font-mono">
                     <span
+                      title={`Global Rank #${rank}`}
                       className={cn(
                         "w-7 h-7 rounded-full inline-flex items-center justify-center font-bold text-xs",
-                        index === 0
+                        rank === 1
                           ? "bg-rose-500 text-white shadow-md"
-                          : index === 1
+                          : rank === 2
                           ? "bg-slate-300 text-slate-950"
-                          : index === 2
+                          : rank === 3
                           ? "bg-amber-600 text-white"
                           : "text-gray-400"
                       )}
                     >
-                      {index + 1}
+                      {rank}
                     </span>
                   </td>
 

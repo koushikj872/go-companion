@@ -171,9 +171,31 @@ export const STARDUST_COSTS: Record<number, number> = {
   49: 10000, 49.5: 10000, 50: 10000,
 };
 
+export type PowerUpVariant = "normal" | "shadow" | "purified" | "lucky" | "purified_lucky";
+
+/**
+ * Official GameMaster power-up Stardust multipliers:
+ *  - shadowStardustMultiplier: 1.2
+ *  - purifiedStardustMultiplier: 0.9
+ *  - Lucky trade discount: 0.5 (stacks with Purified: 0.9 × 0.5 = 0.45)
+ */
+export const POWER_UP_VARIANTS: Array<{ id: PowerUpVariant; label: string; multiplier: number }> = [
+  { id: "normal", label: "Normal (1.0×)", multiplier: 1.0 },
+  { id: "shadow", label: "Shadow (1.2×)", multiplier: 1.2 },
+  { id: "purified", label: "Purified (0.9×)", multiplier: 0.9 },
+  { id: "lucky", label: "Lucky (0.5×)", multiplier: 0.5 },
+  { id: "purified_lucky", label: "Purified Lucky (0.45×)", multiplier: 0.45 },
+];
+
 export function getStardustCost(level: number): number {
   const rounded = Math.round(level * 2) / 2;
   return STARDUST_COSTS[rounded] ?? 10000;
+}
+
+export function getStardustCostForVariant(level: number, variant: PowerUpVariant = "normal"): number {
+  const base = getStardustCost(level);
+  const mult = POWER_UP_VARIANTS.find((v) => v.id === variant)?.multiplier ?? 1.0;
+  return Math.round(base * mult);
 }
 
 export function getCandyCost(level: number): number {

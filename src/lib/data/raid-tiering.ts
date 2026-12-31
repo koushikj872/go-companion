@@ -1,5 +1,6 @@
 import { Move, Pokemon } from "./types";
 import { PokemonType, WeatherCondition } from "@/lib/types/game";
+import { matchesPokemonSearch } from "@/lib/utils";
 
 export const WEATHER_BOOSTS: Record<WeatherCondition, PokemonType[]> = {
   clear: ["fire", "grass", "ground"],
@@ -103,6 +104,7 @@ export interface RaidAttackerResult {
   pctOfBest: number;
   score: number;
   tier: RaidTier;
+  globalRank: number;
   isPureStab: boolean;
   isElite: boolean;
   isSpecial: boolean;
@@ -285,8 +287,8 @@ export function computeRaidAttackers(
       ? buildTypeAffinityProfile(pokemonList, movesMap, selectedType)
       : null;
 
-  const results: Omit<RaidAttackerResult, "tier" | "pctOfBest">[] = [];
-  const q = searchQuery.trim().toLowerCase();
+  const results: Omit<RaidAttackerResult, "tier" | "pctOfBest" | "globalRank">[] = [];
+  const q = searchQuery.trim();
 
   for (const p of pokemonList) {
     if (p.pokedexNumber <= 0) continue;
@@ -294,8 +296,6 @@ export function computeRaidAttackers(
     if (!includeShadows && p.isShadow) continue;
     if (!includeMegas && isMegaOrPrimalPokemon(p)) continue;
     if (!includeUnavailable && isUnavailableRaidForm(p)) continue;
-
-    if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) continue;
 
     const fastMoves = Array.from(
       new Set([
@@ -370,7 +370,7 @@ export function computeRaidAttackers(
     const tof = hp / y;
 
     let bestMetric = -Infinity;
-    let bestCombo: Omit<RaidAttackerResult, "tier" | "pctOfBest"> | null = null;
+    let bestCombo: Omit<RaidAttackerResult, "tier" | "pctOfBest" | "globalRank"> | null = null;
 
     for (const f of fastMoves) {
       const tFast = processMoveDuration(f.durationMs);
@@ -500,11 +500,13 @@ export function computeRaidAttackers(
   const compareRef =
     compareBaseline === "budget" && budgetMon ? budgetMon.edps : topEdps;
 
-  return results.map((r) => ({
+  const fullRanked = results.map((r, idx) => ({
     ...r,
+    globalRank: idx + 1,
     pctOfBest: compareRef > 0 ? Math.round((r.edps / compareRef) * 1000) / 10 : 100,
     tier: assignRaidTier(r.edps, topEdps),
   }));
+  return q ? fullRanked.filter((r) => matchesPokemonSearch(r.pokemon, q)) : fullRanked;
 }
 
 export interface MaxAttackerResult {
@@ -515,6 +517,7 @@ export interface MaxAttackerResult {
   maxDamage: number;
   tankScore: number;
   tier: RaidTier;
+  globalRank: number;
   isGmax: boolean;
 }
 
@@ -542,8 +545,8 @@ export function computeMaxBattleAttackers(
   } = options;
 
   const boostedTypes = weather !== "none" ? WEATHER_BOOSTS[weather] || [] : [];
-  const q = searchQuery.trim().toLowerCase();
-  const rawResults: Omit<MaxAttackerResult, "tier">[] = [];
+  const q = searchQuery.trim();
+  const rawResults: Omit<MaxAttackerResult, "tier" | "globalRank">[] = [];
 
   for (const p of pokemonList) {
     if (p.pokedexNumber <= 0) continue;
@@ -560,8 +563,6 @@ export function computeMaxBattleAttackers(
     if (p.isGigantamax && !includeGigantamax) continue;
     if (!p.isGigantamax && !includeDynamax) continue;
     if (!p.maxBattleData) continue;
-
-    if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) continue;
 
     const candidateMoveIds = Array.from(
       new Set([
@@ -580,7 +581,7 @@ export function computeMaxBattleAttackers(
     const atk = (p.baseAttack + 15) * CPM_LEVEL_40;
     const tankScore = Math.round(((p.baseDefense + 15) * (p.baseStamina + 15)) / 100);
 
-    let bestRes: Omit<MaxAttackerResult, "tier"> | null = null;
+    let bestRes: Omit<MaxAttackerResult, "tier" | "globalRank"> | null = null;
     for (const mid of candidateMoveIds) {
       const m = movesMap.get(mid);
       if (!m) continue;
@@ -621,10 +622,12 @@ export function computeMaxBattleAttackers(
     (mx, r) => Math.max(mx, sortBy === "tank" ? r.tankScore : r.maxDamage),
     0
   );
-  return rawResults.map((r) => ({
+  const fullRanked = rawResults.map((r, idx) => ({
     ...r,
+    globalRank: idx + 1,
     tier: assignRaidTier(sortBy === "tank" ? r.tankScore : r.maxDamage, topMetric),
   }));
+  return q ? fullRanked.filter((r) => matchesPokemonSearch(r.pokemon, q)) : fullRanked;
 }
 
 export interface BossCounterTarget {
@@ -666,6 +669,7 @@ export interface BossCounterResult {
   ppBoost: number;
   pctOfBest: number;
   tier: RaidTier;
+  globalRank: number;
   isElite: boolean;
   isSpecial: boolean;
   isPlus: boolean;
@@ -722,9 +726,9 @@ export function computeBossCounters(
   const cpm = LEVEL_CPMS[pokemonLevel] ?? LEVEL_CPMS[40];
   const boostedTypes = weather !== "none" ? WEATHER_BOOSTS[weather] || [] : [];
   const megaPlusMult = megaLevel === 4 ? 1.3 : megaLevel === 3 ? 1.2 : megaLevel === 2 ? 1.1 : 1.0;
-  const q = searchQuery.trim().toLowerCase();
+  const q = searchQuery.trim();
 
-  const results: Omit<BossCounterResult, "tier" | "pctOfBest">[] = [];
+  const results: Omit<BossCounterResult, "tier" | "pctOfBest" | "globalRank">[] = [];
 
   for (const p of pokemonList) {
     if (p.pokedexNumber <= 0) continue;
@@ -734,8 +738,6 @@ export function computeBossCounters(
     if (!showUnreleased && (p.releaseStatus === "unreleased" || isUnavailableRaidForm(p))) {
       continue;
     }
-
-    if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q)) continue;
 
     const fastMoves = Array.from(
       new Set([
@@ -792,7 +794,7 @@ export function computeBossCounters(
     const tof = hp / y;
 
     let bestMetric = -Infinity;
-    let bestCombo: Omit<BossCounterResult, "tier" | "pctOfBest"> | null = null;
+    let bestCombo: Omit<BossCounterResult, "tier" | "pctOfBest" | "globalRank"> | null = null;
 
     for (const f of fastMoves) {
       const tFast = processMoveDuration(f.durationMs);
@@ -900,9 +902,11 @@ export function computeBossCounters(
   });
 
   const topEdps = results.reduce((max, r) => Math.max(max, r.edps), 0);
-  return results.map((r) => ({
+  const fullRanked = results.map((r, idx) => ({
     ...r,
+    globalRank: idx + 1,
     pctOfBest: topEdps > 0 ? Math.round((r.edps / topEdps) * 1000) / 10 : 100,
     tier: assignRaidTier(r.edps, topEdps),
   }));
+  return q ? fullRanked.filter((r) => matchesPokemonSearch(r.pokemon, q)) : fullRanked;
 }

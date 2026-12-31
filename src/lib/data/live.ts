@@ -3,6 +3,7 @@ import { getAllPokemon } from "@/lib/data/loaders";
 import { getCP } from "@/lib/data/cp-multipliers";
 import { Pokemon } from "@/lib/data/types";
 import { ALL_TYPES, PokemonType } from "@/lib/types/game";
+import { normalizeSearchText } from "@/lib/utils";
 import {
   parseLeekDuckEggsHtml,
   parseLeekDuckRaidHtml,
@@ -173,12 +174,7 @@ function normalizePokemonTypes(rawTypes: unknown): PokemonType[] {
 }
 
 function normalizeLookupName(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/['’.]/g, "")
-    .replace(/[()]/g, " ")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
+  return normalizeSearchText(s);
 }
 
 function extractDexFromAssetUrl(assetUrl?: string): number | null {
@@ -460,6 +456,21 @@ export async function fetchLiveEvents(): Promise<LiveEvent[]> {
         ? (item.details as Record<string, unknown>)
         : {};
     const extraHighlights = extractExtraDataHighlights(item.extraData, mapFeatured);
+    // Preserve Shadow form links when LeekDuck's raidbattles payload omits "Shadow " prefix
+    // (e.g., "Shadow Dialga in Shadow Raids" has bosses[0].name === "Dialga").
+    const isShadowRaidEvent = /\bshadow\b/i.test(title) || /\bshadow-raid/i.test(eventId);
+    const resolvedRaids = isShadowRaidEvent
+      ? extraHighlights.raids.map((r) => {
+          if (/\bshadow\b/i.test(r.name)) return r;
+          const shadowName = `Shadow ${r.name}`;
+          const shadowMatched = matchPokemon(shadowName, r.assetUrl);
+          return {
+            ...r,
+            name: shadowName,
+            pokedexId: shadowMatched?.id ?? r.pokedexId,
+          };
+        })
+      : extraHighlights.raids;
     const detailBonuses = Array.isArray(details.bonuses)
       ? details.bonuses
       : Array.isArray(item.bonuses)
@@ -494,7 +505,7 @@ export async function fetchLiveEvents(): Promise<LiveEvent[]> {
       description: typeof item.description === "string" ? item.description : undefined,
       bonuses,
       featured: [...mapFeatured(details.features), ...extraHighlights.featured],
-      raids: [...mapFeatured(details.raids), ...extraHighlights.raids],
+      raids: [...mapFeatured(details.raids), ...resolvedRaids],
       shiny: [...mapFeatured(details.shiny), ...extraHighlights.shiny],
     });
   }

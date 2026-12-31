@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:51:26.381Z",
+  "generatedAt": "2026-12-31T15:33:21.580Z",
   "gameInfoGeneratedAt": "2026-12-30T13:03:45.252Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
@@ -158,7 +158,7 @@
       "eventUrl": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
       "start": "2027-01-09T14:00:00.000",
       "end": "2027-01-09T17:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:25.763Z"
+      "fetchedAt": "2026-12-31T15:33:18.944Z"
     },
     "january-communitydayclassic2027": {
       "featuredAttacks": [
@@ -233,7 +233,7 @@
       "eventUrl": "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026/",
       "start": "2026-12-23T06:00:00.000",
       "end": "2026-12-29T22:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:25.460Z"
+      "fetchedAt": "2026-12-31T15:33:18.429Z"
     },
     "mega-falinks-in-mega-raids-december-2026": {
       "featuredAttacks": [],
@@ -246,7 +246,7 @@
       "eventUrl": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
       "start": "2026-12-30T06:00:00.000",
       "end": "2027-01-05T22:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:25.475Z"
+      "fetchedAt": "2026-12-31T15:33:17.730Z"
     },
     "raidhour20270106": {
       "featuredAttacks": [],
@@ -259,7 +259,7 @@
       "eventUrl": "https://leekduck.com/events/raidhour20270106/",
       "start": "2027-01-06T18:00:00.000",
       "end": "2027-01-06T19:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:25.764Z"
+      "fetchedAt": "2026-12-31T15:33:18.951Z"
     },
     "raidhour20270113": {
       "featuredAttacks": [],
@@ -272,7 +272,7 @@
       "eventUrl": "https://leekduck.com/events/raidhour20270113/",
       "start": "2027-01-13T18:00:00.000",
       "end": "2027-01-13T19:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:25.980Z"
+      "fetchedAt": "2026-12-31T15:33:19.502Z"
     },
     "mega-latios-in-mega-raids-january-2027": {
       "featuredAttacks": [],
@@ -285,7 +285,7 @@
       "eventUrl": "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/",
       "start": "2027-01-06T06:00:00.000",
       "end": "2027-01-12T22:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:26.000Z"
+      "fetchedAt": "2026-12-31T15:33:19.236Z"
     },
     "mega-latias-in-mega-raids-january-2027": {
       "featuredAttacks": [],
@@ -298,7 +298,7 @@
       "eventUrl": "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/",
       "start": "2027-01-13T06:00:00.000",
       "end": "2027-01-19T22:00:00.000",
-      "fetchedAt": "2026-12-31T13:51:26.264Z"
+      "fetchedAt": "2026-12-31T15:33:21.498Z"
     }
   },
   "entries": [
@@ -6757,6 +6757,21 @@
           "note": null
         },
         {
+          "pokemonId": "nidoran_female",
+          "pokedexNumber": 29,
+          "name": "Nidoran♀",
+          "types": [
+            "poison"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+          "releaseStatus": "released",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
           "pokemonId": "nidorina",
           "pokedexNumber": 30,
           "name": "Nidorina",
@@ -8609,6 +8624,36 @@
             "normal"
           ],
           "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/19.png",
+          "releaseStatus": "released",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "nidoran_female",
+          "pokedexNumber": 29,
+          "name": "Nidoran♀",
+          "types": [
+            "poison"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+          "releaseStatus": "released",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "nidoran_male",
+          "pokedexNumber": 32,
+          "name": "Nidoran♂",
+          "types": [
+            "poison"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png",
           "releaseStatus": "released",
           "isMega": false,
           "source": "Game Master",
@@ -14894,6 +14939,21 @@
             "poison"
           ],
           "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/23.png",
+          "releaseStatus": "released",
+          "isMega": false,
+          "source": "Game Master",
+          "status": "added",
+          "addedDate": "2026-09-08",
+          "note": null
+        },
+        {
+          "pokemonId": "nidoran_female",
+          "pokedexNumber": 29,
+          "name": "Nidoran♀",
+          "types": [
+            "poison"
+          ],
+          "spriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
           "releaseStatus": "released",
           "isMega": false,
           "source": "Game Master",

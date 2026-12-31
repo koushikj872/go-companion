@@ -31,3 +31,50 @@ export function safeExternalUrl(url: string | null | undefined): string | null {
     return null;
   }
 }
+
+/**
+ * Normalize Pokémon/move search strings:
+ * - Strips leading `#` (so `#150` matches `150` / Mewtwo)
+ * - Converts curly/smart apostrophes & gender symbols (`♀` -> `female`, `♂` -> `male`)
+ * - Removes punctuation (`.`, `-`, `'`, `:`) and collapses whitespace
+ */
+export function normalizeSearchText(raw: string): string {
+  return String(raw || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/♀/g, " female ")
+    .replace(/♂/g, " male ")
+    .replace(/[’‘`]/g, "'")
+    .replace(/['.:\-_,()]/g, " ")
+    .replace(/\bnidoran\s+f\b/g, "nidoran female")
+    .replace(/\bnidoran\s+m\b/g, "nidoran male")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function matchesPokemonSearch(
+  p: { name: string; baseName?: string; id: string; pokedexNumber: number },
+  rawQuery: string
+): boolean {
+  const trimmed = String(rawQuery || "").trim();
+  if (!trimmed) return true;
+
+  // Handle `#150`, `#025`, or pure numeric Dex queries exactly
+  const dexMatch = trimmed.match(/^#?\s*0*(\d{1,4})$/);
+  if (dexMatch) {
+    const target = Number(dexMatch[1]);
+    return p.pokedexNumber === target;
+  }
+
+  const q = normalizeSearchText(trimmed.replace(/^#/, ""));
+  if (!q) return true;
+  const compactQ = q.replace(/\s+/g, "");
+
+  const fields = [p.name, p.baseName || "", p.id, String(p.pokedexNumber)];
+  for (const field of fields) {
+    const norm = normalizeSearchText(field);
+    if (norm.includes(q) || norm.replace(/\s+/g, "").includes(compactQ)) return true;
+  }
+  return false;
+}

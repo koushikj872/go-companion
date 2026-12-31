@@ -98,6 +98,7 @@ export function EggSection() {
             >
               LeekDuck
             </a>
+            {" "}• Rarity scale: 1 egg = Common · 2 = Uncommon · 3 = Rare · 4 = Very Rare · 5 = Ultra Rare.
           </p>
         </div>
 

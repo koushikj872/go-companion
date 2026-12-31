@@ -105,7 +105,7 @@ function loadNationalDexMap() {
   }
 
   const aliases = {
-    "NIDORAN_F": 29, "NIDORANF": 29, "NIDORAN_M": 32, "NIDORANM": 32,
+    "NIDORAN_F": 29, "NIDORANF": 29, "NIDORAN_FEMALE": 29, "NIDORAN_M": 32, "NIDORANM": 32, "NIDORAN_MALE": 32,
     "MR_MIME": 122, "MRMIME": 122, "HO_OH": 250, "HOOH": 250,
     "MIME_JR": 439, "MIMEJR": 439, "PORYGON_Z": 474, "PORYGONZ": 474,
     "TYPE_NULL": 772, "TYPENULL": 772, "JANGMO_O": 782, "HAKAMO_O": 783, "KOMMO_O": 784,
@@ -138,7 +138,9 @@ function normalizeType(raw) {
 
 const SPECIES_NAME_FIXES = {
   NIDORAN_F: "Nidoran♀",
+  NIDORAN_FEMALE: "Nidoran♀",
   NIDORAN_M: "Nidoran♂",
+  NIDORAN_MALE: "Nidoran♂",
   FARFETCHD: "Farfetch'd",
   SIRFETCHD: "Sirfetch'd",
   MR_MIME: "Mr. Mime",
@@ -1417,6 +1419,80 @@ async function main() {
   }
 
   // -----------------------------------------------------------------------
+  // Inject missing unreleased National Dex species without V*_POKEMON_* base stats in GameMaster
+  const MISSING_UNRELEASED_SPECIES = [
+    {
+      id: "basculegion",
+      pokedexNumber: 902,
+      name: "Basculegion (Male)",
+      baseName: "Basculegion",
+      form: "BASCULEGION_MALE",
+      types: ["water", "ghost"],
+      baseAttack: 217,
+      baseDefense: 144,
+      baseStamina: 260,
+      height: 3.0,
+      weight: 110.0,
+      artworkDex: 902,
+    },
+    {
+      id: "basculegion-female",
+      pokedexNumber: 902,
+      name: "Basculegion (Female)",
+      baseName: "Basculegion",
+      form: "BASCULEGION_FEMALE",
+      types: ["water", "ghost"],
+      baseAttack: 199,
+      baseDefense: 144,
+      baseStamina: 260,
+      height: 3.0,
+      weight: 110.0,
+      artworkDex: 10248,
+    },
+  ];
+  for (const ms of MISSING_UNRELEASED_SPECIES) {
+    if (pokemonMap.has(ms.id)) continue;
+    const maxCP = Math.floor((ms.baseAttack + 15) * Math.sqrt(ms.baseDefense + 15) * Math.sqrt(ms.baseStamina + 15) * 0.84029999 * 0.84029999 / 10);
+    const maxCPLevel51 = Math.floor((ms.baseAttack + 15) * Math.sqrt(ms.baseDefense + 15) * Math.sqrt(ms.baseStamina + 15) * 0.84570001 * 0.84570001 / 10);
+    pokemonMap.set(ms.id, {
+      id: ms.id,
+      pokedexNumber: ms.pokedexNumber,
+      name: ms.name,
+      baseName: ms.baseName,
+      form: ms.form,
+      generation: getGenerationFromNumber(ms.pokedexNumber),
+      types: ms.types,
+      baseAttack: ms.baseAttack,
+      baseDefense: ms.baseDefense,
+      baseStamina: ms.baseStamina,
+      height: ms.height,
+      weight: ms.weight,
+      buddyDistanceKm: 3,
+      candyToEvolve: undefined,
+      evolutionIds: [],
+      familyId: "FAMILY_BASCULIN",
+      shinyAvailable: false,
+      customSpriteUrl: `${POKEAPI_BASE_URL}/${ms.artworkDex}.png`,
+      fastMoveIds: [],
+      chargedMoveIds: [],
+      eliteFastMoveIds: [],
+      eliteChargedMoveIds: [],
+      releaseStatus: "unreleased",
+      releaseDate: undefined,
+      isShadowEligible: false,
+      isMegaEligible: false,
+      isDynamaxEligible: false,
+      isShadow: false,
+      isMega: false,
+      isDynamax: false,
+      isGigantamax: false,
+      maxCP,
+      maxCPLevel51,
+      moveAcquisition: null,
+      typeMatchups: computeTypeMatchups(ms.types),
+    });
+  }
+
   // Apply Custom Pokemon Overrides (from custom-moves.json)
   // -----------------------------------------------------------------------
   if (customMovesData?.pokemonOverrides) {

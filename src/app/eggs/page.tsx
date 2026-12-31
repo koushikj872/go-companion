@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { EggSection } from "@/components/ui/EggSection";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 
 export const metadata: Metadata = {
   title: "Current Egg Hatch Pool",
@@ -20,6 +21,9 @@ export default function EggsPage() {
             <p className="text-gray-300 text-sm sm:text-base mt-1">
               Active Pokémon available in 1 km, 2 km, 5 km, 7 km Gift/Route, 10 km, Adventure Sync, and 12 km Strange Eggs.
             </p>
+            <div className="mt-2.5">
+              <DataFreshnessBadge feedKey="eggs" label="Eggs updated" maxAgeHours={72} />
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/events" className="btn-secondary text-xs">

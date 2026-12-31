@@ -9911,6 +9911,173 @@
     "specialMoveIds": []
   },
   {
+    "id": "nidoran_female",
+    "pokedexNumber": 29,
+    "name": "Nidoran♀",
+    "baseName": "Nidoran♀",
+    "form": "NIDORAN_NORMAL",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseAttack": 86,
+    "baseDefense": 89,
+    "baseStamina": 146,
+    "height": 0.4,
+    "weight": 7,
+    "buddyDistanceKm": 3,
+    "candyToEvolve": 25,
+    "evolutionIds": [
+      30
+    ],
+    "familyId": "FAMILY_NIDORAN_FEMALE",
+    "shinyAvailable": true,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+    "fastMoveIds": [
+      "BITE_FAST",
+      "POISON_STING_FAST"
+    ],
+    "chargedMoveIds": [
+      "POISON_FANG",
+      "BODY_SLAM",
+      "SLUDGE_BOMB"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "releaseStatus": "released",
+    "isShadowEligible": true,
+    "isMegaEligible": false,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": false,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 922,
+    "maxCPLevel51": 934,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "ground",
+          "multiplier": 1.6
+        },
+        {
+          "type": "psychic",
+          "multiplier": 1.6
+        }
+      ],
+      "resistances": [
+        {
+          "type": "grass",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fighting",
+          "multiplier": 0.625
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.625
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fairy",
+          "multiplier": 0.625
+        }
+      ],
+      "immunities": [],
+      "defensiveScore": 1.35
+    }
+  },
+  {
+    "id": "nidoran_female-shadow",
+    "pokedexNumber": 29,
+    "name": "Shadow Nidoran♀",
+    "baseName": "Nidoran♀",
+    "form": "NIDORAN_SHADOW",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseAttack": 86,
+    "baseDefense": 89,
+    "baseStamina": 146,
+    "height": 0.4,
+    "weight": 7,
+    "buddyDistanceKm": 3,
+    "candyToEvolve": 25,
+    "evolutionIds": [
+      30
+    ],
+    "familyId": "FAMILY_NIDORAN_FEMALE",
+    "shinyAvailable": true,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/29.png",
+    "fastMoveIds": [
+      "BITE_FAST",
+      "POISON_STING_FAST"
+    ],
+    "chargedMoveIds": [
+      "FRUSTRATION",
+      "POISON_FANG",
+      "BODY_SLAM",
+      "SLUDGE_BOMB"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "releaseStatus": "released",
+    "isShadowEligible": true,
+    "isMegaEligible": false,
+    "isDynamaxEligible": false,
+    "isShadow": true,
+    "isMega": false,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 922,
+    "maxCPLevel51": 934,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "ground",
+          "multiplier": 1.6
+        },
+        {
+          "type": "psychic",
+          "multiplier": 1.6
+        }
+      ],
+      "resistances": [
+        {
+          "type": "grass",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fighting",
+          "multiplier": 0.625
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.625
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fairy",
+          "multiplier": 0.625
+        }
+      ],
+      "immunities": [],
+      "defensiveScore": 1.35
+    },
+    "isGigantamaxEligible": false,
+    "specialMoveIds": []
+  },
+  {
     "id": "nidorina",
     "pokedexNumber": 30,
     "name": "Nidorina",
@@ -10270,6 +10437,173 @@
       ],
       "immunities": [],
       "defensiveScore": 0.64
+    },
+    "isGigantamaxEligible": false,
+    "specialMoveIds": []
+  },
+  {
+    "id": "nidoran_male",
+    "pokedexNumber": 32,
+    "name": "Nidoran♂",
+    "baseName": "Nidoran♂",
+    "form": "NIDORAN_NORMAL",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseAttack": 105,
+    "baseDefense": 76,
+    "baseStamina": 130,
+    "height": 0.5,
+    "weight": 9,
+    "buddyDistanceKm": 3,
+    "candyToEvolve": 25,
+    "evolutionIds": [
+      33
+    ],
+    "familyId": "FAMILY_NIDORAN_MALE",
+    "shinyAvailable": true,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png",
+    "fastMoveIds": [
+      "PECK_FAST",
+      "POISON_STING_FAST"
+    ],
+    "chargedMoveIds": [
+      "HORN_ATTACK",
+      "BODY_SLAM",
+      "SLUDGE_BOMB"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "releaseStatus": "released",
+    "isShadowEligible": true,
+    "isMegaEligible": false,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": false,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 973,
+    "maxCPLevel51": 985,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "ground",
+          "multiplier": 1.6
+        },
+        {
+          "type": "psychic",
+          "multiplier": 1.6
+        }
+      ],
+      "resistances": [
+        {
+          "type": "grass",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fighting",
+          "multiplier": 0.625
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.625
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fairy",
+          "multiplier": 0.625
+        }
+      ],
+      "immunities": [],
+      "defensiveScore": 1.35
+    }
+  },
+  {
+    "id": "nidoran_male-shadow",
+    "pokedexNumber": 32,
+    "name": "Shadow Nidoran♂",
+    "baseName": "Nidoran♂",
+    "form": "NIDORAN_SHADOW",
+    "generation": 1,
+    "types": [
+      "poison"
+    ],
+    "baseAttack": 105,
+    "baseDefense": 76,
+    "baseStamina": 130,
+    "height": 0.5,
+    "weight": 9,
+    "buddyDistanceKm": 3,
+    "candyToEvolve": 25,
+    "evolutionIds": [
+      33
+    ],
+    "familyId": "FAMILY_NIDORAN_MALE",
+    "shinyAvailable": true,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/32.png",
+    "fastMoveIds": [
+      "PECK_FAST",
+      "POISON_STING_FAST"
+    ],
+    "chargedMoveIds": [
+      "FRUSTRATION",
+      "HORN_ATTACK",
+      "BODY_SLAM",
+      "SLUDGE_BOMB"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "releaseStatus": "released",
+    "isShadowEligible": true,
+    "isMegaEligible": false,
+    "isDynamaxEligible": false,
+    "isShadow": true,
+    "isMega": false,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 973,
+    "maxCPLevel51": 985,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "ground",
+          "multiplier": 1.6
+        },
+        {
+          "type": "psychic",
+          "multiplier": 1.6
+        }
+      ],
+      "resistances": [
+        {
+          "type": "grass",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fighting",
+          "multiplier": 0.625
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.625
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.625
+        },
+        {
+          "type": "fairy",
+          "multiplier": 0.625
+        }
+      ],
+      "immunities": [],
+      "defensiveScore": 1.35
     },
     "isGigantamaxEligible": false,
     "specialMoveIds": []
@@ -173366,6 +173700,200 @@
     },
     "isGigantamaxEligible": false,
     "specialMoveIds": []
+  },
+  {
+    "id": "basculegion",
+    "pokedexNumber": 902,
+    "name": "Basculegion (Male)",
+    "baseName": "Basculegion",
+    "form": "BASCULEGION_MALE",
+    "generation": 8,
+    "types": [
+      "water",
+      "ghost"
+    ],
+    "baseAttack": 217,
+    "baseDefense": 144,
+    "baseStamina": 260,
+    "height": 3,
+    "weight": 110,
+    "buddyDistanceKm": 3,
+    "evolutionIds": [],
+    "familyId": "FAMILY_BASCULIN",
+    "shinyAvailable": false,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/902.png",
+    "fastMoveIds": [
+      "SPLASH_FAST"
+    ],
+    "chargedMoveIds": [
+      "STRUGGLE"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "releaseStatus": "unreleased",
+    "isShadowEligible": false,
+    "isMegaEligible": false,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": false,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 3425,
+    "maxCPLevel51": 3469,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "electric",
+          "multiplier": 1.6
+        },
+        {
+          "type": "grass",
+          "multiplier": 1.6
+        },
+        {
+          "type": "ghost",
+          "multiplier": 1.6
+        },
+        {
+          "type": "dark",
+          "multiplier": 1.6
+        }
+      ],
+      "resistances": [
+        {
+          "type": "normal",
+          "multiplier": 0.390625
+        },
+        {
+          "type": "fighting",
+          "multiplier": 0.390625
+        },
+        {
+          "type": "fire",
+          "multiplier": 0.625
+        },
+        {
+          "type": "water",
+          "multiplier": 0.625
+        },
+        {
+          "type": "ice",
+          "multiplier": 0.625
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.625
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.625
+        },
+        {
+          "type": "steel",
+          "multiplier": 0.625
+        }
+      ],
+      "immunities": [],
+      "defensiveScore": 2.14
+    }
+  },
+  {
+    "id": "basculegion-female",
+    "pokedexNumber": 902,
+    "name": "Basculegion (Female)",
+    "baseName": "Basculegion",
+    "form": "BASCULEGION_FEMALE",
+    "generation": 8,
+    "types": [
+      "water",
+      "ghost"
+    ],
+    "baseAttack": 199,
+    "baseDefense": 144,
+    "baseStamina": 260,
+    "height": 3,
+    "weight": 110,
+    "buddyDistanceKm": 3,
+    "evolutionIds": [],
+    "familyId": "FAMILY_BASCULIN",
+    "shinyAvailable": false,
+    "customSpriteUrl": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10248.png",
+    "fastMoveIds": [
+      "SPLASH_FAST"
+    ],
+    "chargedMoveIds": [
+      "STRUGGLE"
+    ],
+    "eliteFastMoveIds": [],
+    "eliteChargedMoveIds": [],
+    "releaseStatus": "unreleased",
+    "isShadowEligible": false,
+    "isMegaEligible": false,
+    "isDynamaxEligible": false,
+    "isShadow": false,
+    "isMega": false,
+    "isDynamax": false,
+    "isGigantamax": false,
+    "maxCP": 3159,
+    "maxCPLevel51": 3200,
+    "moveAcquisition": null,
+    "typeMatchups": {
+      "weaknesses": [
+        {
+          "type": "electric",
+          "multiplier": 1.6
+        },
+        {
+          "type": "grass",
+          "multiplier": 1.6
+        },
+        {
+          "type": "ghost",
+          "multiplier": 1.6
+        },
+        {
+          "type": "dark",
+          "multiplier": 1.6
+        }
+      ],
+      "resistances": [
+        {
+          "type": "normal",
+          "multiplier": 0.390625
+        },
+        {
+          "type": "fighting",
+          "multiplier": 0.390625
+        },
+        {
+          "type": "fire",
+          "multiplier": 0.625
+        },
+        {
+          "type": "water",
+          "multiplier": 0.625
+        },
+        {
+          "type": "ice",
+          "multiplier": 0.625
+        },
+        {
+          "type": "poison",
+          "multiplier": 0.625
+        },
+        {
+          "type": "bug",
+          "multiplier": 0.625
+        },
+        {
+          "type": "steel",
+          "multiplier": 0.625
+        }
+      ],
+      "immunities": [],
+      "defensiveScore": 2.14
+    }
   },
   {
     "id": "sneasler",

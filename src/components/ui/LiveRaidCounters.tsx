@@ -16,7 +16,7 @@ import { Pokemon } from "@/lib/data/types";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
-import { cn } from "@/lib/utils";
+import { cn, matchesPokemonSearch, normalizeSearchText } from "@/lib/utils";
 
 const WEATHER_OPTIONS: Array<{ id: WeatherCondition | "none"; label: string }> = [
   { id: "none", label: "No Weather" },
@@ -42,6 +42,7 @@ function formatEstimator(est: number, partySize: 1 | 2 | 3 | 4): { label: string
     if (est <= 3.0) return { label, className: "text-yellow-300" };
     return { label, className: "text-orange-300" };
   }
+  if (est < 0.05) return { label: "<1 / Solo", className: "text-emerald-300" };
   if (est <= 1.0) return { label: `Solo (${est.toFixed(1)})`, className: "text-emerald-300" };
   if (est <= 2.0) return { label: `Duo (${est.toFixed(1)})`, className: "text-teal-300" };
   if (est <= 3.0) return { label: `Trio (${est.toFixed(1)})`, className: "text-yellow-300" };
@@ -104,25 +105,36 @@ export function LiveRaidCounters() {
     };
   }, []);
 
-  // Pick initial boss once live bosses & pokemon list are ready
+  // Wait for liveBosses to finish loading before falling back to a custom 5-star raid
+  // so direct links like `?boss=aggron` or `?boss=dratini-shadow` preserve their exact live tier & CP.
   useEffect(() => {
     if (selectedLiveBossId || customBoss) return;
+    if (liveLoading) return;
 
     if (initialParam) {
-      const liveMatch = liveBosses.find(
-        (b) =>
-          (b.pokedexId && b.pokedexId.toLowerCase() === initialParam) ||
-          b.name.toLowerCase() === initialParam ||
-          b.name.toLowerCase().includes(initialParam)
-      );
+      const normParam = normalizeSearchText(initialParam);
+      const liveMatch =
+        liveBosses.find(
+          (b) =>
+            (b.pokedexId && b.pokedexId.toLowerCase() === initialParam) ||
+            b.id.toLowerCase() === initialParam ||
+            b.name.toLowerCase() === initialParam ||
+            normalizeSearchText(b.name) === normParam
+        ) ||
+        liveBosses.find(
+          (b) =>
+            (b.pokedexId && normalizeSearchText(b.pokedexId) === normParam) ||
+            normalizeSearchText(b.name).includes(normParam) ||
+            normParam.includes(normalizeSearchText(b.name))
+        );
       if (liveMatch) {
         setSelectedLiveBossId(liveMatch.id);
         return;
       }
       if (pokemon && pokemon.length > 0) {
-        const pokeMatch = pokemon.find(
-          (p) => p.id.toLowerCase() === initialParam || p.name.toLowerCase() === initialParam
-        );
+        const pokeMatch =
+          pokemon.find((p) => p.id.toLowerCase() === initialParam || p.name.toLowerCase() === initialParam) ||
+          pokemon.find((p) => matchesPokemonSearch(p, initialParam));
         if (pokeMatch) {
           setCustomBoss(pokeMatch);
           setCustomTier(pokeMatch.isMega ? 6 : 5);
@@ -136,7 +148,7 @@ export function LiveRaidCounters() {
         liveBosses.find((b) => b.tier >= 5 && !b.isShadow) || liveBosses[0];
       setSelectedLiveBossId(preferred.id);
     }
-  }, [initialParam, liveBosses, pokemon, selectedLiveBossId, customBoss]);
+  }, [initialParam, liveLoading, liveBosses, pokemon, selectedLiveBossId, customBoss]);
 
   const movesMap = useMemo(() => new Map((moves ?? []).map((m) => [m.id, m])), [moves]);
   const pokemonMap = useMemo(() => new Map((pokemon ?? []).map((p) => [p.id, p])), [pokemon]);
@@ -259,15 +271,10 @@ export function LiveRaidCounters() {
   ]);
 
   const bossSearchResults = useMemo(() => {
-    const q = bossQuery.trim().toLowerCase();
+    const q = bossQuery.trim();
     if (!q || !pokemon) return [];
     return pokemon
-      .filter(
-        (p) =>
-          !p.isDynamax &&
-          !p.isGigantamax &&
-          (p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || String(p.pokedexNumber) === q)
-      )
+      .filter((p) => !p.isDynamax && !p.isGigantamax && matchesPokemonSearch(p, q))
       .slice(0, 8);
   }, [bossQuery, pokemon]);
 
@@ -398,6 +405,16 @@ export function LiveRaidCounters() {
                   <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/40">
                     {activeBossInfo.isShadow ? "Shadow " : ""}
                     {activeBossInfo.tierLabel}
+                  </span>
+                  <span
+                    className={cn(
+                      "px-2 py-0.5 rounded text-[10px] font-semibold border",
+                      customBoss
+                        ? "bg-amber-500/15 text-amber-200 border-amber-400/35"
+                        : "bg-emerald-500/15 text-emerald-200 border-emerald-400/35"
+                    )}
+                  >
+                    {customBoss ? "Custom Simulation" : "Live Raid"}
                   </span>
                   {customBoss?.releaseStatus === "unreleased" && (
                     <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">
@@ -655,7 +672,9 @@ export function LiveRaidCounters() {
                         {row.tier}
                       </span>
                     </td>
-                    <td className="py-2 pr-2 font-mono text-gray-400">{idx + 1}</td>
+                    <td className="py-2 pr-2 font-mono text-gray-400">
+                      #{row.globalRank}
+                    </td>
                     <td className="py-2 pr-3">
                       <Link
                         href={`/pokedex/${row.pokemon.id}`}

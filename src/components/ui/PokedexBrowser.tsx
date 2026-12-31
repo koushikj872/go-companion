@@ -7,6 +7,7 @@ import { PokemonCard } from "@/components/ui/PokemonCard";
 import { PokedexFilterBar } from "@/components/ui/PokedexFilterBar";
 import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 import { getAllPokemon } from "@/lib/data/loaders";
+import { matchesPokemonSearch } from "@/lib/utils";
 
 /**
  * Client-side Pokédex browser.
@@ -93,13 +94,7 @@ export function PokedexBrowser() {
       if (releaseFilter === "unreleased" && p.releaseStatus !== "unreleased") return false;
       if (selectedType && !p.types.includes(selectedType)) return false;
       if (selectedGen && p.generation !== selectedGen) return false;
-      if (
-        query &&
-        !p.name.toLowerCase().includes(query) &&
-        !(p.baseName || "").toLowerCase().includes(query) &&
-        !p.id.toLowerCase().includes(query) &&
-        !String(p.pokedexNumber).includes(query)
-      ) {
+      if (query && !matchesPokemonSearch(p, query)) {
         return false;
       }
       return true;
@@ -170,7 +165,9 @@ export function PokedexBrowser() {
           </div>
         </div>
         <p className="text-gray-400 mt-2">
-          {hasFilters
+          {!pokemon
+            ? "Loading Pokédex data…"
+            : hasFilters
             ? `${filtered.length.toLocaleString()} matching ${maxOnly ? "Dynamax & Gigantamax forms" : "Pokémon"}`
             : `${basePokemonCount.toLocaleString()} Pokémon shown · ${unreleasedCount.toLocaleString()} unreleased tagged (${shadowCount.toLocaleString()} Shadow + ${maxCount.toLocaleString()} Max forms via search & toggles)`}
         </p>

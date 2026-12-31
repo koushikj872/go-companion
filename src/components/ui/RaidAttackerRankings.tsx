@@ -450,6 +450,7 @@ export function RaidAttackerRankings({
             {rankedAttackers.slice(0, 100).map((row, index) => {
               const p = row.pokemon;
               const isPrimal = (p.form || "").toUpperCase().includes("PRIMAL");
+              const rank = row.globalRank;
 
               return (
                 <tr key={`${p.id}-${index}`} className="hover:bg-white/5 transition-colors">
@@ -468,18 +469,19 @@ export function RaidAttackerRankings({
                   {/* Rank */}
                   <td className="py-3 pr-3 font-mono">
                     <span
+                      title={`Global Rank #${rank}`}
                       className={cn(
                         "w-6 h-6 rounded-full inline-flex items-center justify-center font-bold text-xs",
-                        index === 0
+                        rank === 1
                           ? "bg-yellow-400 text-slate-950 shadow-md"
-                          : index === 1
+                          : rank === 2
                           ? "bg-slate-300 text-slate-950"
-                          : index === 2
+                          : rank === 3
                           ? "bg-amber-600 text-white"
                           : "text-gray-400"
                       )}
                     >
-                      {index + 1}
+                      {rank}
                     </span>
                   </td>
 

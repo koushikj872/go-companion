@@ -331,4 +331,58 @@ test("Shiny, evolution, and Party Power invariants hold", () => {
   assert.equal(p4, 1, `Expected full 2× cap at 4p, got ${p4}`);
 });
 
+// 6) Complete National Dex coverage (#001–#1025)
+test("pokemon.json covers all 1,025 National Dex numbers (#001–#1025)", () => {
+  const present = new Set(pokemon.map((p) => p.pokedexNumber).filter((n) => n >= 1 && n <= 1025));
+  const missing = [];
+  for (let d = 1; d <= 1025; d++) {
+    if (!present.has(d)) missing.push(d);
+  }
+  assert.equal(missing.length, 0, `Missing National Dex IDs: ${missing.join(", ")}`);
+  assert.ok(byId.has("nidoran_female"), "Missing #029 nidoran_female");
+  assert.ok(byId.has("nidoran_male"), "Missing #032 nidoran_male");
+  assert.ok(byId.has("basculegion"), "Missing #902 basculegion");
+});
+
+// 7) Stardust variant multipliers (Normal / Shadow / Purified / Lucky / Purified Lucky)
+test("Power-up Stardust variant multipliers match GameMaster (Lv.20)", () => {
+  assert.equal(STARDUST_COSTS[20], 2500);
+  const gm = JSON.parse(readFileSync(join(ROOT, "src/data/GAME_MASTER.json"), "utf8"));
+  const upg = gm.find((e) => e?.data?.pokemonUpgrades)?.data?.pokemonUpgrades;
+  assert.ok(upg, "Missing pokemonUpgrades in GAME_MASTER.json");
+  assert.equal(upg.shadowStardustMultiplier, 1.2);
+  assert.equal(upg.purifiedStardustMultiplier, 0.9);
+  assert.equal(Math.round(STARDUST_COSTS[20] * upg.shadowStardustMultiplier), 3000);
+  assert.equal(Math.round(STARDUST_COSTS[20] * upg.purifiedStardustMultiplier), 2250);
+  assert.equal(Math.round(STARDUST_COSTS[20] * 0.5), 1250);
+  assert.equal(Math.round(STARDUST_COSTS[20] * 0.9 * 0.5), 1125);
+});
+
+// 8) Egg rarity tiers are within 1–5 (no doubled SVG regex counts like 8/10)
+test("egg_pool.json rarity_tier values are strictly within 1–5 (or null)", () => {
+  const eggs = JSON.parse(readFileSync(join(ROOT, "public/data/live/egg_pool.json"), "utf8"));
+  const bad = [];
+  for (const [pool, arr] of Object.entries(eggs)) {
+    if (!Array.isArray(arr)) continue;
+    for (const item of arr) {
+      if (item.rarity_tier != null && (item.rarity_tier < 1 || item.rarity_tier > 5)) {
+        bad.push(`${pool}:${item.name}=${item.rarity_tier}`);
+      }
+    }
+  }
+  assert.equal(bad.length, 0, `Invalid egg rarity tiers: ${bad.slice(0, 10).join(", ")}`);
+});
+
+// 9) Gym Defender / Raid ranking globalRank invariants (no search-based score inflation)
+test("Gym Defenders and Raid Tiering assign globalRank before searchQuery filtering", () => {
+  assert.ok(
+    gymSrc.includes("const filtered = q") && gymSrc.indexOf("const fullRanked = scored.map") < gymSrc.indexOf("const filtered = q"),
+    "gym-eligibility.ts must compute fullRanked before filtering by searchQuery"
+  );
+  assert.ok(
+    raidSrc.includes("return q ? fullRanked.filter"),
+    "raid-tiering.ts must filter by searchQuery only after computing fullRanked"
+  );
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

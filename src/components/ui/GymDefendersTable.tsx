@@ -58,10 +58,11 @@ export function GymDefendersTable() {
             Tank = Bulk × (0.70 + 0.30 × DefDPS/Max)
           </span>
         </div>
-        <p className="text-gray-400 leading-relaxed">
+            <p className="text-gray-400 leading-relaxed">
           Automatically excludes <strong>Legendary</strong>, <strong>Mythical</strong> (except gym-legal <strong>Meltan &amp; Melmetal</strong>),{" "}
           <strong>Ultra Beasts</strong>, <strong>Mega / Primal</strong>, <strong>Dynamax / Gigantamax</strong>,{" "}
           <strong>Unreleased</strong>, battle-only forms, and <strong>Shedinja</strong>. Defensive DPS models Pokémon GO&apos;s ~2.0s gym AI attack pause.
+          Global ranks, tiers, and Tank Scores are always computed across the full eligible pool before search filtering.
         </p>
       </section>
 
@@ -131,7 +132,7 @@ export function GymDefendersTable() {
               </tr>
             </thead>
             <tbody>
-              {defenders.map((row, index) => (
+              {defenders.map((row) => (
                 <tr key={row.pokemon.id} className="border-b border-white/5 hover:bg-white/5">
                   <td className="py-2.5 pr-2">
                     <span
@@ -143,7 +144,9 @@ export function GymDefendersTable() {
                       {row.tier}
                     </span>
                   </td>
-                  <td className="py-2.5 pr-2 font-mono text-gray-400">{index + 1}</td>
+                  <td className="py-2.5 pr-2 font-mono text-gray-400" title="Global rank across all eligible defenders">
+                    #{row.globalRank}
+                  </td>
                   <td className="py-2.5 pr-3">
                     <Link href={`/pokedex/${row.pokemon.id}`} className="flex items-center gap-2.5 group min-w-[170px]">
                       <img

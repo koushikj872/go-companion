@@ -624,10 +624,15 @@ export function RocketHub() {
                 {/* On-demand Top 5 Counters Drawer */}
                 {selectedMon && (
                   <div className="rounded-lg bg-slate-950/90 border border-yellow-400/30 p-3 space-y-2">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-yellow-300">
-                        Top Counters vs Shadow {selectedMon.name}
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div>
+                        <span className="font-bold text-yellow-300">
+                          Top Raid-Style Reference vs Shadow {selectedMon.name}
+                        </span>
+                        <p className="text-[10px] text-amber-200/80 mt-0.5">
+                          Note: Ranked by raid-style eDPS as a quick type-matchup reference. Team GO Rocket battles use Trainer Battle turns, energy, shields, and ~2s attack pauses — prefer fast-charging moves and resistances.
+                        </p>
+                      </div>
                       <button
                         type="button"
                         onClick={() =>

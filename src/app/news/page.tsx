@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { NewsFeed } from "@/components/ui/NewsFeed";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 
 export const metadata: Metadata = {
   title: "Pokémon GO News & Announcements",
@@ -20,6 +21,10 @@ export default function NewsPage() {
             <p className="text-gray-300 text-sm sm:text-base mt-1">
               Current Season announcements, Community Days, GO Pass bonuses, and upcoming event news.
             </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <DataFreshnessBadge feedKey="events" label="Events / News" maxAgeHours={36} />
+              <DataFreshnessBadge feedKey="raids" label="Raids" maxAgeHours={36} />
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/events" className="btn-secondary text-xs">

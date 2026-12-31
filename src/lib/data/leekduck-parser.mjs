@@ -262,7 +262,7 @@ export function parseLeekDuckEggsHtml(html) {
       const shiny_available = /class="shiny-icon"|use href="#shiny-icon"/i.test(cardHtml);
 
       const rarityMatch = cardHtml.match(/<div class="rarity">([\s\S]*?)<\/div>/i);
-      const miniEggs = rarityMatch ? (rarityMatch[1].match(/mini-egg/gi) || []).length : 0;
+      const miniEggs = rarityMatch ? (rarityMatch[1].match(/class="[^"]*\bmini-egg\b"/gi) || []).length : 0;
 
       const cpMatch = cardHtml.match(/<div class="cp-range">([\s\S]*?)<\/div>/i);
       const parsedCp = cpMatch ? parseCpPair(cpMatch[1]) : null;

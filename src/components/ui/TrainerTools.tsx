@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useGameData } from "@/lib/data/use-game-data";
 import { ALL_TYPES } from "@/lib/types/game";
-import { cn } from "@/lib/utils";
+import { cn, matchesPokemonSearch } from "@/lib/utils";
 
 const CHECKLIST_KEY = "go-companion-checklists-v1";
 
@@ -18,13 +18,19 @@ interface ChecklistState {
 const DEFAULT_CHECKLIST: ChecklistState = { caught: [], shiny: [], lucky: [], megaLevels: {} };
 
 const SEARCH_PRESETS = [
-  { label: "4* Hundos", query: "4*" },
-  { label: "PvP Candidates", query: "0-1attack&3-4defense&3-4hp" },
-  { label: "Safe Cleanup", query: "0*,1*,2*&!4*&!shiny&!shadow&!lucky&!legendary&!mythical&!ultrabeasts&!costume&!favorite" },
-  { label: "Raid Legends", query: "legendary,mythical,ultrabeasts&3*,4*" },
-  { label: "Mega Ready", query: "megaevolve&!mega3" },
-  { label: "Evolve XP Grind", query: "evolve&!shiny&!4*&!legendary" },
-  { label: "Recent (24h)", query: "age0&!shiny&!4*" },
+  { label: "4* Hundos", query: "4*", note: "Perfect 15/15/15 IV Pokémon." },
+  { label: "PvP Candidates", query: "0-1attack&3-4defense&3-4hp", note: "Typical low-Attack Great/Ultra League IV spreads." },
+  {
+    label: "Cleanup candidates — review before transfer",
+    query:
+      "0*,1*,2*&!4*&!shiny&!shadow&!lucky&!legendary&!mythical&!ultrabeasts&!costume&!favorite&!xxl&!xxs&!(0-1attack&3-4defense&3-4hp)",
+    note: "Always review before transferring — protects PvP IVs, XXL/XXS, costumes, shiny, shadow, lucky & Legendaries.",
+  },
+  { label: "Raid Legends", query: "legendary,mythical,ultrabeasts&3*,4*", note: "High-IV Legendaries, Mythicals & Ultra Beasts." },
+  { label: "Mega Ready (< Lv.3)", query: "megaevolve&!mega3&!mega4", note: "Mega-eligible Pokémon not yet at Max (Lv.3) or Super Max (Lv.4)." },
+  { label: "Super Max (< Lv.4)", query: "megaevolve&!mega4", note: "Mega-eligible Pokémon below new Mega Tier 4 (Super Max)." },
+  { label: "Evolve XP Grind", query: "evolve&!shiny&!4*&!legendary", note: "Excludes shiny, 4*, and Legendary species." },
+  { label: "Recent (24h, excl. shiny & 4*)", query: "age0&!shiny&!4*", note: "Caught in the last 24 hours, excluding shinies and hundos." },
 ];
 
 export function TrainerTools() {
@@ -44,7 +50,7 @@ export function TrainerTools() {
   const [checklist, setChecklist] = useState<ChecklistState>(DEFAULT_CHECKLIST);
   const [loaded, setLoaded] = useState(false);
   const [monQuery, setMonQuery] = useState("");
-  const [listFilter, setListFilter] = useState<"all" | "mega" | "shiny" | "lucky" | "missing_shiny">("all");
+  const [listFilter, setListFilter] = useState<"all" | "mega" | "caught" | "shiny" | "lucky" | "missing_shiny">("all");
   const [importMsg, setImportMsg] = useState<string | null>(null);
 
   useEffect(() => {
@@ -105,23 +111,24 @@ export function TrainerTools() {
     return (pokemon ?? []).filter((p) => {
       if (p.isShadow || p.isDynamax || p.isGigantamax) return false;
       if (listFilter === "mega" && !p.isMega) return false;
+      if (listFilter === "caught" && !(checklist.caught ?? []).includes(p.id)) return false;
       if (listFilter === "shiny" && !checklist.shiny.includes(p.id)) return false;
       if (listFilter === "lucky" && !checklist.lucky.includes(p.id)) return false;
       if (listFilter === "missing_shiny" && checklist.shiny.includes(p.id)) return false;
-      const q = monQuery.trim().toLowerCase();
-      if (q && !p.name.toLowerCase().includes(q) && !String(p.pokedexNumber).includes(q)) {
+      if (monQuery.trim() && !matchesPokemonSearch(p, monQuery)) {
         return false;
       }
       return true;
     });
   }, [pokemon, listFilter, monQuery, checklist]);
 
-  const toggleSet = (field: "shiny" | "lucky", id: string) => {
+  const toggleSet = (field: "caught" | "shiny" | "lucky", id: string) => {
     setChecklist((prev) => {
-      const has = prev[field].includes(id);
+      const current = prev[field] ?? [];
+      const has = current.includes(id);
       return {
         ...prev,
-        [field]: has ? prev[field].filter((x) => x !== id) : [...prev[field], id],
+        [field]: has ? current.filter((x) => x !== id) : [...current, id],
       };
     });
   };
@@ -226,6 +233,7 @@ export function TrainerTools() {
                 <button
                   key={pr.label}
                   type="button"
+                  title={pr.note}
                   onClick={() => setCustomOut(pr.query)}
                   className={cn(
                     "px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer",
@@ -238,6 +246,10 @@ export function TrainerTools() {
                 </button>
               ))}
             </div>
+            <p className="text-[11px] text-gray-400">
+              {SEARCH_PRESETS.find((pr) => pr.query === customOut)?.note ||
+                "Click a preset above or build your own filter below. Always verify Pokémon before mass-transferring."}
+            </p>
           </section>
 
           {/* Custom Builder */}
@@ -340,11 +352,16 @@ export function TrainerTools() {
         <div className="space-y-4">
           {/* Summary + Backup */}
           <section className="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-            <div className="flex flex-wrap gap-4">
-              <span>🔴 Caught: <strong className="text-red-300 font-mono">{checklist.caught?.length ?? 0}</strong></span>
-              <span>✨ Shinies: <strong className="text-yellow-300 font-mono">{checklist.shiny.length}</strong></span>
-              <span>🍀 Luckies: <strong className="text-emerald-300 font-mono">{checklist.lucky.length}</strong></span>
-              <span>🧬 Megas Tracked: <strong className="text-fuchsia-300 font-mono">{megaTrackedCount}</strong></span>
+            <div className="space-y-1">
+              <div className="flex flex-wrap gap-4">
+                <span>🔴 Caught: <strong className="text-red-300 font-mono">{loading ? "…" : (checklist.caught?.length ?? 0)}</strong></span>
+                <span>✨ Shinies: <strong className="text-yellow-300 font-mono">{loading ? "…" : checklist.shiny.length}</strong></span>
+                <span>🍀 Luckies: <strong className="text-emerald-300 font-mono">{loading ? "…" : checklist.lucky.length}</strong></span>
+                <span>🧬 Megas Tracked: <strong className="text-fuchsia-300 font-mono">{loading ? "…" : megaTrackedCount}</strong></span>
+              </div>
+              <p className="text-[10px] text-gray-500">
+                Caught, Shiny, and Lucky badges are tracked independently in your browser&apos;s localStorage.
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {importMsg && <span className="text-emerald-300">{importMsg}</span>}
@@ -379,6 +396,7 @@ export function TrainerTools() {
               className="bg-slate-900 border border-white/15 rounded-lg px-3 py-2 text-white cursor-pointer"
             >
               <option value="all">All Pokémon</option>
+              <option value="caught">Caught</option>
               <option value="mega">Mega Evolutions Only</option>
               <option value="shiny">Shiny Caught</option>
               <option value="missing_shiny">Shiny Missing</option>
@@ -393,6 +411,7 @@ export function TrainerTools() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                 {basePokemon.slice(0, 90).map((p) => {
+                  const isCaught = (checklist.caught ?? []).includes(p.id);
                   const isShiny = checklist.shiny.includes(p.id);
                   const isLucky = checklist.lucky.includes(p.id);
                   const ml = checklist.megaLevels[p.id] || 0;
@@ -408,7 +427,24 @@ export function TrainerTools() {
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
+                          onClick={() => toggleSet("caught", p.id)}
+                          aria-label={`Toggle caught for ${p.name}`}
+                          aria-pressed={isCaught}
+                          className={cn(
+                            "px-1.5 py-1 rounded border text-[11px] cursor-pointer",
+                            isCaught
+                              ? "bg-red-500/25 border-red-400/60 text-red-200"
+                              : "bg-white/5 border-white/10 text-gray-400 hover:text-white"
+                          )}
+                          title="Toggle Caught"
+                        >
+                          🔴
+                        </button>
+                        <button
+                          type="button"
                           onClick={() => toggleSet("shiny", p.id)}
+                          aria-label={`Toggle shiny for ${p.name}`}
+                          aria-pressed={isShiny}
                           className={cn(
                             "px-1.5 py-1 rounded border text-[11px] cursor-pointer",
                             isShiny
@@ -422,6 +458,8 @@ export function TrainerTools() {
                         <button
                           type="button"
                           onClick={() => toggleSet("lucky", p.id)}
+                          aria-label={`Toggle lucky for ${p.name}`}
+                          aria-pressed={isLucky}
                           className={cn(
                             "px-1.5 py-1 rounded border text-[11px] cursor-pointer",
                             isLucky

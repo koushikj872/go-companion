@@ -66,11 +66,23 @@ export function NewsFeed() {
         ? events.filter((e) => NEWS_PRIORITY_CATEGORIES.has(e.category))
         : events;
 
-    // Sort active announcements first, then upcoming, then most recent
+    // Sort active announcements first (ending soonest), then upcoming NEAREST-first, then past (most recent first)
     return [...list].sort((a, b) => {
-      const aActive = (a.startTime ?? 0) <= now && (a.endTime ?? Infinity) >= now ? 0 : 1;
-      const bActive = (b.startTime ?? 0) <= now && (b.endTime ?? Infinity) >= now ? 0 : 1;
-      if (aActive !== bActive) return aActive - bActive;
+      const aBucket =
+        a.startTime !== null && a.startTime <= now && (a.endTime ?? Infinity) >= now
+          ? 0
+          : a.startTime !== null && a.startTime > now
+          ? 1
+          : 2;
+      const bBucket =
+        b.startTime !== null && b.startTime <= now && (b.endTime ?? Infinity) >= now
+          ? 0
+          : b.startTime !== null && b.startTime > now
+          ? 1
+          : 2;
+      if (aBucket !== bBucket) return aBucket - bBucket;
+      if (aBucket === 0) return (a.endTime ?? Infinity) - (b.endTime ?? Infinity);
+      if (aBucket === 1) return (a.startTime ?? Infinity) - (b.startTime ?? Infinity);
       return (b.startTime ?? 0) - (a.startTime ?? 0);
     });
   }, [events, filterMode]);

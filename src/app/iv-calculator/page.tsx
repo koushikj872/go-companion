@@ -2,7 +2,15 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { getPokemonById, getAllPokemon } from "@/lib/data/loaders";
-import { getCPM, getCP, getHP, STARDUST_COSTS } from "@/lib/data/cp-multipliers";
+import {
+  getCPM,
+  getCP,
+  getHP,
+  getStardustCostForVariant,
+  POWER_UP_VARIANTS,
+  PowerUpVariant,
+} from "@/lib/data/cp-multipliers";
+import { matchesPokemonSearch } from "@/lib/utils";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { FormBadge } from "@/components/ui/FormSelect";
 import { Pokemon } from "@/lib/data/types";
@@ -43,14 +51,14 @@ function PokemonSearch({ onSelect, selected }: { onSelect: (p: Pokemon) => void;
 
   const filtered = useMemo(() => {
     if (!query) return pokemon.slice(0, 20);
-    const q = query.toLowerCase();
-    return pokemon.filter(p => p.name.toLowerCase().includes(q) || p.id.includes(q) || String(p.pokedexNumber).includes(q)).slice(0, 20);
+    return pokemon.filter((p) => matchesPokemonSearch(p, query)).slice(0, 20);
   }, [pokemon, query]);
 
   return (
     <div>
       <input
         type="search"
+        aria-label="Search Pokémon for IV calculation"
         placeholder={loading ? "Loading..." : "Search by name or #..."}
         value={query}
         onChange={e => setQuery(e.target.value)}
@@ -104,12 +112,14 @@ export default function IVCalculatorPage() {
   const [hp, setHp] = useState("");
   const [dust, setDust] = useState("");
   const [poweredUp, setPoweredUp] = useState(true);
+  const [powerVariant, setPowerVariant] = useState<PowerUpVariant>("normal");
   const [appraise, setAppraise] = useState<keyof typeof APPRAISE_TIERS>("all");
   const [results, setResults] = useState<IVResult[]>([]);
   const [error, setError] = useState("");
 
   const handlePokemonSelect = (p: Pokemon) => {
     setSelectedPokemon(p);
+    setPowerVariant(p.isShadow ? "shadow" : "normal");
     setCp(""); setHp(""); setDust(""); setResults([]); setError("");
   };
 
@@ -125,7 +135,7 @@ export default function IVCalculatorPage() {
 
     for (let level = 1; level <= 50; level += 0.5) {
       if (!poweredUp && level % 1 !== 0) continue;
-      const dustCost = STARDUST_COSTS[level];
+      const dustCost = getStardustCostForVariant(level, powerVariant);
       if (dustCost !== dustVal) continue;
 
       for (let atk = 0; atk <= 15; atk++) {
@@ -222,6 +232,7 @@ export default function IVCalculatorPage() {
                   </div>
                   <input
                     type="range"
+                    aria-label={item.label}
                     min={0}
                     max={15}
                     value={item.val}
@@ -240,11 +251,25 @@ export default function IVCalculatorPage() {
             <section className="card p-4">
               <h2 className="text-base font-semibold mb-4">Enter Details</h2>
               <div className="grid grid-cols-2 gap-4 mb-4">
-                <div><label className="block text-sm font-medium text-gray-300 mb-1">CP</label><input type="number" min="10" value={cp} onChange={e => setCp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
-                <div><label className="block text-sm font-medium text-gray-300 mb-1">HP</label><input type="number" min="10" value={hp} onChange={e => setHp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
+                <div><label htmlFor="iv-cp" className="block text-sm font-medium text-gray-300 mb-1">CP</label><input id="iv-cp" type="number" min="10" value={cp} onChange={e => setCp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
+                <div><label htmlFor="iv-hp" className="block text-sm font-medium text-gray-300 mb-1">HP</label><input id="iv-hp" type="number" min="10" value={hp} onChange={e => setHp(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /></div>
               </div>
-              <div className="mb-4"><label className="block text-sm font-medium text-gray-300 mb-1">Stardust to Power Up</label><input type="number" min="200" value={dust} onChange={e => setDust(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /><p className="text-xs text-gray-500 mt-1">Found on the power-up screen</p></div>
-              <div className="flex items-center gap-4 mb-4"><label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={poweredUp} onChange={e => setPoweredUp(e.target.checked)} className="w-4 h-4 rounded border-gray-600 bg-white/10 text-yellow-500 focus:ring-yellow-500" /><span className="text-sm">Already powered up at least once</span></label></div>
+              <div className="mb-4"><label htmlFor="iv-dust" className="block text-sm font-medium text-gray-300 mb-1">Stardust to Power Up</label><input id="iv-dust" type="number" min="90" value={dust} onChange={e => setDust(e.target.value)} className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-white focus-ring focus:border-yellow-400" /><p className="text-xs text-gray-500 mt-1">Found on the power-up screen</p></div>
+              <div className="mb-4">
+                <label htmlFor="iv-variant" className="block text-sm font-medium text-gray-300 mb-1">Power-Up Cost Type</label>
+                <select
+                  id="iv-variant"
+                  value={powerVariant}
+                  onChange={e => setPowerVariant(e.target.value as PowerUpVariant)}
+                  className="w-full bg-slate-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus-ring focus:border-yellow-400 cursor-pointer"
+                >
+                  {POWER_UP_VARIANTS.map(v => (
+                    <option key={v.id} value={v.id} className="bg-slate-900 text-white">{v.label}</option>
+                  ))}
+                </select>
+                <p className="text-xs text-gray-500 mt-1">GameMaster multipliers: Shadow 1.2×, Purified 0.9×, Lucky 0.5×</p>
+              </div>
+              <div className="flex items-center gap-4 mb-4"><label htmlFor="iv-powered-up" className="flex items-center gap-2 cursor-pointer"><input id="iv-powered-up" type="checkbox" checked={poweredUp} onChange={e => setPoweredUp(e.target.checked)} className="w-4 h-4 rounded border-gray-600 bg-white/10 text-yellow-500 focus:ring-yellow-500" /><span className="text-sm">Already powered up at least once</span></label></div>
               <button onClick={calculateIVs} className="btn-primary w-full" disabled={!cp || !hp || !dust}>Calculate IVs</button>
             </section>
           )}

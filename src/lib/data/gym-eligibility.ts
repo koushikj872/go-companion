@@ -1,6 +1,6 @@
 import { Move, Pokemon } from "./types";
-import { isMegaOrPrimalPokemon, isUnavailableRaidForm } from "./raid-tiering";
-import { LEVEL_CPMS } from "./raid-tiering";
+import { isMegaOrPrimalPokemon, isUnavailableRaidForm, LEVEL_CPMS } from "./raid-tiering";
+import { matchesPokemonSearch } from "@/lib/utils";
 
 /**
  * Canonical National Dex sets for Pokémon GO gym eligibility.
@@ -105,6 +105,7 @@ export interface GymDefenderResult {
   defDps: number;
   tankScore: number;
   tier: GymDefenderTier;
+  globalRank: number;
   decayTier: GymDecayTier;
   isLegalMythical: boolean;
   bestFast: Move | null;
@@ -138,15 +139,14 @@ export function computeGymDefenders(
 ): GymDefenderResult[] {
   const { level = 40, includeShadows = false, searchQuery = "", limit = 100 } = options;
   const cpm = LEVEL_CPMS[level] ?? LEVEL_CPMS[40];
-  const q = searchQuery.trim().toLowerCase();
+  const q = searchQuery.trim();
 
-  const preliminary: Array<Omit<GymDefenderResult, "tankScore" | "tier">> = [];
+  const preliminary: Array<Omit<GymDefenderResult, "tankScore" | "tier" | "globalRank">> = [];
   let maxDefDps = 0;
 
   for (const p of pokemonList) {
     if (!isGymEligible(p)) continue;
     if (!includeShadows && p.isShadow) continue;
-    if (q && !p.name.toLowerCase().includes(q) && !String(p.pokedexNumber).includes(q)) continue;
 
     const effectiveAtk = (p.baseAttack + 15) * cpm * (p.isShadow ? 1.2 : 1.0);
     const effectiveDef = (p.baseDefense + 15) * cpm * (p.isShadow ? 0.8 : 1.0);
@@ -239,7 +239,7 @@ export function computeGymDefenders(
   scored.sort((a, b) => b.tankScore - a.tankScore);
   const topScore = scored[0]?.tankScore ?? 1;
 
-  return scored.slice(0, limit).map((row) => {
+  const fullRanked = scored.map((row, idx) => {
     const ratio = row.tankScore / Math.max(1, topScore);
     const tier: GymDefenderTier =
       ratio >= 0.72
@@ -253,6 +253,13 @@ export function computeGymDefenders(
         : ratio >= 0.28
         ? "B"
         : "C";
-    return { ...row, tier };
+    return { ...row, tier, globalRank: idx + 1 };
   });
+
+  // Always compute normalized Tank Score, Tier, and globalRank across the FULL eligible
+  // dataset before applying search filters so searching never inflates a Pokémon's score.
+  const filtered = q
+    ? fullRanked.filter((row) => matchesPokemonSearch(row.pokemon, q))
+    : fullRanked;
+  return filtered.slice(0, limit);
 }
