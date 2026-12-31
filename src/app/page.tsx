@@ -4,15 +4,17 @@ import { getAllPokemon } from "@/lib/data/loaders.server";
 import { PokemonCard } from "@/components/ui/PokemonCard";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { FormBadge } from "@/components/ui/FormSelect";
-import { DropdownMenu, SearchInput } from "@/components/ui/SharedComponents";
+import { SearchInput } from "@/components/ui/SharedComponents";
 
 export const metadata: Metadata = {
-  title: "GO Companion – Pokémon GO Database & Tools",
-  description: "Complete Pokémon GO companion with accurate Pokedex, IV calculator, tier lists, raid counters, PvP rankings, and type charts. All data sourced from the official GameMaster.",
-  keywords: ["Pokémon GO", "Pokedex", "Pokémon GO Database", "IV Calculator", "Raid Counters", "Type Chart", "PvP Rankings", "Pokemon GO Tier Lists"],
+  title: {
+    absolute: "GO Companion | Pokédex, Raid Counters, Events & PvP",
+  },
+  description: "Free Pokémon GO companion with Pokédex, Live Raid Counters, Move Pool & Plus Moves, Events, Raid Bosses, IV Calculator, Type Chart, and PvP rankings.",
+  keywords: ["Pokémon GO", "Pokédex", "Pokémon GO Database", "IV Calculator", "Raid Counters", "Move Pool", "Type Chart", "PvP Rankings", "Pokemon GO Tier Lists"],
   openGraph: {
-    title: "GO Companion – Pokémon GO Database & Tools",
-    description: "Complete Pokémon GO companion with accurate Pokedex, IV calculator, tier lists, raid counters, and type charts.",
+    title: "GO Companion | Pokédex, Raid Counters, Events & PvP",
+    description: "Free Pokémon GO companion with Pokédex, Live Raid Counters, Move Pool & Plus Moves, Events, IV Calculator, and Type Chart.",
     type: "website",
     locale: "en_US",
     siteName: "GO Companion",
@@ -83,86 +85,41 @@ export default function HomePage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-slate-950 text-white">
-      {/* Header with Navigation */}
-      <header className="sticky top-0 z-50 bg-slate-950/95 backdrop-blur-md border-b border-white/10">
-        <div className="container-main">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-2 text-xl font-bold text-white">
-              <span className="text-yellow-400">⚡</span>
-              <span>GO Companion</span>
+    <div className="bg-slate-950 text-white">
+      {/* Hero Section */}
+      <section className="py-10 sm:py-14 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border-b border-white/10">
+        <div className="container-main text-center">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl mb-3">
+            GO Companion
+          </h1>
+          <p className="text-base sm:text-xl text-gray-300 max-w-2xl mx-auto mb-2">
+            Pokédex, Live Raid Counters, Move Pool &amp; Plus Moves, Events, PvP Rankings &amp; IV Calculator.
+          </p>
+          <p className="text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto mb-6">
+            Fan-made project powered by GameMaster, PokeAPI, GameInfo, Bulbapedia, LeekDuck &amp; PvPoke. Not affiliated with Niantic, The Pokémon Company, or Nintendo.
+          </p>
+          <div className="max-w-md mx-auto mb-6">
+            <SearchInput placeholder="Search Pokémon, #dex, or form…" className="w-full" />
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href="/raid-counters" className="btn-primary text-sm sm:text-base px-6 py-2.5">
+              ⚔️ Live Raid Counters
             </Link>
-
-            <nav className="hidden md:flex items-center gap-1">
-              <DropdownMenu label="Pokemon" items={[
-                { label: "Pokedex", href: "/pokedex" },
-                { label: "Type Chart", href: "/type-chart" },
-                { label: "IV Calculator", href: "/iv-calculator" },
-              ]} />
-              <DropdownMenu label="Raids" items={[
-                { label: "Raid Bosses", href: "/raid-bosses" },
-                { label: "Live Raid Counters", href: "/raid-counters" },
-                { label: "Best Attackers", href: "/db/best/raid-attackers" },
-                { label: "Best per Type", href: "/db/best/attackers-per-type" },
-                { label: "Best Defenders", href: "/db/best/gym-defenders" },
-              ]} />
-              <DropdownMenu label="PvP" items={[
-                { label: "PvP Hub", href: "/db/pvp" },
-                { label: "Great League", href: "/db/best/great-league" },
-                { label: "Ultra League", href: "/db/best/ultra-league" },
-                { label: "Master League", href: "/db/best/master-league" },
-              ]} />
-              <DropdownMenu label="Tools" items={[
-                { label: "Move Pool", href: "/move-pool" },
-                { label: "CP & IV Calculator", href: "/iv-calculator" },
-                { label: "Type Chart", href: "/type-chart" },
-                { label: "Database Hub", href: "/db" },
-              ]} />
-              <DropdownMenu label="More" items={[
-                { label: "Live Events", href: "/events" },
-                { label: "News & Updates", href: "/news" },
-                { label: "Move Pool", href: "/move-pool" },
-                { label: "Raid Bosses", href: "/raid-bosses" },
-                { label: "Eggs", href: "/eggs" },
-              ]} />
-            </nav>
-
-            <div className="flex items-center gap-4">
-              <SearchInput />
-            </div>
+            <Link href="/pokedex" className="btn-secondary text-sm sm:text-base px-6 py-2.5">
+              🔍 Explore Pokédex
+            </Link>
+            <Link href="/move-pool" className="btn-secondary text-sm sm:text-base px-6 py-2.5">
+              ⚡ Move Pool
+            </Link>
           </div>
         </div>
-      </header>
-
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="py-12 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border-b border-white/10">
-          <div className="container-main text-center">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl mb-4">
-              GO Companion
-            </h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-2">
-              Complete Pokémon GO Companion. Accurate data directly from the GameMaster. Nothing else.
-            </p>
-            <p className="text-sm text-gray-500 max-w-2xl mx-auto mb-8">
-              This site is not affiliated with Niantic, The Pokémon Company, or Nintendo. All data is sourced from the official Pokémon GO GameMaster and other publicly available sources.
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Link href="/db" className="btn-primary text-lg px-8 py-3">
-                🔍 Explore Pokedex
-              </Link>
-              <Link href="/iv-calculator" className="btn-secondary text-lg px-8 py-3">
-                🧮 IV Calculator
-              </Link>
-            </div>
-          </div>
-        </section>
+      </section>
 
         {/* Quick Stats */}
         <section className="py-8 border-b border-white/10">
           <div className="container-main">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-              <div className="card p-4 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+              <div className="card p-3 sm:p-4 text-center">
                 <p className="text-3xl font-bold text-yellow-400">{allPokemon.length}</p>
                 <p className="text-sm text-gray-400">Pokemon Forms</p>
               </div>
@@ -190,7 +147,7 @@ export default function HomePage() {
         <section className="py-8 border-b border-white/10">
           <div className="container-main">
             <h2 className="text-2xl font-bold mb-6 text-center">Explore Pokemon GO Data</h2>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
               {POKEDEX_TOOLS.map((tool) => (
                 <Link key={tool.href} href={tool.href} className="card p-4 text-center hover:bg-white/10 transition-colors">
                   <div className="text-3xl mb-2">{tool.icon}</div>
@@ -368,7 +325,7 @@ export default function HomePage() {
         </section>
 
         {/* About Data */}
-        <section className="py-8 bg-slate-900/50 border-y border-white/10">
+        <section className="py-8 bg-slate-900/50 border-t border-white/10">
           <div className="container-main text-center">
             <h2 className="text-2xl font-bold mb-4">About the Data</h2>
             <p className="text-gray-400 max-w-2xl mx-auto mb-8">
@@ -386,55 +343,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-slate-900 border-t border-white/10 py-12 px-4">
-        <div className="container-main">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <h4 className="font-semibold mb-4">GO Companion</h4>
-              <p className="text-gray-400 text-sm mb-4">
-                Your complete Pokémon GO companion with accurate data sourced from the official GameMaster and public APIs.
-              </p>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/pokedex" className="hover:text-white">Pokedex</Link></li>
-                <li><Link href="/move-pool" className="hover:text-white">Move Pool</Link></li>
-                <li><Link href="/type-chart" className="hover:text-white">Type Chart</Link></li>
-                <li><Link href="/iv-calculator" className="hover:text-white">IV Calculator</Link></li>
-                <li><Link href="/db" className="hover:text-white">Database</Link></li>
-                <li><Link href="/db/best/raid-attackers" className="hover:text-white">Tier Lists</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Features</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/db/best/great-league" className="hover:text-white">Great League</Link></li>
-                <li><Link href="/db/best/ultra-league" className="hover:text-white">Ultra League</Link></li>
-                <li><Link href="/db/best/master-league" className="hover:text-white">Master League</Link></li>
-                <li><Link href="/db/best/attackers-per-type" className="hover:text-white">Per Type Attackers</Link></li>
-                <li><Link href="/db/best/dynamax-attackers-per-type" className="hover:text-white">Dynamax Attackers</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Pokemon Data</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link href="/db/pokemon-list/gen-1" className="hover:text-white">Gen 1 (Kanto)</Link></li>
-                <li><Link href="/db/pokemon-list/gen-5" className="hover:text-white">Gen 5 (Unova)</Link></li>
-                <li><Link href="/db/pokemon-list/gen-8" className="hover:text-white">Gen 8 (Galar)</Link></li>
-                <li><Link href="/db/pokemon-list/gen-9" className="hover:text-white">Gen 9 (Paldea)</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-white/10 mt-8 pt-6 text-center text-sm text-gray-500">
-            <p>Pokémon GO is a trademark of Nintendo / Creatures Inc. / The Pokémon Company.</p>
-            <p className="mt-1">© 2026 GO Companion. This site is not affiliated with Niantic, The Pokémon Company, or Nintendo.</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

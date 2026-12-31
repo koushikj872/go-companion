@@ -3,7 +3,7 @@ import Link from "next/link";
 import { NewsFeed } from "@/components/ui/NewsFeed";
 
 export const metadata: Metadata = {
-  title: "Pokémon GO News & Announcements | GO Companion",
+  title: "Pokémon GO News & Announcements",
   description:
     "Latest Pokémon GO Seasons, Community Days, GO Pass updates, Research announcements, and featured event bonuses.",
 };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { MovePoolExplorer } from "@/components/ui/MovePoolExplorer";
 
 export const metadata: Metadata = {
-  title: "Move Pool & Plus Move Tracker | GO Companion",
+  title: "Move Pool & Plus Move Tracker",
   description:
     "Track new Pokémon GO moves listed on GameInfo, Mega Plus Moves (+), learnset changes, balance updates, and likely Mega recipients predicted from LeekDuck.",
 };

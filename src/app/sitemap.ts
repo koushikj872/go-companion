@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPokemon } from "@/lib/data/loaders.sitemap";
 import { IS_STAGING, SITE_URL } from "@/lib/base-path";
+import { ALL_TYPES } from "@/lib/types/game";
 
 // Required by Next.js when `output: "export"` is enabled (metadata routes are
 // implemented as route handlers internally).
@@ -20,6 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  const typeAttackerUrls = ALL_TYPES.map((type) => ({
+    url: `${SITE_URL}/db/best/attackers-per-type/${type}/`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
+
   return [
     { url: `${SITE_URL}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
     { url: `${SITE_URL}/pokedex/`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
@@ -35,12 +43,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/db/pvp/great/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/db/pvp/ultra/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/db/pvp/master/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
-    { url: `${SITE_URL}/db/best/raid-attackers/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/db/best/raid-attackers/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/db/best/attackers-per-type/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/db/best/dynamax-attackers-per-type/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
+    { url: `${SITE_URL}/db/best/gym-defenders/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
     { url: `${SITE_URL}/db/best/great-league/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/db/best/ultra-league/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/db/best/master-league/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/type-chart/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/iv-calculator/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    ...typeAttackerUrls,
     ...pokemonUrls,
   ];
 }

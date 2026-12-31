@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EggSection } from "@/components/ui/EggSection";
 
 export const metadata: Metadata = {
-  title: "Current Egg Hatch Pool | GO Companion",
+  title: "Current Egg Hatch Pool",
   description:
     "Current Pokémon GO 1km, 2km, 5km, 7km, 10km, 12km, and Adventure Sync Egg hatch pools with Level 20 CP ranges and shiny odds.",
 };

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { RaidBossShowcase } from "@/components/ui/RaidBossShowcase";
 
 export const metadata: Metadata = {
-  title: "Current Raid Bosses | GO Companion",
+  title: "Current Raid Bosses",
   description:
     "Active 1-Star, 3-Star, 5-Star, Mega, and Shadow Raid Bosses in Pokémon GO with catch CPs, weather boost ranges, types, and shiny availability.",
 };

@@ -1,0 +1,22 @@
+{
+  "name": "GO Companion — Pokémon GO Helper",
+  "short_name": "GO Companion",
+  "description": "Free Pokémon GO companion: Pokédex, Live Raid Counters, Move Pool & Plus Moves, Events, PvP rankings, IV calculator, and Type Chart.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

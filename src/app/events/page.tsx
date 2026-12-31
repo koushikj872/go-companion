@@ -5,7 +5,7 @@ import { RaidBossShowcase } from "@/components/ui/RaidBossShowcase";
 import { EggSection } from "@/components/ui/EggSection";
 
 export const metadata: Metadata = {
-  title: "Live Events, Raid Bosses & Eggs | GO Companion",
+  title: "Live Events, Raid Bosses & Eggs",
   description:
     "Current Pokémon GO live events, active raid bosses, and egg hatch pools powered by LeekDuck.",
 };

@@ -39,10 +39,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pokemon = getPokemonById(id);
   if (!pokemon) return { title: "Not Found" };
   return {
-    title: `${pokemon.name} (#${pokemon.pokedexNumber}) | GO Companion`,
+    title: `${pokemon.name} (#${pokemon.pokedexNumber})`,
     description: `${pokemon.name} (#${pokemon.pokedexNumber}) — ${pokemon.types.join("/")} type. Base stats: ${pokemon.baseAttack}/${pokemon.baseDefense}/${pokemon.baseStamina}. Max CP: ${pokemon.maxCP}.`,
     openGraph: {
-      title: `${pokemon.name} | GO Companion`,
+      title: `${pokemon.name} — GO Companion`,
       description: `Base stats: ${pokemon.baseAttack}/${pokemon.baseDefense}/${pokemon.baseStamina} | Max CP: ${pokemon.maxCP}`,
       images: [pokemon.customSpriteUrl || `${POKEAPI_SPRITE_BASE}/${pokemon.pokedexNumber}.png`],
     },

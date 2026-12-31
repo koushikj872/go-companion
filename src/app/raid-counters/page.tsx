@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LiveRaidCounters } from "@/components/ui/LiveRaidCounters";
 
 export const metadata: Metadata = {
-  title: "Live Raid Counters | GO Companion",
+  title: "Live Raid Counters",
   description:
     "Best raid counters for current active Pokémon GO Raid Bosses (Mega, 5-Star, Shadow, 3-Star, 1-Star) with double weaknesses, weather boost, Party Power, and trainer estimator.",
 };
