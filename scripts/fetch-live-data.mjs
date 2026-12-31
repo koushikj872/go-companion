@@ -11,6 +11,8 @@ import {
   selectActiveRaidRotation,
   parseLeekDuckRaidHtml,
   parseLeekDuckEggsHtml,
+  parseLeekDuckRocketHtml,
+  normalizeLegacyRocketJson,
 } from "../src/lib/data/leekduck-parser.mjs";
 import { buildAndWriteMovePool } from "./generate-move-pool.mjs";
 
@@ -237,10 +239,60 @@ async function syncEggPools() {
   }
 }
 
+async function syncRocketLineups() {
+  try {
+    const html = await fetchText("https://leekduck.com/rocket-lineups/").catch(() => null);
+    if (html) {
+      const profiles = parseLeekDuckRocketHtml(html);
+      if (profiles.length >= 10) {
+        writeSnapshot(
+          "rocket_lineups.json",
+          {
+            updatedAt: new Date().toISOString(),
+            source: "https://leekduck.com/rocket-lineups/",
+            profiles,
+          },
+          `${profiles.length} trainers via leekduck.com/rocket-lineups`
+        );
+        return true;
+      }
+    }
+
+    const legacy = await fetchJson(
+      "https://raw.githubusercontent.com/pokelitee/leak-duck/data/rocket_lineups.json"
+    ).catch(() => null);
+    if (legacy) {
+      const profiles = normalizeLegacyRocketJson(legacy);
+      if (profiles.length > 0) {
+        writeSnapshot(
+          "rocket_lineups.json",
+          {
+            updatedAt: new Date().toISOString(),
+            source: "https://raw.githubusercontent.com/pokelitee/leak-duck/data/rocket_lineups.json",
+            profiles,
+          },
+          `${profiles.length} trainers via leak-duck`
+        );
+        return true;
+      }
+    }
+
+    throw new Error("All Rocket lineup sources returned empty payloads");
+  } catch (err) {
+    keepOrFallback("rocket_lineups.json", err);
+    return false;
+  }
+}
+
 async function main() {
-  const results = await Promise.all([syncEvents(), syncRaidBosses(), syncEggPools()]);
+  const results = await Promise.all([
+    syncEvents(),
+    syncRaidBosses(),
+    syncEggPools(),
+    syncRocketLineups(),
+  ]);
   const okCount = results.filter(Boolean).length;
-  console.log(`Done live sync (${okCount}/3 updated).`);
+  console.log(`Done live sync (${okCount}/4 updated).`);
   try {
     await buildAndWriteMovePool();
   } catch (err) {

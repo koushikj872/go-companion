@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T15:18:23.145Z",
+  "generatedAt": "2026-12-31T10:31:59.567Z",
   "gameInfoGeneratedAt": "2026-12-30T13:03:45.252Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
@@ -158,7 +158,7 @@
       "eventUrl": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
       "start": "2027-01-09T14:00:00.000",
       "end": "2027-01-09T17:00:00.000",
-      "fetchedAt": "2026-12-30T12:18:36.773Z"
+      "fetchedAt": "2026-12-31T10:31:57.261Z"
     },
     "january-communitydayclassic2027": {
       "featuredAttacks": [
@@ -221,6 +221,84 @@
       "start": "2027-01-30T14:00:00.000",
       "end": "2027-01-30T17:00:00.000",
       "fetchedAt": "2026-12-30T12:18:37.233Z"
+    },
+    "mega-glalie-in-mega-raids-december-2026": {
+      "featuredAttacks": [],
+      "megaSubjects": [
+        "Mega Glalie"
+      ],
+      "isSuperMega": false,
+      "eventName": "Mega Glalie in Mega Raids",
+      "eventType": "raid-battles",
+      "eventUrl": "https://leekduck.com/events/mega-glalie-in-mega-raids-december-2026/",
+      "start": "2026-12-23T06:00:00.000",
+      "end": "2026-12-29T22:00:00.000",
+      "fetchedAt": "2026-12-31T10:31:55.718Z"
+    },
+    "mega-falinks-in-mega-raids-december-2026": {
+      "featuredAttacks": [],
+      "megaSubjects": [
+        "Mega Falinks"
+      ],
+      "isSuperMega": false,
+      "eventName": "Mega Falinks in Mega Raids",
+      "eventType": "raid-battles",
+      "eventUrl": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
+      "start": "2026-12-30T06:00:00.000",
+      "end": "2027-01-05T22:00:00.000",
+      "fetchedAt": "2026-12-31T10:31:56.518Z"
+    },
+    "raidhour20270106": {
+      "featuredAttacks": [],
+      "megaSubjects": [
+        "Mega Latios"
+      ],
+      "isSuperMega": false,
+      "eventName": "Mega Latios Raid Hour",
+      "eventType": "raid-hour",
+      "eventUrl": "https://leekduck.com/events/raidhour20270106/",
+      "start": "2027-01-06T18:00:00.000",
+      "end": "2027-01-06T19:00:00.000",
+      "fetchedAt": "2026-12-31T10:31:57.897Z"
+    },
+    "raidhour20270113": {
+      "featuredAttacks": [],
+      "megaSubjects": [
+        "Mega Latias"
+      ],
+      "isSuperMega": false,
+      "eventName": "Mega Latias Raid Hour",
+      "eventType": "raid-hour",
+      "eventUrl": "https://leekduck.com/events/raidhour20270113/",
+      "start": "2027-01-13T18:00:00.000",
+      "end": "2027-01-13T19:00:00.000",
+      "fetchedAt": "2026-12-31T10:31:58.168Z"
+    },
+    "mega-latios-in-mega-raids-january-2027": {
+      "featuredAttacks": [],
+      "megaSubjects": [
+        "Mega Latios"
+      ],
+      "isSuperMega": false,
+      "eventName": "Mega Latios in Mega Raids",
+      "eventType": "raid-battles",
+      "eventUrl": "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/",
+      "start": "2027-01-06T06:00:00.000",
+      "end": "2027-01-12T22:00:00.000",
+      "fetchedAt": "2026-12-31T10:31:59.001Z"
+    },
+    "mega-latias-in-mega-raids-january-2027": {
+      "featuredAttacks": [],
+      "megaSubjects": [
+        "Mega Latias"
+      ],
+      "isSuperMega": false,
+      "eventName": "Mega Latias in Mega Raids",
+      "eventType": "raid-battles",
+      "eventUrl": "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/",
+      "start": "2027-01-13T06:00:00.000",
+      "end": "2027-01-19T22:00:00.000",
+      "fetchedAt": "2026-12-31T10:31:59.549Z"
     }
   },
   "entries": [

@@ -12,6 +12,7 @@ const navItems = [
   { href: "/events", label: "Events" },
   { href: "/raid-bosses", label: "Raid Bosses" },
   { href: "/raid-counters", label: "Counters" },
+  { href: "/rocket", label: "Rocket" },
   { href: "/eggs", label: "Eggs" },
   { href: "/news", label: "News" },
   { href: "/db/pvp", label: "PvP" },

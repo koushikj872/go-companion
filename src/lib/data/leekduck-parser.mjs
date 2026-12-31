@@ -15,6 +15,9 @@ const HTML_ENTITY_MAP = {
   "&ndash;": "–",
   "&mdash;": "—",
   "&rsquo;": "’",
+  "&lsquo;": "‘",
+  "&ldquo;": '"',
+  "&rdquo;": '"',
 };
 
 /** Decode common HTML entities and collapse whitespace. */
@@ -22,7 +25,7 @@ export function decodeHtmlText(raw) {
   if (!raw) return "";
   return String(raw)
     .replace(/<[^>]+>/g, " ")
-    .replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp|ndash|mdash|rsquo);/g, (m) => HTML_ENTITY_MAP[m] || m)
+    .replace(/&(?:amp|lt|gt|quot|#39|apos|nbsp|ndash|mdash|rsquo|lsquo|ldquo|rdquo);/g, (m) => HTML_ENTITY_MAP[m] || m)
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/\s+/g, " ")
     .trim();
@@ -218,7 +221,6 @@ export function parseLeekDuckRaidHtml(html, options = {}) {
 
   return grouped;
 }
-
 /**
  * Parse LeekDuck's `/eggs/` HTML page into pool-keyed egg entries compatible with `egg_pool.json`.
  */
@@ -279,4 +281,195 @@ export function parseLeekDuckEggsHtml(html) {
   }
 
   return grouped;
+}
+
+/**
+ * Parse `https://leekduck.com/rocket-lineups/` HTML into structured trainer profiles
+ * (Giovanni, Leaders Cliff/Arlo/Sierra, Grunts with dialogue quotes, and Decoy Grunt).
+ */
+export function parseLeekDuckRocketHtml(html) {
+  if (typeof html !== "string" || !html.includes("rocket-profile")) return [];
+
+  const blocks = html.split('<div class="rocket-profile"').slice(1);
+  const profiles = [];
+
+  for (const rawBlock of blocks) {
+    // Cut off any trailing markup after the profile container
+    const endMarker = rawBlock.indexOf('<div class="rocket-profile"');
+    const block = endMarker >= 0 ? rawBlock.slice(0, endMarker) : rawBlock;
+
+    const nameMatch = block.match(/<div class="name">([\s\S]*?)<\/div>/i);
+    const name = nameMatch ? decodeHtmlText(nameMatch[1]) : "";
+    if (!name) continue;
+
+    const titleMatch = block.match(/<div class="title">([\s\S]*?)<\/div>/i);
+    const title = titleMatch ? decodeHtmlText(titleMatch[1]) : "Team GO Rocket";
+
+    const quoteMatch = block.match(/<span class="quote-text">([\s\S]*?)<\/span>/i);
+    const quote = quoteMatch ? decodeHtmlText(quoteMatch[1]) : "";
+
+    const photoMatch = block.match(/<span class="photo">[\s\S]*?<img[^>]*src="([^"]+)"/i);
+    const rawAvatar = photoMatch ? photoMatch[1].trim() : null;
+    const avatarUrl = rawAvatar
+      ? rawAvatar.startsWith("http")
+        ? rawAvatar
+        : `https://leekduck.com${rawAvatar.startsWith("/") ? "" : "/"}${rawAvatar}`
+      : null;
+
+    const typeMatch = block.match(/<span class="type">[\s\S]*?type_symbols\/([a-z]+)\.png/i);
+    const type = typeMatch ? typeMatch[1].toLowerCase() : null;
+
+    const nameLower = name.toLowerCase();
+    const role =
+      nameLower === "giovanni"
+        ? "boss"
+        : ["cliff", "arlo", "sierra"].includes(nameLower)
+        ? "leader"
+        : nameLower.includes("decoy")
+        ? "decoy"
+        : "grunt";
+
+    const slotChunks = block.split(/<div class="slot\s*/i).slice(1);
+    const slots = [];
+
+    for (const chunk of slotChunks) {
+      const classEnd = chunk.indexOf('"');
+      const slotClasses = classEnd >= 0 ? chunk.slice(0, classEnd) : "";
+      const isEncounter = /\bencounter\b/i.test(slotClasses);
+
+      const numMatch = chunk.match(/<span class="number">(\d+)<\/span>/i);
+      const slotNum = numMatch ? Number(numMatch[1]) : slots.length + 1;
+
+      const monBlocks = chunk.split('<span class="shadow-pokemon"').slice(1);
+      const pokemon = [];
+
+      for (const monHtml of monBlocks) {
+        const pokeMatch = monHtml.match(/data-pokemon="([^"]+)"/i);
+        const monName = pokeMatch ? decodeHtmlText(pokeMatch[1]) : "";
+        if (!monName) continue;
+
+        const t1Match = monHtml.match(/data-type1="([^"]*)"/i);
+        const t2Match = monHtml.match(/data-type2="([^"]*)"/i);
+        const types = [t1Match?.[1], t2Match?.[1]]
+          .map((t) => String(t || "").trim().toLowerCase())
+          .filter((t) => t && t !== "none");
+
+        const parseWeak = (attr) => {
+          const m = monHtml.match(new RegExp(`data-${attr}="([^"]*)"`, "i"));
+          if (!m || !m[1].trim()) return [];
+          return m[1]
+            .split(",")
+            .map((t) => t.trim().toLowerCase())
+            .filter(Boolean);
+        };
+
+        const imgMatch = monHtml.match(/<img[^>]*class="pokemon-image"[^>]*src="([^"]+)"/i);
+        const rawImg = imgMatch ? imgMatch[1].trim() : null;
+        const assetUrl = rawImg
+          ? rawImg.startsWith("http")
+            ? rawImg
+            : `https://leekduck.com${rawImg.startsWith("/") ? "" : "/"}${rawImg}`
+          : null;
+
+        const shiny = /class="shiny-icon"|use href="#shiny-icon"/i.test(monHtml);
+
+        // Extract dex ID from `pm53.icon.png` or `pm53_f...` when present
+        const pmMatch = (assetUrl || "").match(/pm(\d+)(?:[._]|$)/i);
+        const pokedexNumber = pmMatch ? Number(pmMatch[1]) : null;
+
+        pokemon.push({
+          name: monName,
+          pokedexNumber,
+          types,
+          doubleWeaknesses: parseWeak("double-weaknesses"),
+          singleWeaknesses: parseWeak("single-weaknesses"),
+          shiny,
+          assetUrl,
+        });
+      }
+
+      if (pokemon.length > 0) {
+        slots.push({ slot: slotNum, isEncounter, pokemon });
+      }
+    }
+
+    if (slots.length > 0) {
+      profiles.push({
+        id: name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, ""),
+        name,
+        title,
+        role,
+        type,
+        quote,
+        avatarUrl,
+        slots,
+      });
+    }
+  }
+
+  return profiles;
+}
+
+/**
+ * Convert `pokelitee/leak-duck` fallback `rocket_lineups.json` object into the normalized array format.
+ */
+export function normalizeLegacyRocketJson(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return [];
+  const profiles = [];
+  for (const [name, slotList] of Object.entries(raw)) {
+    if (!Array.isArray(slotList)) continue;
+    const nameLower = name.toLowerCase();
+    const role =
+      nameLower === "giovanni"
+        ? "boss"
+        : ["cliff", "arlo", "sierra"].includes(nameLower)
+        ? "leader"
+        : nameLower.includes("decoy")
+        ? "decoy"
+        : "grunt";
+    const typeMatch = nameLower.match(/^([a-z]+)-type\b/);
+    const slots = slotList
+      .filter((s) => s && Array.isArray(s.pokemons))
+      .map((s) => ({
+        slot: Number(s.slot || 1),
+        isEncounter: Boolean(s.is_encounter),
+        pokemon: s.pokemons.map((pm) => {
+          const url = typeof pm.asset_url === "string" ? pm.asset_url : null;
+          const pmMatch = (url || "").match(/pm(\d+)(?:[._]|$)/i);
+          return {
+            name: String(pm.name || ""),
+            pokedexNumber: pmMatch ? Number(pmMatch[1]) : null,
+            types: [],
+            doubleWeaknesses: [],
+            singleWeaknesses: [],
+            shiny: Boolean(pm.shiny_available),
+            assetUrl: url,
+          };
+        }),
+      }));
+    if (slots.length > 0) {
+      profiles.push({
+        id: name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, ""),
+        name,
+        title:
+          role === "boss"
+            ? "Team GO Rocket Boss"
+            : role === "leader"
+            ? "Team GO Rocket Leader"
+            : "Team GO Rocket Grunt",
+        role,
+        type: typeMatch ? typeMatch[1] : null,
+        quote: "",
+        avatarUrl: null,
+        slots,
+      });
+    }
+  }
+  return profiles;
 }

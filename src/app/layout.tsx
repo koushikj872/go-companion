@@ -169,6 +169,7 @@ export default function RootLayout({
                 <ul className="space-y-1.5 text-xs text-gray-400">
                   <li><Link href="/events" className="hover:text-yellow-400">Events</Link></li>
                   <li><Link href="/raid-bosses" className="hover:text-yellow-400">Raid Bosses</Link></li>
+                  <li><Link href="/rocket" className="hover:text-yellow-400">Rocket Hub</Link></li>
                   <li><Link href="/eggs" className="hover:text-yellow-400">Eggs</Link></li>
                   <li><Link href="/iv-calculator" className="hover:text-yellow-400">IV Calculator</Link></li>
                 </ul>

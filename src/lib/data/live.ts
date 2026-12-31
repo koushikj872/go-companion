@@ -1048,3 +1048,44 @@ export async function fetchLiveMovePool(): Promise<LiveMovePool> {
     return snapshot;
   }
 }
+
+export interface LiveRocketMon {
+  name: string;
+  pokedexNumber: number | null;
+  types: PokemonType[];
+  doubleWeaknesses: PokemonType[];
+  singleWeaknesses: PokemonType[];
+  shiny: boolean;
+  assetUrl: string | null;
+}
+
+export interface LiveRocketSlot {
+  slot: number;
+  isEncounter: boolean;
+  pokemon: LiveRocketMon[];
+}
+
+export interface LiveRocketProfile {
+  id: string;
+  name: string;
+  title: string;
+  role: "boss" | "leader" | "grunt" | "decoy";
+  type: PokemonType | null;
+  quote: string;
+  avatarUrl: string | null;
+  slots: LiveRocketSlot[];
+}
+
+export interface LiveRocketSnapshot {
+  updatedAt: string;
+  source: string;
+  profiles: LiveRocketProfile[];
+}
+
+export async function fetchLiveRocketLineups(): Promise<LiveRocketSnapshot> {
+  const data = await fetchBakedSnapshot<LiveRocketSnapshot>("/data/live/rocket_lineups.json");
+  if (!data || !Array.isArray(data.profiles)) {
+    return { updatedAt: "", source: "https://leekduck.com/rocket-lineups/", profiles: [] };
+  }
+  return data;
+}

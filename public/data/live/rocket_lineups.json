@@ -1,0 +1,4201 @@
+{
+  "updatedAt": "2026-12-31T10:31:52.972Z",
+  "source": "https://leekduck.com/rocket-lineups/",
+  "profiles": [
+    {
+      "id": "giovanni",
+      "name": "Giovanni",
+      "title": "Team GO Rocket Boss",
+      "role": "boss",
+      "type": null,
+      "quote": "I will not tolerate your interference.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/boss-giovanni.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Persian",
+              "pokedexNumber": 53,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm53.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Kangaskhan",
+              "pokedexNumber": 115,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm115.icon.png"
+            },
+            {
+              "name": "Rhyperior",
+              "pokedexNumber": 464,
+              "types": [
+                "ground",
+                "rock"
+              ],
+              "doubleWeaknesses": [
+                "water",
+                "grass"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm464.icon.png"
+            },
+            {
+              "name": "Machamp",
+              "pokedexNumber": 68,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm68.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Zekrom",
+              "pokedexNumber": 644,
+              "types": [
+                "dragon",
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ice",
+                "ground",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm644.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cliff",
+      "name": "Cliff",
+      "title": "Team GO Rocket Leader",
+      "role": "leader",
+      "type": null,
+      "quote": "My strength comes from my loyalty to Team GO Rocket.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/leader-cliff.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Cubone",
+              "pokedexNumber": 104,
+              "types": [
+                "ground"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm104.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Snorlax",
+              "pokedexNumber": 143,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm143.icon.png"
+            },
+            {
+              "name": "Golurk",
+              "pokedexNumber": 623,
+              "types": [
+                "ground",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm623.icon.png"
+            },
+            {
+              "name": "Galarian Weezing",
+              "pokedexNumber": 110,
+              "types": [
+                "poison",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm110.fGALARIAN.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Tyranitar",
+              "pokedexNumber": 248,
+              "types": [
+                "rock",
+                "dark"
+              ],
+              "doubleWeaknesses": [
+                "fighting"
+              ],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ground",
+                "bug",
+                "steel",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm248.icon.png"
+            },
+            {
+              "name": "Camerupt",
+              "pokedexNumber": 323,
+              "types": [
+                "fire",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "water"
+              ],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm323.icon.png"
+            },
+            {
+              "name": "Gallade",
+              "pokedexNumber": 475,
+              "types": [
+                "psychic",
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "ghost",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm475.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arlo",
+      "name": "Arlo",
+      "title": "Team GO Rocket Leader",
+      "role": "leader",
+      "type": null,
+      "quote": "It's time to learn your place in the world.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/leader-arlo.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Alolan Grimer",
+              "pokedexNumber": 88,
+              "types": [
+                "poison",
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm88.fALOLA.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Steelix",
+              "pokedexNumber": 208,
+              "types": [
+                "steel",
+                "ground"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "water",
+                "fighting",
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm208.icon.png"
+            },
+            {
+              "name": "Golurk",
+              "pokedexNumber": 623,
+              "types": [
+                "ground",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm623.icon.png"
+            },
+            {
+              "name": "Slowbro",
+              "pokedexNumber": 80,
+              "types": [
+                "water",
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm80.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Alakazam",
+              "pokedexNumber": 65,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm65.icon.png"
+            },
+            {
+              "name": "Charizard",
+              "pokedexNumber": 6,
+              "types": [
+                "fire",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "rock"
+              ],
+              "singleWeaknesses": [
+                "water",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm6.icon.png"
+            },
+            {
+              "name": "Scizor",
+              "pokedexNumber": 212,
+              "types": [
+                "bug",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fire"
+              ],
+              "singleWeaknesses": [],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm212.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sierra",
+      "name": "Sierra",
+      "title": "Team GO Rocket Leader",
+      "role": "leader",
+      "type": null,
+      "quote": "I envy you—you get to battle me!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/leader-sierra.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Pancham",
+              "pokedexNumber": 674,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm674.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Blastoise",
+              "pokedexNumber": 9,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm9.icon.png"
+            },
+            {
+              "name": "Flygon",
+              "pokedexNumber": 330,
+              "types": [
+                "ground",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm330.icon.png"
+            },
+            {
+              "name": "Ferrothorn",
+              "pokedexNumber": 598,
+              "types": [
+                "grass",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fire"
+              ],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm598.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Milotic",
+              "pokedexNumber": 350,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm350.icon.png"
+            },
+            {
+              "name": "Houndoom",
+              "pokedexNumber": 229,
+              "types": [
+                "dark",
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "fighting",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm229.icon.png"
+            },
+            {
+              "name": "Steelix",
+              "pokedexNumber": 208,
+              "types": [
+                "steel",
+                "ground"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "water",
+                "fighting",
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm208.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "normal-type-male-grunt",
+      "name": "Normal-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "normal",
+      "quote": "Normal does not mean weak.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Teddiursa",
+              "pokedexNumber": 216,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm216.icon.png"
+            },
+            {
+              "name": "Hoothoot",
+              "pokedexNumber": 163,
+              "types": [
+                "normal",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm163.icon.png"
+            },
+            {
+              "name": "Porygon",
+              "pokedexNumber": 137,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm137.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Loudred",
+              "pokedexNumber": 294,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm294.icon.png"
+            },
+            {
+              "name": "Stufful",
+              "pokedexNumber": 759,
+              "types": [
+                "normal",
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting",
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm759.icon.png"
+            },
+            {
+              "name": "Starly",
+              "pokedexNumber": 396,
+              "types": [
+                "normal",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm396.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Ursaring",
+              "pokedexNumber": 217,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm217.icon.png"
+            },
+            {
+              "name": "Swellow",
+              "pokedexNumber": 277,
+              "types": [
+                "normal",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm277.icon.png"
+            },
+            {
+              "name": "Kangaskhan",
+              "pokedexNumber": 115,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm115.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fire-type-female-grunt",
+      "name": "Fire-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "fire",
+      "quote": "Do you know how hot Pokémon fire breath can get?",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Litwick",
+              "pokedexNumber": 607,
+              "types": [
+                "ghost",
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm607.icon.png"
+            },
+            {
+              "name": "Ponyta",
+              "pokedexNumber": 77,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm77.icon.png"
+            },
+            {
+              "name": "Torchic",
+              "pokedexNumber": 255,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm255.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Magmar",
+              "pokedexNumber": 126,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm126.icon.png"
+            },
+            {
+              "name": "Blaziken",
+              "pokedexNumber": 257,
+              "types": [
+                "fire",
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "flying",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm257.icon.png"
+            },
+            {
+              "name": "Camerupt",
+              "pokedexNumber": 323,
+              "types": [
+                "fire",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "water"
+              ],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm323.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Darmanitan",
+              "pokedexNumber": 555,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm555.fSTANDARD.icon.png"
+            },
+            {
+              "name": "Delphox",
+              "pokedexNumber": 655,
+              "types": [
+                "fire",
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm655.icon.png"
+            },
+            {
+              "name": "Magmortar",
+              "pokedexNumber": 467,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm467.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-type-female-grunt",
+      "name": "Water-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "water",
+      "quote": "These waters are treacherous!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Mudkip",
+              "pokedexNumber": 258,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm258.icon.png"
+            },
+            {
+              "name": "Tentacool",
+              "pokedexNumber": 72,
+              "types": [
+                "water",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ground",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm72.icon.png"
+            },
+            {
+              "name": "Krabby",
+              "pokedexNumber": 98,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm98.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Dewpider",
+              "pokedexNumber": 751,
+              "types": [
+                "water",
+                "bug"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "flying",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm751.icon.png"
+            },
+            {
+              "name": "Swampert",
+              "pokedexNumber": 260,
+              "types": [
+                "water",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "grass"
+              ],
+              "singleWeaknesses": [],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm260.icon.png"
+            },
+            {
+              "name": "Sharpedo",
+              "pokedexNumber": 319,
+              "types": [
+                "water",
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "bug",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm319.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Walrein",
+              "pokedexNumber": 365,
+              "types": [
+                "ice",
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm365.icon.png"
+            },
+            {
+              "name": "Greninja",
+              "pokedexNumber": 658,
+              "types": [
+                "water",
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "bug",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm658.icon.png"
+            },
+            {
+              "name": "Tentacruel",
+              "pokedexNumber": 73,
+              "types": [
+                "water",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ground",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm73.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-type-male-grunt",
+      "name": "Water-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "water",
+      "quote": "These waters are treacherous!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Magikarp",
+              "pokedexNumber": 129,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm129.icon.png"
+            },
+            {
+              "name": "Feebas",
+              "pokedexNumber": 349,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm349.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Magikarp",
+              "pokedexNumber": 129,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm129.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Magikarp",
+              "pokedexNumber": 129,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm129.icon.png"
+            },
+            {
+              "name": "Gyarados",
+              "pokedexNumber": 130,
+              "types": [
+                "water",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "electric"
+              ],
+              "singleWeaknesses": [
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm130.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electric-type-female-grunt",
+      "name": "Electric-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "electric",
+      "quote": "Get ready to be shocked!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Voltorb",
+              "pokedexNumber": 100,
+              "types": [
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm100.icon.png"
+            },
+            {
+              "name": "Shinx",
+              "pokedexNumber": 403,
+              "types": [
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm403.icon.png"
+            },
+            {
+              "name": "Helioptile",
+              "pokedexNumber": 694,
+              "types": [
+                "electric",
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting",
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm694.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Electabuzz",
+              "pokedexNumber": 125,
+              "types": [
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm125.icon.png"
+            },
+            {
+              "name": "Magnemite",
+              "pokedexNumber": 81,
+              "types": [
+                "electric",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "fighting"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm81.icon.png"
+            },
+            {
+              "name": "Alolan Geodude",
+              "pokedexNumber": 74,
+              "types": [
+                "rock",
+                "electric"
+              ],
+              "doubleWeaknesses": [
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "fighting"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm74.fALOLA.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Luxray",
+              "pokedexNumber": 405,
+              "types": [
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm405.icon.png"
+            },
+            {
+              "name": "Ampharos",
+              "pokedexNumber": 181,
+              "types": [
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm181.icon.png"
+            },
+            {
+              "name": "Galvantula",
+              "pokedexNumber": 596,
+              "types": [
+                "bug",
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm596.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grass-type-male-grunt",
+      "name": "Grass-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "grass",
+      "quote": "Don't tangle with us!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Phantump",
+              "pokedexNumber": 708,
+              "types": [
+                "ghost",
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm708.icon.png"
+            },
+            {
+              "name": "Fomantis",
+              "pokedexNumber": 753,
+              "types": [
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "poison",
+                "flying",
+                "bug"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm753.icon.png"
+            },
+            {
+              "name": "Tangela",
+              "pokedexNumber": 114,
+              "types": [
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "poison",
+                "flying",
+                "bug"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm114.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Lileep",
+              "pokedexNumber": 345,
+              "types": [
+                "rock",
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "bug",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm345.icon.png"
+            },
+            {
+              "name": "Sceptile",
+              "pokedexNumber": 254,
+              "types": [
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "poison",
+                "flying",
+                "bug"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm254.icon.png"
+            },
+            {
+              "name": "Morelull",
+              "pokedexNumber": 755,
+              "types": [
+                "grass",
+                "fairy"
+              ],
+              "doubleWeaknesses": [
+                "poison"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm755.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Chesnaught",
+              "pokedexNumber": 652,
+              "types": [
+                "grass",
+                "fighting"
+              ],
+              "doubleWeaknesses": [
+                "flying"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "poison",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm652.icon.png"
+            },
+            {
+              "name": "Trevenant",
+              "pokedexNumber": 709,
+              "types": [
+                "ghost",
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm709.icon.png"
+            },
+            {
+              "name": "Cradily",
+              "pokedexNumber": 346,
+              "types": [
+                "rock",
+                "grass"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "bug",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm346.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ice-type-female-grunt",
+      "name": "Ice-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "ice",
+      "quote": "You're gonna be frozen in your tracks.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Seel",
+              "pokedexNumber": 86,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm86.icon.png"
+            },
+            {
+              "name": "Delibird",
+              "pokedexNumber": 225,
+              "types": [
+                "ice",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "rock"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "electric",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm225.icon.png"
+            },
+            {
+              "name": "Spheal",
+              "pokedexNumber": 363,
+              "types": [
+                "ice",
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm363.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Sealeo",
+              "pokedexNumber": 364,
+              "types": [
+                "ice",
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm364.icon.png"
+            },
+            {
+              "name": "Froslass",
+              "pokedexNumber": 478,
+              "types": [
+                "ice",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "rock",
+                "ghost",
+                "dark",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm478.icon.png"
+            },
+            {
+              "name": "Alolan Ninetales",
+              "pokedexNumber": 38,
+              "types": [
+                "ice",
+                "fairy"
+              ],
+              "doubleWeaknesses": [
+                "steel"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "poison",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm38.fALOLA.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Aurorus",
+              "pokedexNumber": 699,
+              "types": [
+                "rock",
+                "ice"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "steel"
+              ],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm699.icon.png"
+            },
+            {
+              "name": "Froslass",
+              "pokedexNumber": 478,
+              "types": [
+                "ice",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "rock",
+                "ghost",
+                "dark",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm478.icon.png"
+            },
+            {
+              "name": "Glalie",
+              "pokedexNumber": 362,
+              "types": [
+                "ice"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "fighting",
+                "rock",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm362.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fighting-type-female-grunt",
+      "name": "Fighting-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "fighting",
+      "quote": "This buff physique isn't just for show!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Timburr",
+              "pokedexNumber": 532,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm532.icon.png"
+            },
+            {
+              "name": "Mankey",
+              "pokedexNumber": 56,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm56.icon.png"
+            },
+            {
+              "name": "Makuhita",
+              "pokedexNumber": 296,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm296.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Hitmontop",
+              "pokedexNumber": 237,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm237.icon.png"
+            },
+            {
+              "name": "Hitmonlee",
+              "pokedexNumber": 106,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm106.icon.png"
+            },
+            {
+              "name": "Hitmonchan",
+              "pokedexNumber": 107,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm107.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Conkeldurr",
+              "pokedexNumber": 534,
+              "types": [
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm534.icon.png"
+            },
+            {
+              "name": "Annihilape",
+              "pokedexNumber": 979,
+              "types": [
+                "fighting",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "psychic",
+                "ghost",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm979.icon.png"
+            },
+            {
+              "name": "Infernape",
+              "pokedexNumber": 392,
+              "types": [
+                "fire",
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "flying",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm392.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poison-type-female-grunt",
+      "name": "Poison-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "poison",
+      "quote": "Coiled and ready to strike!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Oddish",
+              "pokedexNumber": 43,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm43.icon.png"
+            },
+            {
+              "name": "Zubat",
+              "pokedexNumber": 41,
+              "types": [
+                "poison",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "psychic",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm41.icon.png"
+            },
+            {
+              "name": "Qwilfish",
+              "pokedexNumber": 211,
+              "types": [
+                "water",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ground",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm211.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Galarian Weezing",
+              "pokedexNumber": 110,
+              "types": [
+                "poison",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm110.fGALARIAN.icon.png"
+            },
+            {
+              "name": "Nidorino",
+              "pokedexNumber": 33,
+              "types": [
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm33.icon.png"
+            },
+            {
+              "name": "Nidorina",
+              "pokedexNumber": 30,
+              "types": [
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm30.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Weezing",
+              "pokedexNumber": 110,
+              "types": [
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm110.icon.png"
+            },
+            {
+              "name": "Toxicroak",
+              "pokedexNumber": 454,
+              "types": [
+                "poison",
+                "fighting"
+              ],
+              "doubleWeaknesses": [
+                "psychic"
+              ],
+              "singleWeaknesses": [
+                "ground",
+                "flying"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm454.icon.png"
+            },
+            {
+              "name": "Amoonguss",
+              "pokedexNumber": 591,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm591.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ground-type-male-grunt",
+      "name": "Ground-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "ground",
+      "quote": "You'll be defeated into the ground!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Rhyhorn",
+              "pokedexNumber": 111,
+              "types": [
+                "ground",
+                "rock"
+              ],
+              "doubleWeaknesses": [
+                "water",
+                "grass"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm111.icon.png"
+            },
+            {
+              "name": "Gligar",
+              "pokedexNumber": 207,
+              "types": [
+                "ground",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm207.icon.png"
+            },
+            {
+              "name": "Trapinch",
+              "pokedexNumber": 328,
+              "types": [
+                "ground"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm328.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Gligar",
+              "pokedexNumber": 207,
+              "types": [
+                "ground",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm207.icon.png"
+            },
+            {
+              "name": "Claydol",
+              "pokedexNumber": 344,
+              "types": [
+                "ground",
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice",
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm344.icon.png"
+            },
+            {
+              "name": "Vibrava",
+              "pokedexNumber": 329,
+              "types": [
+                "ground",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "dragon",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm329.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Golurk",
+              "pokedexNumber": 623,
+              "types": [
+                "ground",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm623.icon.png"
+            },
+            {
+              "name": "Hippowdon",
+              "pokedexNumber": 450,
+              "types": [
+                "ground"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm450.icon.png"
+            },
+            {
+              "name": "Flygon",
+              "pokedexNumber": 330,
+              "types": [
+                "ground",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm330.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flying-type-female-grunt",
+      "name": "Flying-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "flying",
+      "quote": "Battle against my Flying-type Pokémon!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Taillow",
+              "pokedexNumber": 276,
+              "types": [
+                "normal",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm276.icon.png"
+            },
+            {
+              "name": "Rookidee",
+              "pokedexNumber": 821,
+              "types": [
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm821.icon.png"
+            },
+            {
+              "name": "Swablu",
+              "pokedexNumber": 333,
+              "types": [
+                "normal",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm333.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Scyther",
+              "pokedexNumber": 123,
+              "types": [
+                "bug",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "rock"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "electric",
+                "ice",
+                "flying"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm123.icon.png"
+            },
+            {
+              "name": "Zubat",
+              "pokedexNumber": 41,
+              "types": [
+                "poison",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "psychic",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm41.icon.png"
+            },
+            {
+              "name": "Gligar",
+              "pokedexNumber": 207,
+              "types": [
+                "ground",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm207.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Dragonite",
+              "pokedexNumber": 149,
+              "types": [
+                "dragon",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "rock",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm149.icon.png"
+            },
+            {
+              "name": "Toucannon",
+              "pokedexNumber": 733,
+              "types": [
+                "normal",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "ice",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm733.icon.png"
+            },
+            {
+              "name": "Swanna",
+              "pokedexNumber": 581,
+              "types": [
+                "water",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "electric"
+              ],
+              "singleWeaknesses": [
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm581.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psychic-type-male-grunt",
+      "name": "Psychic-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "psychic",
+      "quote": "Are you scared of psychics that use unseen power?",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Wobbuffet",
+              "pokedexNumber": 202,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm202.icon.png"
+            },
+            {
+              "name": "Ralts",
+              "pokedexNumber": 280,
+              "types": [
+                "psychic",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "ghost",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm280.icon.png"
+            },
+            {
+              "name": "Drowzee",
+              "pokedexNumber": 96,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm96.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Drowzee",
+              "pokedexNumber": 96,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm96.icon.png"
+            },
+            {
+              "name": "Duosion",
+              "pokedexNumber": 578,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm578.icon.png"
+            },
+            {
+              "name": "Wobbuffet",
+              "pokedexNumber": 202,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm202.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Gallade",
+              "pokedexNumber": 475,
+              "types": [
+                "psychic",
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "flying",
+                "ghost",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm475.icon.png"
+            },
+            {
+              "name": "Malamar",
+              "pokedexNumber": 687,
+              "types": [
+                "dark",
+                "psychic"
+              ],
+              "doubleWeaknesses": [
+                "bug"
+              ],
+              "singleWeaknesses": [
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm687.icon.png"
+            },
+            {
+              "name": "Reuniclus",
+              "pokedexNumber": 579,
+              "types": [
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "bug",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm579.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bug-type-male-grunt",
+      "name": "Bug-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "bug",
+      "quote": "Go, my super bug Pokémon!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Venonat",
+              "pokedexNumber": 48,
+              "types": [
+                "bug",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "flying",
+                "psychic",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm48.icon.png"
+            },
+            {
+              "name": "Weedle",
+              "pokedexNumber": 13,
+              "types": [
+                "bug",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "flying",
+                "psychic",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm13.icon.png"
+            },
+            {
+              "name": "Wimpod",
+              "pokedexNumber": 767,
+              "types": [
+                "bug",
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "flying",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm767.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Pinsir",
+              "pokedexNumber": 127,
+              "types": [
+                "bug"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "flying",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm127.icon.png"
+            },
+            {
+              "name": "Anorith",
+              "pokedexNumber": 347,
+              "types": [
+                "rock",
+                "bug"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "rock",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm347.icon.png"
+            },
+            {
+              "name": "Dewpider",
+              "pokedexNumber": 751,
+              "types": [
+                "water",
+                "bug"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "flying",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm751.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Scizor",
+              "pokedexNumber": 212,
+              "types": [
+                "bug",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fire"
+              ],
+              "singleWeaknesses": [],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm212.icon.png"
+            },
+            {
+              "name": "Scolipede",
+              "pokedexNumber": 545,
+              "types": [
+                "bug",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "flying",
+                "psychic",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm545.icon.png"
+            },
+            {
+              "name": "Vikavolt",
+              "pokedexNumber": 738,
+              "types": [
+                "bug",
+                "electric"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm738.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rock-type-male-grunt",
+      "name": "Rock-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "rock",
+      "quote": "Let's rock and roll!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Onix",
+              "pokedexNumber": 95,
+              "types": [
+                "rock",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "water",
+                "grass"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm95.icon.png"
+            },
+            {
+              "name": "Kabuto",
+              "pokedexNumber": 140,
+              "types": [
+                "rock",
+                "water"
+              ],
+              "doubleWeaknesses": [
+                "grass"
+              ],
+              "singleWeaknesses": [
+                "electric",
+                "fighting",
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm140.icon.png"
+            },
+            {
+              "name": "Cranidos",
+              "pokedexNumber": 408,
+              "types": [
+                "rock"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm408.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Shieldon",
+              "pokedexNumber": 410,
+              "types": [
+                "rock",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm410.icon.png"
+            },
+            {
+              "name": "Graveler",
+              "pokedexNumber": 75,
+              "types": [
+                "rock",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "water",
+                "grass"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm75.icon.png"
+            },
+            {
+              "name": "Cranidos",
+              "pokedexNumber": 408,
+              "types": [
+                "rock"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm408.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Tyrantrum",
+              "pokedexNumber": 697,
+              "types": [
+                "rock",
+                "dragon"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "ground",
+                "dragon",
+                "steel",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm697.icon.png"
+            },
+            {
+              "name": "Golem",
+              "pokedexNumber": 76,
+              "types": [
+                "rock",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "water",
+                "grass"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "ground",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm76.icon.png"
+            },
+            {
+              "name": "Aurorus",
+              "pokedexNumber": 699,
+              "types": [
+                "rock",
+                "ice"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "steel"
+              ],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm699.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghost-type-male-grunt",
+      "name": "Ghost-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "ghost",
+      "quote": "Ke...ke...ke...ke...ke...ke!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Duskull",
+              "pokedexNumber": 355,
+              "types": [
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm355.icon.png"
+            },
+            {
+              "name": "Sandygast",
+              "pokedexNumber": 769,
+              "types": [
+                "ghost",
+                "ground"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "grass",
+                "ice",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm769.icon.png"
+            },
+            {
+              "name": "Yamask",
+              "pokedexNumber": 562,
+              "types": [
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm562.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Dusclops",
+              "pokedexNumber": 356,
+              "types": [
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm356.icon.png"
+            },
+            {
+              "name": "Sableye",
+              "pokedexNumber": 302,
+              "types": [
+                "dark",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm302.icon.png"
+            },
+            {
+              "name": "Cofagrigus",
+              "pokedexNumber": 563,
+              "types": [
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm563.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Gengar",
+              "pokedexNumber": 94,
+              "types": [
+                "ghost",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm94.icon.png"
+            },
+            {
+              "name": "Froslass",
+              "pokedexNumber": 478,
+              "types": [
+                "ice",
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "rock",
+                "ghost",
+                "dark",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm478.icon.png"
+            },
+            {
+              "name": "Cofagrigus",
+              "pokedexNumber": 563,
+              "types": [
+                "ghost"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm563.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dragon-type-female-grunt",
+      "name": "Dragon-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "dragon",
+      "quote": "ROAR! ...How'd that sound?",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Noibat",
+              "pokedexNumber": 714,
+              "types": [
+                "flying",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "rock",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm714.icon.png"
+            },
+            {
+              "name": "Deino",
+              "pokedexNumber": 633,
+              "types": [
+                "dark",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "fairy"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "bug",
+                "dragon"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm633.icon.png"
+            },
+            {
+              "name": "Axew",
+              "pokedexNumber": 610,
+              "types": [
+                "dragon"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ice",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm610.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Alolan Exeggutor",
+              "pokedexNumber": 103,
+              "types": [
+                "grass",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "poison",
+                "flying",
+                "bug",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm103.fALOLA.icon.png"
+            },
+            {
+              "name": "Dragonair",
+              "pokedexNumber": 148,
+              "types": [
+                "dragon"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ice",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm148.icon.png"
+            },
+            {
+              "name": "Gabite",
+              "pokedexNumber": 444,
+              "types": [
+                "dragon",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm444.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Dragonite",
+              "pokedexNumber": 149,
+              "types": [
+                "dragon",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "rock",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm149.icon.png"
+            },
+            {
+              "name": "Garchomp",
+              "pokedexNumber": 445,
+              "types": [
+                "dragon",
+                "ground"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm445.icon.png"
+            },
+            {
+              "name": "Salamence",
+              "pokedexNumber": 373,
+              "types": [
+                "dragon",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "rock",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm373.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dark-type-female-grunt",
+      "name": "Dark-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "dark",
+      "quote": "Wherever there is light, there is also shadow.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Carvanha",
+              "pokedexNumber": 318,
+              "types": [
+                "water",
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "bug",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm318.icon.png"
+            },
+            {
+              "name": "Poochyena",
+              "pokedexNumber": 261,
+              "types": [
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting",
+                "bug",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm261.icon.png"
+            },
+            {
+              "name": "Alolan Rattata",
+              "pokedexNumber": 19,
+              "types": [
+                "dark",
+                "normal"
+              ],
+              "doubleWeaknesses": [
+                "fighting"
+              ],
+              "singleWeaknesses": [
+                "bug",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm19.fALOLA.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Sneasel",
+              "pokedexNumber": 215,
+              "types": [
+                "dark",
+                "ice"
+              ],
+              "doubleWeaknesses": [
+                "fighting"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "bug",
+                "rock",
+                "steel",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm215.icon.png"
+            },
+            {
+              "name": "Houndour",
+              "pokedexNumber": 228,
+              "types": [
+                "dark",
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "fighting",
+                "ground",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm228.icon.png"
+            },
+            {
+              "name": "Absol",
+              "pokedexNumber": 359,
+              "types": [
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting",
+                "bug",
+                "fairy"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm359.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Liepard",
+              "pokedexNumber": 510,
+              "types": [
+                "dark"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting",
+                "bug",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm510.icon.png"
+            },
+            {
+              "name": "Hydreigon",
+              "pokedexNumber": 635,
+              "types": [
+                "dark",
+                "dragon"
+              ],
+              "doubleWeaknesses": [
+                "fairy"
+              ],
+              "singleWeaknesses": [
+                "ice",
+                "fighting",
+                "bug",
+                "dragon"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm635.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "steel-type-male-grunt",
+      "name": "Steel-type Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "steel",
+      "quote": "You're no match for my iron will!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Alolan Sandshrew",
+              "pokedexNumber": 27,
+              "types": [
+                "ice",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fire",
+                "fighting"
+              ],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm27.fALOLA.icon.png"
+            },
+            {
+              "name": "Aron",
+              "pokedexNumber": 304,
+              "types": [
+                "steel",
+                "rock"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm304.icon.png"
+            },
+            {
+              "name": "Beldum",
+              "pokedexNumber": 374,
+              "types": [
+                "steel",
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ground",
+                "ghost",
+                "dark"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm374.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Lairon",
+              "pokedexNumber": 305,
+              "types": [
+                "steel",
+                "rock"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm305.icon.png"
+            },
+            {
+              "name": "Skarmory",
+              "pokedexNumber": 227,
+              "types": [
+                "steel",
+                "flying"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm227.icon.png"
+            },
+            {
+              "name": "Metang",
+              "pokedexNumber": 375,
+              "types": [
+                "steel",
+                "psychic"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ground",
+                "ghost",
+                "dark"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm375.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Aggron",
+              "pokedexNumber": 306,
+              "types": [
+                "steel",
+                "rock"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm306.icon.png"
+            },
+            {
+              "name": "Alolan Sandslash",
+              "pokedexNumber": 28,
+              "types": [
+                "ice",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fire",
+                "fighting"
+              ],
+              "singleWeaknesses": [
+                "ground"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm28.fALOLA.icon.png"
+            },
+            {
+              "name": "Probopass",
+              "pokedexNumber": 476,
+              "types": [
+                "rock",
+                "steel"
+              ],
+              "doubleWeaknesses": [
+                "fighting",
+                "ground"
+              ],
+              "singleWeaknesses": [
+                "water"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm476.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fairy-type-female-grunt",
+      "name": "Fairy-type Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": "fairy",
+      "quote": "Check out my cute Pokémon!",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Ralts",
+              "pokedexNumber": 280,
+              "types": [
+                "psychic",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "ghost",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm280.icon.png"
+            },
+            {
+              "name": "Snubbull",
+              "pokedexNumber": 209,
+              "types": [
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm209.icon.png"
+            },
+            {
+              "name": "Alolan Vulpix",
+              "pokedexNumber": 37,
+              "types": [
+                "ice"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "fighting",
+                "rock",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm37.fALOLA.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Snubbull",
+              "pokedexNumber": 209,
+              "types": [
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm209.icon.png"
+            },
+            {
+              "name": "Galarian Weezing",
+              "pokedexNumber": 110,
+              "types": [
+                "poison",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm110.fGALARIAN.icon.png"
+            },
+            {
+              "name": "Kirlia",
+              "pokedexNumber": 281,
+              "types": [
+                "psychic",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "ghost",
+                "steel"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm281.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Alolan Ninetales",
+              "pokedexNumber": 38,
+              "types": [
+                "ice",
+                "fairy"
+              ],
+              "doubleWeaknesses": [
+                "steel"
+              ],
+              "singleWeaknesses": [
+                "fire",
+                "poison",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm38.fALOLA.icon.png"
+            },
+            {
+              "name": "Galarian Weezing",
+              "pokedexNumber": 110,
+              "types": [
+                "poison",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "ground",
+                "psychic",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm110.fGALARIAN.icon.png"
+            },
+            {
+              "name": "Granbull",
+              "pokedexNumber": 210,
+              "types": [
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm210.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "male-grunt",
+      "name": "Male Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": null,
+      "quote": "Winning is for winners.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/male-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Bulbasaur",
+              "pokedexNumber": 1,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm1.icon.png"
+            },
+            {
+              "name": "Charmander",
+              "pokedexNumber": 4,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm4.icon.png"
+            },
+            {
+              "name": "Squirtle",
+              "pokedexNumber": 7,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm7.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Ivysaur",
+              "pokedexNumber": 2,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm2.icon.png"
+            },
+            {
+              "name": "Charmeleon",
+              "pokedexNumber": 5,
+              "types": [
+                "fire"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "water",
+                "ground",
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm5.icon.png"
+            },
+            {
+              "name": "Wartortle",
+              "pokedexNumber": 8,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm8.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Venusaur",
+              "pokedexNumber": 3,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm3.icon.png"
+            },
+            {
+              "name": "Charizard",
+              "pokedexNumber": 6,
+              "types": [
+                "fire",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "rock"
+              ],
+              "singleWeaknesses": [
+                "water",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm6.icon.png"
+            },
+            {
+              "name": "Blastoise",
+              "pokedexNumber": 9,
+              "types": [
+                "water"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "grass",
+                "electric"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm9.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "female-grunt",
+      "name": "Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "grunt",
+      "type": null,
+      "quote": "Winning is for winners.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Snorlax",
+              "pokedexNumber": 143,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm143.icon.png"
+            },
+            {
+              "name": "Lapras",
+              "pokedexNumber": 131,
+              "types": [
+                "water",
+                "ice"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "fighting",
+                "rock"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm131.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Poliwrath",
+              "pokedexNumber": 62,
+              "types": [
+                "water",
+                "fighting"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "electric",
+                "grass",
+                "flying",
+                "psychic",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm62.icon.png"
+            },
+            {
+              "name": "Gardevoir",
+              "pokedexNumber": 282,
+              "types": [
+                "psychic",
+                "fairy"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "poison",
+                "ghost",
+                "steel"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm282.icon.png"
+            },
+            {
+              "name": "Snorlax",
+              "pokedexNumber": 143,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm143.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Gyarados",
+              "pokedexNumber": 130,
+              "types": [
+                "water",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "electric"
+              ],
+              "singleWeaknesses": [
+                "rock"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm130.icon.png"
+            },
+            {
+              "name": "Dragonite",
+              "pokedexNumber": 149,
+              "types": [
+                "dragon",
+                "flying"
+              ],
+              "doubleWeaknesses": [
+                "ice"
+              ],
+              "singleWeaknesses": [
+                "rock",
+                "dragon",
+                "fairy"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm149.icon.png"
+            },
+            {
+              "name": "Snorlax",
+              "pokedexNumber": 143,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm143.icon.png"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "decoy-female-grunt",
+      "name": "Decoy Female Grunt",
+      "title": "Team GO Rocket Grunt",
+      "role": "decoy",
+      "type": null,
+      "quote": "Fooled ya, twerp.",
+      "avatarUrl": "https://cdn.leekduck.com/assets/img/rocket/female-grunt.png",
+      "slots": [
+        {
+          "slot": 1,
+          "isEncounter": true,
+          "pokemon": [
+            {
+              "name": "Bellsprout",
+              "pokedexNumber": 69,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": true,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm69.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Raticate",
+              "pokedexNumber": 20,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm20.icon.png"
+            },
+            {
+              "name": "Weepinbell",
+              "pokedexNumber": 70,
+              "types": [
+                "grass",
+                "poison"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fire",
+                "ice",
+                "flying",
+                "psychic"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm70.icon.png"
+            }
+          ]
+        },
+        {
+          "slot": 3,
+          "isEncounter": false,
+          "pokemon": [
+            {
+              "name": "Raticate",
+              "pokedexNumber": 20,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm20.icon.png"
+            },
+            {
+              "name": "Snorlax",
+              "pokedexNumber": 143,
+              "types": [
+                "normal"
+              ],
+              "doubleWeaknesses": [],
+              "singleWeaknesses": [
+                "fighting"
+              ],
+              "shiny": false,
+              "assetUrl": "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/pm143.icon.png"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
