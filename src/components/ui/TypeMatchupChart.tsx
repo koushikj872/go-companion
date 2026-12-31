@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ALL_TYPES, PokemonType } from "@/lib/types/game";
+import { formatMultiplier, getDualTypeEffectiveness } from "@/lib/types/type-chart";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 
 interface TypeMatchupChartProps {
@@ -11,28 +12,14 @@ interface TypeMatchupChartProps {
   immunities?: PokemonType[];
 }
 
-export function TypeMatchupChart({
-  types,
-  weaknesses = [],
-  resistances = [],
-  immunities = [],
-}: TypeMatchupChartProps) {
+export function TypeMatchupChart({ types }: TypeMatchupChartProps) {
   const [filter, setFilter] = useState<"all" | "weak" | "resist">("all");
 
-  // Build full map of 18 types
-  const multiplierMap = new Map<PokemonType, number>();
-  for (const t of ALL_TYPES) multiplierMap.set(t, 1.0);
-  for (const w of weaknesses) multiplierMap.set(w.type, w.multiplier);
-  for (const r of resistances) multiplierMap.set(r.type, r.multiplier);
-  for (const imm of immunities) {
-    const cur = multiplierMap.get(imm) || 1.0;
-    multiplierMap.set(imm, Math.round(cur * 0.390625 * 1000) / 1000);
-  }
-
-  const list = ALL_TYPES.map((type) => {
-    const mult = multiplierMap.get(type) || 1.0;
-    return { type, mult };
-  }).sort((a, b) => b.mult - a.mult);
+  // Always compute live using exact Pokémon GO multipliers (1.6× / 2.56× / 0.625× / 0.39× / 0.24×)
+  const list = ALL_TYPES.map((type) => ({
+    type,
+    mult: getDualTypeEffectiveness(type, types),
+  })).sort((a, b) => b.mult - a.mult);
 
   const filtered = list.filter((item) => {
     if (filter === "weak") return item.mult > 1.0;
@@ -41,37 +28,45 @@ export function TypeMatchupChart({
   });
 
   const getMultiplierStyle = (mult: number) => {
-    if (mult >= 2.0) {
+    const labelMult = formatMultiplier(mult);
+    if (mult >= 2.5) {
       return {
         bg: "bg-red-500/20 text-red-300 border-red-500/40",
-        label: `${mult}× (Very Weak)`,
-        tag: "Critical Weakness",
+        label: `${labelMult} (2× Weak)`,
+        tag: "Double Weakness",
       };
     }
     if (mult > 1.0) {
       return {
         bg: "bg-orange-500/20 text-orange-300 border-orange-500/40",
-        label: `${mult}× (Weak)`,
+        label: `${labelMult} (Weak)`,
         tag: "Weakness",
+      };
+    }
+    if (mult < 0.3) {
+      return {
+        bg: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+        label: `${labelMult} (3× Resist)`,
+        tag: "Triple Resist",
       };
     }
     if (mult < 0.5) {
       return {
         bg: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
-        label: `${mult}× (Immune)`,
-        tag: "Immunity",
+        label: `${labelMult} (2× Resist)`,
+        tag: "Double Resist",
       };
     }
     if (mult < 1.0) {
       return {
         bg: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
-        label: `${mult}× (Resist)`,
+        label: `${labelMult} (Resist)`,
         tag: "Resistance",
       };
     }
     return {
       bg: "bg-white/5 text-gray-400 border-white/10",
-      label: "1.0× (Normal)",
+      label: "1× (Normal)",
       tag: "Neutral",
     };
   };

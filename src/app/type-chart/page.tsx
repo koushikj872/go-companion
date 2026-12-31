@@ -1,10 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { ALL_TYPES, PokemonType } from "@/lib/types/game";
-import { TYPE_CHART, getDualTypeEffectiveness, getTypeMatchupDescription } from "@/lib/types/type-chart";
-import { TYPE_COLORS, TYPE_HEX } from "@/lib/types/game";
+import { ALL_TYPES, PokemonType, TYPE_HEX } from "@/lib/types/game";
+import {
+  TYPE_CHART,
+  formatMultiplier,
+  getDualTypeEffectiveness,
+  roundMultiplier,
+} from "@/lib/types/type-chart";
 import { cn } from "@/lib/utils";
+
+const DEFENSIVE_GROUPS = [
+  { label: "2.56× Double Weakness", color: "#f87171", bg: "#450a0a", match: (m: number) => m >= 2.5 },
+  { label: "1.6× Weakness", color: "#fb923c", bg: "#431407", match: (m: number) => m > 1 && m < 2.5 },
+  { label: "1× Neutral", color: "#94a3b8", bg: "#0f172a", match: (m: number) => m === 1 },
+  { label: "0.625× Resistance", color: "#34d399", bg: "#064e3b", match: (m: number) => m < 1 && m >= 0.5 },
+  { label: "0.39× Double Resistance", color: "#22d3ee", bg: "#083344", match: (m: number) => m < 0.5 && m >= 0.3 },
+  { label: "0.24× Triple Resistance", color: "#38bdf8", bg: "#0c4a6e", match: (m: number) => m < 0.3 },
+];
 
 export default function TypeChartPage() {
   const [defenderTypes, setDefenderTypes] = useState<PokemonType[]>([]);
@@ -16,31 +29,20 @@ export default function TypeChartPage() {
     );
   };
 
-  const effectiveness = defenderTypes.length > 0
-    ? ALL_TYPES.map((attacker) => ({
-        type: attacker,
-        multiplier: defenderTypes.length === 1
-          ? TYPE_CHART[attacker][defenderTypes[0]]
-          : getDualTypeEffectiveness(attacker, defenderTypes),
-      })).sort((a, b) => b.multiplier - a.multiplier)
-    : [];
-
-  const offensiveEffectiveness = defenderTypes.length > 0
-    ? defenderTypes.flatMap((attacker) =>
-        ALL_TYPES.map((defender) => ({
-          attacker,
-          defender,
-          multiplier: TYPE_CHART[attacker][defender],
-        }))
-      )
-    : [];
+  const effectiveness =
+    defenderTypes.length > 0
+      ? ALL_TYPES.map((attacker) => ({
+          type: attacker,
+          multiplier: roundMultiplier(getDualTypeEffectiveness(attacker, defenderTypes)),
+        })).sort((a, b) => b.multiplier - a.multiplier)
+      : [];
 
   return (
     <div className="container-main py-8">
       <header className="mb-8">
-        <h1 className="section-title">Type Chart</h1>
+        <h1 className="section-title">Pokémon GO Type Chart</h1>
         <p className="text-gray-400 mt-2">
-          Explore type matchups. Select up to 2 types to see matchups.
+          Accurate Pokémon GO multipliers (1.6× super effective, 2.56× double weak, 0.625× resist, 0.39× double resist). Select up to 2 types.
         </p>
       </header>
 
@@ -53,15 +55,13 @@ export default function TypeChartPage() {
             return (
               <button
                 key={type}
+                type="button"
                 onClick={() => toggleType(type)}
                 className={cn(
-                  "flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all",
-                  isSelected
-                    ? `text-white shadow-lg`
-                    : `text-white/80 hover:text-white`,
-                  isSelected ? `bg-[${hex}]` : `bg-[${hex}]/20 border border-[${hex}]/30`
+                  "flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all border cursor-pointer",
+                  isSelected ? "text-white shadow-lg ring-2 ring-white/40" : "text-white/85 hover:text-white"
                 )}
-                style={{ backgroundColor: isSelected ? hex : hex + "33", borderColor: hex }}
+                style={{ backgroundColor: isSelected ? hex : `${hex}33`, borderColor: hex }}
               >
                 {type.charAt(0).toUpperCase() + type.slice(1)}
               </button>
@@ -69,12 +69,12 @@ export default function TypeChartPage() {
           })}
         </div>
         {defenderTypes.length > 0 && (
-          <div className="flex items-center gap-2 text-sm text-gray-400">
-            Selected:{" "}
+          <div className="flex flex-wrap items-center gap-2 text-sm text-gray-400">
+            <span>Selected:</span>
             {defenderTypes.map((t, i) => (
               <span key={t} className="flex items-center gap-1">
                 <span
-                  className="px-2 py-0.5 rounded text-xs font-medium text-white"
+                  className="px-2 py-0.5 rounded text-xs font-medium text-white capitalize"
                   style={{ backgroundColor: TYPE_HEX[t] }}
                 >
                   {t}
@@ -83,8 +83,9 @@ export default function TypeChartPage() {
               </span>
             ))}
             <button
+              type="button"
               onClick={() => setDefenderTypes([])}
-              className="ml-2 text-gray-500 hover:text-white"
+              className="ml-2 text-gray-400 hover:text-white cursor-pointer underline"
             >
               Clear
             </button>
@@ -95,15 +96,18 @@ export default function TypeChartPage() {
       {defenderTypes.length > 0 && (
         <>
           <section className="card mb-8">
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h2 className="text-lg font-semibold">
-                {viewMode === "defensive" ? "Defensive Matchups (What hits these types)" : "Offensive Matchups (What these types hit)"}
+                {viewMode === "defensive"
+                  ? "Defensive Matchups (Damage taken)"
+                  : "Offensive Matchups (Damage dealt)"}
               </h2>
               <div className="flex gap-2">
                 <button
+                  type="button"
                   onClick={() => setViewMode("defensive")}
                   className={cn(
-                    "px-3 py-1 rounded-lg text-sm font-medium transition-colors",
+                    "px-3 py-1 rounded-lg text-sm font-medium transition-colors cursor-pointer",
                     viewMode === "defensive"
                       ? "bg-yellow-500 text-slate-950"
                       : "bg-white/10 text-white hover:bg-white/20"
@@ -112,9 +116,10 @@ export default function TypeChartPage() {
                   Defensive
                 </button>
                 <button
+                  type="button"
                   onClick={() => setViewMode("offensive")}
                   className={cn(
-                    "px-3 py-1 rounded-lg text-sm font-medium transition-colors",
+                    "px-3 py-1 rounded-lg text-sm font-medium transition-colors cursor-pointer",
                     viewMode === "offensive"
                       ? "bg-yellow-500 text-slate-950"
                       : "bg-white/10 text-white hover:bg-white/20"
@@ -126,72 +131,91 @@ export default function TypeChartPage() {
             </div>
 
             {viewMode === "defensive" ? (
-              <div className="space-y-6">
-                {[
-                  { mult: 4, label: "4× Weakness", color: "#dc2626", bg: "#7f1d1d", border: "#b91c1c" },
-                  { mult: 2.56, label: "2.56× Weakness", color: "#ef4444", bg: "#7f1d1d", border: "#ef4444" },
-                  { mult: 2, label: "2× Weakness", color: "#ef4444", bg: "#7f1d1d", border: "#ef4444" },
-                  { mult: 1.6, label: "1.6× Weakness (PvP)", color: "#f97316", bg: "#431407", border: "#f97316" },
-                  { mult: 1, label: "Neutral (1×)", color: "#94a3b8", bg: "#0f172a", border: "#334155" },
-                  { mult: 0.5, label: "Resist (0.5×)", color: "#22c55e", bg: "#064e3b", border: "#22c55e" },
-                  { mult: 0.25, label: "Resist (0.25×)", color: "#22c55e", bg: "#064e3b", border: "#22c55e" },
-                  { mult: 0, label: "Immune (0×)", color: "#64748b", bg: "#1e293b", border: "#475569" },
-                ].map((group) => {
-                  const matches = effectiveness.filter((e) => e.multiplier === group.mult);
+              <div className="space-y-4">
+                {DEFENSIVE_GROUPS.map((group) => {
+                  const matches = effectiveness.filter((e) => group.match(e.multiplier));
                   if (matches.length === 0) return null;
                   return (
-                    <div key={group.mult} className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-                      <div className={`px-3 py-2 font-medium text-xs uppercase tracking-wider border-b border-white/5`} style={{ color: group.color, backgroundColor: group.bg }}>
+                    <div
+                      key={group.label}
+                      className="rounded-lg border border-white/10 bg-white/5 overflow-hidden"
+                    >
+                      <div
+                        className="px-3 py-2 font-semibold text-xs uppercase tracking-wider border-b border-white/5"
+                        style={{ color: group.color, backgroundColor: group.bg }}
+                      >
                         {group.label} ({matches.length})
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 p-3">
-                        {matches.map(({ type }) => {
-                          const hex = TYPE_HEX[type];
-                          return (
-                            <div key={type} className="flex items-center justify-center gap-2 rounded bg-white/5 p-2 border border-white/10 hover:bg-white/10 transition-colors">
-                              <span className="text-xs font-medium text-white px-2 py-0.5 rounded" style={{ backgroundColor: hex }}>
-                                {type.charAt(0).toUpperCase() + type.slice(1)}
-                              </span>
-                              <span className="text-xs font-mono text-gray-400">{group.mult === 0 ? "Immune" : group.mult === 1 ? "1×" : `${group.mult}×`}</span>
-                            </div>
-                          );
-                        })}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 p-3">
+                        {matches.map(({ type, multiplier }) => (
+                          <div
+                            key={type}
+                            className="flex items-center justify-center gap-2 rounded bg-white/5 p-2 border border-white/10"
+                          >
+                            <span
+                              className="text-xs font-medium text-white px-2 py-0.5 rounded capitalize"
+                              style={{ backgroundColor: TYPE_HEX[type] }}
+                            >
+                              {type}
+                            </span>
+                            <span className="text-xs font-mono text-gray-300">
+                              {formatMultiplier(multiplier)}
+                            </span>
+                          </div>
+                        ))}
                       </div>
                     </div>
                   );
                 })}
               </div>
             ) : (
-              <div className="space-y-6">
-                {defenderTypes.map((attacker) => {
-                  const attackerHex = TYPE_HEX[attacker];
-                  const attackerMatches = ALL_TYPES.map((defender) => ({
-                    type: defender,
-                    multiplier: TYPE_CHART[attacker][defender],
-                  }));
-                  return (
-                    <div key={attacker} className="rounded-lg border border-white/10 bg-white/5 overflow-hidden">
-                      <div className={`px-3 py-2 font-medium text-xs uppercase tracking-wider border-b border-white/5`} style={{ backgroundColor: attackerHex, color: "white" }}>
-                        {attacker.charAt(0).toUpperCase() + attacker.slice(1)} attacks
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2 p-3">
-                        {attackerMatches.map(({ type, multiplier }) => {
-                          const hex = TYPE_HEX[type];
-                          return (
-                            <div key={type} className="flex items-center justify-center gap-2 rounded bg-white/5 p-2 border border-white/10 hover:bg-white/10 transition-colors">
-                              <span className="text-xs font-medium text-white px-2 py-0.5 rounded" style={{ backgroundColor: hex }}>
-                                {type.charAt(0).toUpperCase() + type.slice(1)}
-                              </span>
-                              <span className="text-xs font-mono" style={{ color: multiplier >= 2 ? "#ef4444" : multiplier <= 0.5 ? "#f97316" : "inherit" }}>
-                                {multiplier === 0 ? "Immune" : multiplier === 0.5 ? "0.5×" : multiplier === 1 ? "1×" : multiplier === 1.6 ? "1.6×" : multiplier === 2 ? "2×" : multiplier === 2.56 ? "2.56×" : multiplier === 4 ? "4×" : `${multiplier}×`}
-                              </span>
-                            </div>
-                          );
-                        })}
-                      </div>
+              <div className="space-y-4">
+                {defenderTypes.map((attacker) => (
+                  <div
+                    key={attacker}
+                    className="rounded-lg border border-white/10 bg-white/5 overflow-hidden"
+                  >
+                    <div
+                      className="px-3 py-2 font-semibold text-xs uppercase tracking-wider border-b border-white/5 capitalize"
+                      style={{ backgroundColor: TYPE_HEX[attacker], color: "white" }}
+                    >
+                      {attacker} attacks
                     </div>
-                  );
-                })}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 p-3">
+                      {ALL_TYPES.map((defender) => {
+                        const multiplier = TYPE_CHART[attacker][defender];
+                        return (
+                          <div
+                            key={defender}
+                            className="flex items-center justify-center gap-2 rounded bg-white/5 p-2 border border-white/10"
+                          >
+                            <span
+                              className="text-xs font-medium text-white px-2 py-0.5 rounded capitalize"
+                              style={{ backgroundColor: TYPE_HEX[defender] }}
+                            >
+                              {defender}
+                            </span>
+                            <span
+                              className="text-xs font-mono font-semibold"
+                              style={{
+                                color:
+                                  multiplier > 1
+                                    ? "#fb923c"
+                                    : multiplier < 0.5
+                                    ? "#22d3ee"
+                                    : multiplier < 1
+                                    ? "#34d399"
+                                    : "#94a3b8",
+                              }}
+                            >
+                              {formatMultiplier(multiplier)}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
               </div>
             )}
           </section>
@@ -199,21 +223,20 @@ export default function TypeChartPage() {
           <section className="card">
             <h2 className="text-lg font-semibold mb-4">Quick Reference</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              {["Super Effective (2×)", "Super Effective (1.6×)", "Normal (1×)", "Not Very Effective (0.5×)", "Immune (0×)"].map((label, i) => {
-                const mult = [2, 1.6, 1, 0.5, 0][i];
-                const matches = effectiveness.filter((e) => e.multiplier === mult).map((e) => e.type);
+              {DEFENSIVE_GROUPS.map((group) => {
+                const matches = effectiveness.filter((e) => group.match(e.multiplier));
                 if (matches.length === 0) return null;
                 return (
-                  <div key={label} className="bg-white/5 rounded-lg p-4">
-                    <h3 className="font-medium text-sm text-gray-400 mb-2">{label}</h3>
+                  <div key={group.label} className="bg-white/5 rounded-lg p-4">
+                    <h3 className="font-medium text-xs text-gray-300 mb-2">{group.label}</h3>
                     <div className="flex flex-wrap gap-1">
-                      {matches.map((t) => (
+                      {matches.map(({ type }) => (
                         <span
-                          key={t}
-                          className="px-2 py-0.5 rounded text-xs font-medium text-white"
-                          style={{ backgroundColor: TYPE_HEX[t] }}
+                          key={type}
+                          className="px-2 py-0.5 rounded text-xs font-medium text-white capitalize"
+                          style={{ backgroundColor: TYPE_HEX[type] }}
                         >
-                          {t}
+                          {type}
                         </span>
                       ))}
                     </div>
@@ -227,7 +250,7 @@ export default function TypeChartPage() {
 
       {defenderTypes.length === 0 && (
         <section className="card">
-          <h2 className="text-lg font-semibold mb-4">Full 18×18 Type Chart</h2>
+          <h2 className="text-lg font-semibold mb-4">Full 18×18 Pokémon GO Type Chart</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
@@ -248,22 +271,33 @@ export default function TypeChartPage() {
               <tbody>
                 {ALL_TYPES.map((attacker) => (
                   <tr key={attacker} className="border-b border-white/5 hover:bg-white/5">
-                    <td className="py-1 px-2 sticky left-0 bg-slate-950 z-10 font-medium">
+                    <td className="py-1 px-2 sticky left-0 bg-slate-950 z-10 font-medium capitalize">
                       <span
                         className="px-1.5 py-0.5 rounded text-xs font-medium text-white"
                         style={{ backgroundColor: TYPE_HEX[attacker] }}
                       >
-                        {attacker.charAt(0).toUpperCase() + attacker.slice(1)}
+                        {attacker}
                       </span>
                     </td>
                     {ALL_TYPES.map((defender) => {
                       const mult = TYPE_CHART[attacker][defender];
                       return (
-                        <td key={defender} className="py-1 text-center font-mono" style={{
-                          color: mult >= 2 ? "#ef4444" : mult <= 0.5 ? "#f97316" : mult === 0 ? "#64748b" : "inherit",
-                          fontWeight: mult !== 1 ? 600 : 400,
-                        }}>
-                          {mult === 0 ? "—" : mult === 0.5 ? "½" : mult === 1 ? "1" : mult === 1.6 ? "1.6" : mult === 2 ? "2" : mult === 2.56 ? "2.56" : mult === 4 ? "4" : mult}
+                        <td
+                          key={defender}
+                          className="py-1 text-center font-mono"
+                          style={{
+                            color:
+                              mult > 1
+                                ? "#fb923c"
+                                : mult < 0.5
+                                ? "#22d3ee"
+                                : mult < 1
+                                ? "#34d399"
+                                : "#64748b",
+                            fontWeight: mult !== 1 ? 600 : 400,
+                          }}
+                        >
+                          {mult === 1 ? "·" : mult === 1.6 ? "1.6" : mult === 0.625 ? ".63" : ".39"}
                         </td>
                       );
                     })}

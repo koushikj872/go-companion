@@ -241,6 +241,26 @@ async function main() {
       return;
     }
 
+    // Fetch released shiny species dex numbers from PoGoAPI
+    let shinyDexes = Array.isArray(existing?.shinyDexes) ? existing.shinyDexes : [];
+    try {
+      const shinyData = await fetchWithTimeout("https://pogoapi.net/api/v1/shiny_pokemon.json", true, 12000);
+      const nextShinyDexes = Object.keys(shinyData || {})
+        .map(Number)
+        .filter((n) => Number.isInteger(n) && n > 0)
+        .sort((a, b) => a - b);
+      if (nextShinyDexes.length >= 400) {
+        shinyDexes = nextShinyDexes;
+        console.log(`PoGoAPI shiny list checked: ${shinyDexes.length} shiny-eligible species`);
+      } else {
+        console.warn(`⚠️  PoGoAPI shiny list too small (${nextShinyDexes.length}); preserving existing shinyDexes.`);
+      }
+    } catch (err) {
+      console.warn(
+        `⚠️  PoGoAPI shiny sync failed (${err instanceof Error ? err.message : String(err)}); preserving existing shinyDexes.`
+      );
+    }
+
     const dir = join(ROOT, "src", "data");
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
@@ -254,13 +274,14 @@ async function main() {
           unreleasedMegaIds,
           unreleasedShadowIds,
           megaReleaseDates,
+          shinyDexes,
         },
         null,
         2
       )
     );
     console.log(
-      `✅ Saved ${OUTPUT_PATH} (${unreleasedDexes.length} base dexes, ${unreleasedFormIds.length} special forms, ${unreleasedMegaIds.length} Megas, ${unreleasedShadowIds.length} Shadows)`
+      `✅ Saved ${OUTPUT_PATH} (${unreleasedDexes.length} base dexes, ${unreleasedFormIds.length} special forms, ${unreleasedMegaIds.length} Megas, ${unreleasedShadowIds.length} Shadows, ${shinyDexes.length} shiny dexes)`
     );
   } catch (err) {
     console.warn(

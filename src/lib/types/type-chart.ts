@@ -1,99 +1,39 @@
 import { PokemonType, ALL_TYPES } from "./game";
+import { POGO_TYPE_CHART } from "@/lib/data/raid-tiering";
 
 export type TypeEffectiveness = Record<PokemonType, Record<PokemonType, number>>;
 
-export const TYPE_CHART: TypeEffectiveness = {
-  normal: {
-    normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1,
-    poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 0.5,
-    ghost: 0, dragon: 1, dark: 1, steel: 0.5, fairy: 1,
-  },
-  fire: {
-    normal: 1, fire: 0.5, water: 0.5, electric: 1, grass: 2, ice: 2, fighting: 1,
-    poison: 1, ground: 1, flying: 1, psychic: 1, bug: 2, rock: 0.5,
-    ghost: 1, dragon: 0.5, dark: 1, steel: 2, fairy: 1,
-  },
-  water: {
-    normal: 1, fire: 2, water: 0.5, electric: 1, grass: 0.5, ice: 1, fighting: 1,
-    poison: 1, ground: 2, flying: 1, psychic: 1, bug: 1, rock: 2,
-    ghost: 1, dragon: 0.5, dark: 1, steel: 1, fairy: 1,
-  },
-  electric: {
-    normal: 1, fire: 1, water: 2, electric: 0.5, grass: 0.5, ice: 1, fighting: 1,
-    poison: 1, ground: 0, flying: 2, psychic: 1, bug: 1, rock: 1,
-    ghost: 1, dragon: 0.5, dark: 1, steel: 1, fairy: 1,
-  },
-  grass: {
-    normal: 1, fire: 0.5, water: 2, electric: 1, grass: 0.5, ice: 1, fighting: 1,
-    poison: 0.5, ground: 2, flying: 0.5, psychic: 1, bug: 0.5, rock: 2,
-    ghost: 1, dragon: 0.5, dark: 1, steel: 0.5, fairy: 1,
-  },
-  ice: {
-    normal: 1, fire: 0.5, water: 0.5, electric: 1, grass: 2, ice: 0.5, fighting: 1,
-    poison: 1, ground: 2, flying: 2, psychic: 1, bug: 1, rock: 1,
-    ghost: 1, dragon: 2, dark: 1, steel: 0.5, fairy: 1,
-  },
-  fighting: {
-    normal: 2, fire: 1, water: 1, electric: 1, grass: 1, ice: 2, fighting: 1,
-    poison: 0.5, ground: 1, flying: 0.5, psychic: 0.5, bug: 0.5, rock: 2,
-    ghost: 0, dragon: 1, dark: 2, steel: 2, fairy: 0.5,
-  },
-  poison: {
-    normal: 1, fire: 1, water: 1, electric: 1, grass: 2, ice: 1, fighting: 1,
-    poison: 0.5, ground: 0.5, flying: 1, psychic: 1, bug: 1, rock: 0.5,
-    ghost: 0.5, dragon: 1, dark: 1, steel: 0, fairy: 2,
-  },
-  ground: {
-    normal: 1, fire: 2, water: 1, electric: 2, grass: 0.5, ice: 1, fighting: 1,
-    poison: 2, ground: 1, flying: 0, psychic: 1, bug: 0.5, rock: 2,
-    ghost: 1, dragon: 1, dark: 1, steel: 2, fairy: 1,
-  },
-  flying: {
-    normal: 1, fire: 1, water: 1, electric: 0.5, grass: 2, ice: 1, fighting: 2,
-    poison: 1, ground: 1, flying: 1, psychic: 1, bug: 2, rock: 0.5,
-    ghost: 1, dragon: 1, dark: 1, steel: 0.5, fairy: 1,
-  },
-  psychic: {
-    normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 2,
-    poison: 2, ground: 1, flying: 1, psychic: 0.5, bug: 1, rock: 1,
-    ghost: 1, dragon: 1, dark: 0, steel: 0.5, fairy: 1,
-  },
-  bug: {
-    normal: 1, fire: 0.5, water: 1, electric: 1, grass: 2, ice: 1, fighting: 0.5,
-    poison: 0.5, ground: 1, flying: 0.5, psychic: 2, bug: 1, rock: 1,
-    ghost: 0.5, dragon: 1, dark: 2, steel: 0.5, fairy: 0.5,
-  },
-  rock: {
-    normal: 1, fire: 2, water: 1, electric: 1, grass: 1, ice: 2, fighting: 0.5,
-    poison: 1, ground: 0.5, flying: 2, psychic: 1, bug: 2, rock: 1,
-    ghost: 1, dragon: 1, dark: 1, steel: 0.5, fairy: 1,
-  },
-  ghost: {
-    normal: 0, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1,
-    poison: 1, ground: 1, flying: 1, psychic: 2, bug: 1, rock: 1,
-    ghost: 2, dragon: 1, dark: 0.5, steel: 1, fairy: 1,
-  },
-  dragon: {
-    normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1,
-    poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1,
-    ghost: 1, dragon: 2, dark: 1, steel: 0.5, fairy: 0,
-  },
-  dark: {
-    normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 0.5,
-    poison: 1, ground: 1, flying: 1, psychic: 2, bug: 1, rock: 1,
-    ghost: 2, dragon: 1, dark: 0.5, steel: 1, fairy: 0.5,
-  },
-  steel: {
-    normal: 1, fire: 0.5, water: 0.5, electric: 0.5, grass: 1, ice: 2, fighting: 1,
-    poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 2,
-    ghost: 1, dragon: 1, dark: 1, steel: 0.5, fairy: 2,
-  },
-  fairy: {
-    normal: 1, fire: 0.5, water: 1, electric: 1, grass: 1, ice: 1, fighting: 2,
-    poison: 0.5, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1,
-    ghost: 1, dragon: 2, dark: 2, steel: 0.5, fairy: 1,
-  },
-};
+/**
+ * Complete 18×18 Pokémon GO type effectiveness chart derived directly from
+ * `POGO_TYPE_CHART` in `@/lib/data/raid-tiering` (single source of truth):
+ *  - Super effective: 1.6× (double: 2.56×)
+ *  - Not very effective: 0.625×
+ *  - Main-series immunity in GO: 0.390625× (double resist)
+ */
+export const TYPE_CHART: TypeEffectiveness = ALL_TYPES.reduce((acc, atk) => {
+  const row: Record<string, number> = {};
+  const sparse = POGO_TYPE_CHART[atk] || {};
+  for (const def of ALL_TYPES) {
+    row[def] = sparse[def] ?? 1;
+  }
+  acc[atk] = row as Record<PokemonType, number>;
+  return acc;
+}, {} as TypeEffectiveness);
+
+export function roundMultiplier(mult: number): number {
+  return Math.round(mult * 1000000) / 1000000;
+}
+
+export function formatMultiplier(mult: number): string {
+  const r = roundMultiplier(mult);
+  if (r === 1) return "1×";
+  if (r === 2.56) return "2.56×";
+  if (r === 1.6) return "1.6×";
+  if (r === 0.625) return "0.625×";
+  if (r <= 0.25) return "0.24×";
+  if (Math.abs(r - 0.390625) < 0.001) return "0.39×";
+  return `${Number(r.toFixed(2))}×`;
+}
 
 export function getEffectiveness(attacker: PokemonType, defender: PokemonType): number {
   return TYPE_CHART[attacker][defender];
@@ -105,7 +45,9 @@ export function getDualTypeEffectiveness(
 ): number {
   if (defenderTypes.length === 0) return 1;
   if (defenderTypes.length === 1) return getEffectiveness(attacker, defenderTypes[0]);
-  return getEffectiveness(attacker, defenderTypes[0]) * getEffectiveness(attacker, defenderTypes[1]);
+  return roundMultiplier(
+    getEffectiveness(attacker, defenderTypes[0]) * getEffectiveness(attacker, defenderTypes[1])
+  );
 }
 
 export function getDefensiveChart(defenderType: PokemonType): Record<PokemonType, number> {
@@ -125,14 +67,13 @@ export function getDualTypeDefensiveChart(defenderTypes: PokemonType[]): Record<
 }
 
 export function getTypeMatchupDescription(multiplier: number): { label: string; color: string } {
-  if (multiplier === 0) return { label: "No Effect", color: "text-gray-500" };
-  if (multiplier === 0.5) return { label: "Not Very Effective", color: "text-orange-600" };
-  if (multiplier === 1) return { label: "Normal", color: "text-gray-700" };
-  if (multiplier === 1.6) return { label: "Super Effective (PvP)", color: "text-red-600" };
-  if (multiplier === 2) return { label: "Super Effective", color: "text-red-600" };
-  if (multiplier === 2.56) return { label: "Double Super Effective (PvP)", color: "text-red-800" };
-  if (multiplier === 4) return { label: "Double Super Effective", color: "text-red-800" };
-  return { label: multiplier.toString(), color: "text-gray-700" };
+  const m = roundMultiplier(multiplier);
+  if (m >= 2.5) return { label: "Double Super Effective", color: "text-red-500" };
+  if (m > 1) return { label: "Super Effective", color: "text-orange-400" };
+  if (m < 0.3) return { label: "Triple Resisted", color: "text-cyan-300" };
+  if (m < 0.5) return { label: "Double Resisted (Immunity)", color: "text-cyan-400" };
+  if (m < 1) return { label: "Not Very Effective", color: "text-emerald-400" };
+  return { label: "Normal", color: "text-gray-400" };
 }
 
 export function getAllMatchups(defenderTypes: PokemonType[]): Array<{ type: PokemonType; multiplier: number }> {

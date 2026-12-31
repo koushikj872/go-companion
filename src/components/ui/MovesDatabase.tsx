@@ -36,6 +36,7 @@ export function MovesDatabase() {
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("dps");
+  const [hideUnavailable, setHideUnavailable] = useState(true);
   const [expandedMoveId, setExpandedMoveId] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
@@ -74,11 +75,16 @@ export function MovesDatabase() {
   }, [pokemon]);
 
   const enriched = useMemo(() => {
-    return (moves ?? []).map((m) => ({
-      move: m,
-      metrics: getMoveMetrics(m),
-      learners: learnersByMove.get(m.id) || [],
-    }));
+    return (moves ?? []).map((m) => {
+      const learners = learnersByMove.get(m.id) || [];
+      const isInternal = learners.length === 0 || m.power >= 5000;
+      return {
+        move: m,
+        metrics: getMoveMetrics(m),
+        learners,
+        isInternal,
+      };
+    });
   }, [moves, learnersByMove]);
 
   const counts = useMemo(() => {
@@ -97,7 +103,8 @@ export function MovesDatabase() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = enriched.filter(({ move, metrics, learners }) => {
+    const list = enriched.filter(({ move, metrics, learners, isInternal }) => {
+      if (hideUnavailable && isInternal) return false;
       if (category === "fast" && move.moveType !== "fast") return false;
       if (category === "charged" && move.moveType !== "charged") return false;
       if (category === "plus" && !metrics.isPlus) return false;
@@ -121,7 +128,7 @@ export function MovesDatabase() {
       return b.metrics.dps - a.metrics.dps;
     });
     return list;
-  }, [enriched, category, typeFilter, query, sortBy]);
+  }, [enriched, category, typeFilter, query, sortBy, hideUnavailable]);
 
   const visible = showAll ? filtered : filtered.slice(0, 80);
 
@@ -190,9 +197,20 @@ export function MovesDatabase() {
               </button>
             ))}
           </div>
-          <span className="text-gray-400 font-mono">
-            {filtered.length} matching moves
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-1.5 text-gray-300 cursor-pointer hover:text-white">
+              <input
+                type="checkbox"
+                checked={hideUnavailable}
+                onChange={(e) => setHideUnavailable(e.target.checked)}
+                className="rounded bg-white/10 border-white/20 text-yellow-400"
+              />
+              <span>Hide unavailable / 0-learner moves</span>
+            </label>
+            <span className="text-gray-400 font-mono">
+              {filtered.length} matching moves
+            </span>
+          </div>
         </div>
       </section>
 
@@ -221,7 +239,7 @@ export function MovesDatabase() {
                 </tr>
               </thead>
               <tbody>
-                {visible.map(({ move, metrics, learners }) => {
+                {visible.map(({ move, metrics, learners, isInternal }) => {
                   const isExpanded = expandedMoveId === move.id;
                   return (
                     <Fragment key={move.id}>
@@ -231,6 +249,11 @@ export function MovesDatabase() {
                         <td className="py-2 pr-3 font-semibold text-white whitespace-nowrap">
                           <div className="flex items-center gap-1.5">
                             <span>{move.name}</span>
+                            {isInternal && (
+                              <span className="px-1 py-0.5 rounded text-[9px] bg-red-500/20 text-red-300 border border-red-400/30">
+                                Unavailable / Internal
+                              </span>
+                            )}
                             {metrics.isPlus && (
                               <span className="px-1 py-0.5 rounded text-[9px] bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-400/30">
                                 Plus

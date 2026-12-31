@@ -247,11 +247,17 @@ function MovePoolCard({ entry, isNewSinceVisit }: { entry: MovePoolEntry; isNewS
           <span className="font-sans text-[10px] uppercase tracking-wider text-gray-400 font-semibold">
             PvP
           </span>
-          {entry.pvp && entry.pvp.power !== null ? (
+          {entry.pvp &&
+          (entry.pvp.power !== null ||
+            entry.pvp.energyDelta !== null ||
+            entry.pvp.turns !== null ||
+            Boolean(entry.pvp.effect)) ? (
             <>
-              <span>
-                DMG <strong className="text-white">{entry.pvp.power}</strong>
-              </span>
+              {entry.pvp.power !== null && (
+                <span>
+                  DMG <strong className="text-white">{entry.pvp.power}</strong>
+                </span>
+              )}
               {entry.pvp.energyDelta !== null && (
                 <span>
                   ENG{" "}

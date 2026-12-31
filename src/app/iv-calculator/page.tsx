@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { getPokemonById, getAllPokemon } from "@/lib/data/loaders";
-import { getCPM, getCP, getHP } from "@/lib/data/cp-multipliers";
+import { getCPM, getCP, getHP, STARDUST_COSTS } from "@/lib/data/cp-multipliers";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { FormBadge } from "@/components/ui/FormSelect";
 import { Pokemon } from "@/lib/data/types";
@@ -17,24 +17,10 @@ interface IVResult {
   hp: number;
 }
 
-const STARDUST_COSTS: Record<number, number> = {
-  1: 200, 1.5: 200, 2: 200, 2.5: 200, 3: 200, 3.5: 200, 4: 400, 4.5: 400,
-  5: 400, 5.5: 400, 6: 400, 6.5: 400, 7: 400, 7.5: 400, 8: 400, 8.5: 600,
-  9: 600, 9.5: 600, 10: 600, 10.5: 800, 11: 800, 11.5: 800, 12: 1000, 12.5: 1000,
-  13: 1000, 13.5: 1000, 14: 1300, 14.5: 1300, 15: 1300, 15.5: 1300, 16: 1600, 16.5: 1600,
-  17: 1600, 17.5: 1600, 18: 1900, 18.5: 1900, 19: 1900, 19.5: 1900, 20: 2200, 20.5: 2200,
-  21: 2200, 21.5: 2200, 22: 2500, 22.5: 2500, 23: 2500, 23.5: 2500, 24: 3000, 24.5: 3000,
-  25: 3000, 25.5: 3000, 26: 3500, 26.5: 3500, 27: 3500, 27.5: 3500, 28: 4000, 28.5: 4000,
-  29: 4000, 29.5: 4000, 30: 4500, 30.5: 4500, 31: 4500, 31.5: 4500, 32: 5000, 32.5: 5000,
-  33: 5000, 33.5: 5000, 34: 6000, 34.5: 6000, 35: 6000, 35.5: 6000, 36: 7000, 36.5: 7000,
-  37: 7000, 37.5: 7000, 38: 8000, 38.5: 8000, 39: 8000, 39.5: 8000, 40: 9000, 40.5: 9000,
-  41: 9000, 41.5: 9000, 42: 10000, 42.5: 10000, 43: 10000, 43.5: 10000, 44: 10000, 44.5: 10000,
-  45: 10000, 45.5: 10000, 46: 10000, 46.5: 10000, 47: 10000, 47.5: 10000, 48: 10000, 48.5: 10000,
-  49: 10000, 49.5: 10000, 50: 10000,
-};
-
 const APPRAISE_TIERS = {
-  "3*": { min: 82.2, max: 100, label: "3★ (82.2–100%)" },
+  all: { min: 0, max: 100, label: "All IVs (0–100%)" },
+  "4*": { min: 100, max: 100, label: "4★ Hundo (100%)" },
+  "3*": { min: 82.2, max: 99.9, label: "3★ (82.2–97.8%)" },
   "2*": { min: 66.7, max: 82.1, label: "2★ (66.7–82.1%)" },
   "1*": { min: 51.1, max: 66.6, label: "1★ (51.1–66.6%)" },
   "0*": { min: 0, max: 51.0, label: "0★ (0–51.0%)" },
@@ -118,7 +104,7 @@ export default function IVCalculatorPage() {
   const [hp, setHp] = useState("");
   const [dust, setDust] = useState("");
   const [poweredUp, setPoweredUp] = useState(true);
-  const [appraise, setAppraise] = useState<keyof typeof APPRAISE_TIERS>("3*");
+  const [appraise, setAppraise] = useState<keyof typeof APPRAISE_TIERS>("all");
   const [results, setResults] = useState<IVResult[]>([]);
   const [error, setError] = useState("");
 
@@ -138,9 +124,9 @@ export default function IVCalculatorPage() {
     const possible: IVResult[] = [];
 
     for (let level = 1; level <= 50; level += 0.5) {
+      if (!poweredUp && level % 1 !== 0) continue;
       const dustCost = STARDUST_COSTS[level];
       if (dustCost !== dustVal) continue;
-      const cpm = getCPM(level);
 
       for (let atk = 0; atk <= 15; atk++) {
         for (let def = 0; def <= 15; def++) {
@@ -161,6 +147,7 @@ export default function IVCalculatorPage() {
   };
 
   const getAppraiseTier = (perfection: number) => {
+    if (perfection >= 100) return "4*";
     if (perfection >= 82.2) return "3*";
     if (perfection >= 66.7) return "2*";
     if (perfection >= 51.1) return "1*";
@@ -285,7 +272,7 @@ export default function IVCalculatorPage() {
           {mode === "cp" && selectedPokemon && results.length > 0 && (
             <>
               <section className="card mb-6">
-                <div className="flex items-center justify-between mb-4"><h2 className="text-lg font-semibold">Possible IV Combinations ({results.length})</h2><select value={appraise} onChange={e => setAppraise(e.target.value as keyof typeof APPRAISE_TIERS)} className="bg-white/5 border border-white/10 rounded-lg px-3 py-1 text-white text-sm focus-ring focus:border-yellow-400"><option value="3*" className="bg-slate-900 text-white">3★ (82.2–100%)</option><option value="2*" className="bg-slate-900 text-white">2★ (66.7–82.1%)</option><option value="1*" className="bg-slate-900 text-white">1★ (51.1–66.6%)</option><option value="0*" className="bg-slate-900 text-white">0★ (0–51.0%)</option></select></div>
+                <div className="flex items-center justify-between mb-4"><h2 className="text-lg font-semibold">Possible IV Combinations ({results.length})</h2><select value={appraise} onChange={e => setAppraise(e.target.value as keyof typeof APPRAISE_TIERS)} className="bg-white/5 border border-white/10 rounded-lg px-3 py-1 text-white text-sm focus-ring focus:border-yellow-400"><option value="all" className="bg-slate-900 text-white">All IVs (0–100%)</option><option value="4*" className="bg-slate-900 text-white">4★ Hundo (100%)</option><option value="3*" className="bg-slate-900 text-white">3★ (82.2–97.8%)</option><option value="2*" className="bg-slate-900 text-white">2★ (66.7–82.1%)</option><option value="1*" className="bg-slate-900 text-white">1★ (51.1–66.6%)</option><option value="0*" className="bg-slate-900 text-white">0★ (0–51.0%)</option></select></div>
                 <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="text-left text-gray-400 border-b border-white/10"><th className="pb-2">Level</th><th className="pb-2">ATK / DEF / STA</th><th className="pb-2">Total / 45</th><th className="pb-2">Perfection</th><th className="pb-2">Appraisal</th><th className="pb-2">CP / HP</th></tr></thead><tbody>{filteredResults.length === 0 ? (<tr><td colSpan={6} className="py-8 text-center text-gray-500">No results match the selected appraisal tier.</td></tr>) : (filteredResults.slice(0, 50).map((r, i) => (<tr key={i} className="border-b border-white/5 hover:bg-white/5"><td className="py-2 font-mono">{r.level}</td><td className="py-2 font-mono font-medium">{r.attack} / {r.defense} / {r.stamina}</td><td className="py-2 font-mono">{r.attack + r.defense + r.stamina} / 45</td><td className="py-2"><div className="flex items-center gap-2"><div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden"><div className="h-full rounded-full transition-all" style={{width: `${r.perfection}%`, backgroundColor: r.perfection >= 82.2 ? "#22c55e" : r.perfection >= 66.7 ? "#facc15" : r.perfection >= 51.1 ? "#f97316" : "#ef4444"}}/></div><span className="font-mono w-12 text-right">{r.perfection}%</span></div></td><td className="py-2"><span className={`px-2 py-0.5 rounded text-xs font-medium ${r.perfection >= 82.2 ? "bg-green-500/20 text-green-400" : r.perfection >= 66.7 ? "bg-yellow-500/20 text-yellow-400" : r.perfection >= 51.1 ? "bg-orange-500/20 text-orange-400" : "bg-red-500/20 text-red-400"}`}>{getAppraiseTier(r.perfection).replace("*", "★")}</span></td><td className="py-2 font-mono">{r.cp} / {r.hp}</td></tr>)))}</tbody></table></div>{filteredResults.length > 50 && <p className="mt-4 text-sm text-gray-500 text-center">Showing first 50 of {filteredResults.length} results.</p>}</section>
               <section className="card p-4"><h2 className="text-lg font-semibold mb-4">PvP IV Rankings</h2><p className="text-xs text-gray-400 mb-4">Based on stat product optimization. Exact matchup wins depend on breakpoints.</p><div className="grid grid-cols-1 sm:grid-cols-2 gap-3"><PvPRankCard league="Little Cup (500)" cap={500} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Great League (1500)" cap={1500} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Ultra League (2500)" cap={2500} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /><PvPRankCard league="Master League (∞)" cap={Infinity} maxLevel={maxLevel} results={filteredResults} pokemon={selectedPokemon} /></div></section>
             </>

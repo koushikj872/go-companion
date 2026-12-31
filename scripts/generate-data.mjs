@@ -9,33 +9,38 @@ import {
   syncMegaPlusMovesFromGameInfo,
 } from "./lib/live-move-sync.mjs";
 
+// Pokémon GO type effectiveness multipliers (matches POGO_TYPE_CHART in src/lib/data/raid-tiering.ts)
 const TYPE_CHART = {
-  normal: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 0.5, ghost: 0, dragon: 1, dark: 1, steel: 0.5, fairy: 1 },
-  fire: { normal: 1, fire: 0.5, water: 0.5, electric: 1, grass: 2, ice: 2, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 2, rock: 0.5, ghost: 1, dragon: 0.5, dark: 1, steel: 2, fairy: 1 },
-  water: { normal: 1, fire: 2, water: 0.5, electric: 1, grass: 0.5, ice: 1, fighting: 1, poison: 1, ground: 2, flying: 1, psychic: 1, bug: 1, rock: 2, ghost: 1, dragon: 0.5, dark: 1, steel: 1, fairy: 1 },
-  electric: { normal: 1, fire: 1, water: 2, electric: 0.5, grass: 0.5, ice: 1, fighting: 1, poison: 1, ground: 0, flying: 2, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 0.5, dark: 1, steel: 1, fairy: 1 },
-  grass: { normal: 1, fire: 0.5, water: 2, electric: 1, grass: 0.5, ice: 1, fighting: 1, poison: 0.5, ground: 2, flying: 0.5, psychic: 1, bug: 0.5, rock: 2, ghost: 1, dragon: 0.5, dark: 1, steel: 0.5, fairy: 1 },
-  ice: { normal: 1, fire: 0.5, water: 0.5, electric: 1, grass: 2, ice: 0.5, fighting: 1, poison: 1, ground: 2, flying: 2, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 2, dark: 1, steel: 0.5, fairy: 1 },
-  fighting: { normal: 2, fire: 1, water: 1, electric: 1, grass: 1, ice: 2, fighting: 1, poison: 0.5, ground: 1, flying: 0.5, psychic: 0.5, bug: 0.5, rock: 2, ghost: 0, dragon: 1, dark: 2, steel: 2, fairy: 0.5 },
-  poison: { normal: 1, fire: 1, water: 1, electric: 1, grass: 2, ice: 1, fighting: 1, poison: 0.5, ground: 0.5, flying: 1, psychic: 1, bug: 1, rock: 0.5, ghost: 0.5, dragon: 1, dark: 1, steel: 0, fairy: 2 },
-  ground: { normal: 1, fire: 2, water: 1, electric: 2, grass: 0.5, ice: 1, fighting: 1, poison: 2, ground: 1, flying: 0, psychic: 1, bug: 0.5, rock: 2, ghost: 1, dragon: 1, dark: 1, steel: 2, fairy: 1 },
-  flying: { normal: 1, fire: 1, water: 1, electric: 0.5, grass: 2, ice: 1, fighting: 2, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 2, rock: 0.5, ghost: 1, dragon: 1, dark: 1, steel: 0.5, fairy: 1 },
-  psychic: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 2, poison: 2, ground: 1, flying: 1, psychic: 0.5, bug: 1, rock: 1, ghost: 1, dragon: 1, dark: 0, steel: 0.5, fairy: 1 },
-  bug: { normal: 1, fire: 0.5, water: 1, electric: 1, grass: 2, ice: 1, fighting: 0.5, poison: 0.5, ground: 1, flying: 0.5, psychic: 2, bug: 1, rock: 1, ghost: 0.5, dragon: 1, dark: 2, steel: 0.5, fairy: 0.5 },
-  rock: { normal: 1, fire: 2, water: 1, electric: 1, grass: 1, ice: 2, fighting: 0.5, poison: 1, ground: 0.5, flying: 2, psychic: 1, bug: 2, rock: 1, ghost: 1, dragon: 1, dark: 1, steel: 0.5, fairy: 1 },
-  ghost: { normal: 0, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 2, bug: 1, rock: 1, ghost: 2, dragon: 1, dark: 0.5, steel: 1, fairy: 1 },
-  dragon: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 2, dark: 1, steel: 0.5, fairy: 0 },
-  dark: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 0.5, poison: 1, ground: 1, flying: 1, psychic: 2, bug: 1, rock: 1, ghost: 2, dragon: 1, dark: 0.5, steel: 1, fairy: 0.5 },
-  steel: { normal: 1, fire: 0.5, water: 0.5, electric: 0.5, grass: 1, ice: 2, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 2, ghost: 1, dragon: 1, dark: 1, steel: 0.5, fairy: 2 },
-  fairy: { normal: 1, fire: 0.5, water: 1, electric: 1, grass: 1, ice: 1, fighting: 2, poison: 0.5, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 2, dark: 2, steel: 0.5, fairy: 1 }
+  normal: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 0.625, ghost: 0.390625, dragon: 1, dark: 1, steel: 0.625, fairy: 1 },
+  fire: { normal: 1, fire: 0.625, water: 0.625, electric: 1, grass: 1.6, ice: 1.6, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1.6, rock: 0.625, ghost: 1, dragon: 0.625, dark: 1, steel: 1.6, fairy: 1 },
+  water: { normal: 1, fire: 1.6, water: 0.625, electric: 1, grass: 0.625, ice: 1, fighting: 1, poison: 1, ground: 1.6, flying: 1, psychic: 1, bug: 1, rock: 1.6, ghost: 1, dragon: 0.625, dark: 1, steel: 1, fairy: 1 },
+  electric: { normal: 1, fire: 1, water: 1.6, electric: 0.625, grass: 0.625, ice: 1, fighting: 1, poison: 1, ground: 0.390625, flying: 1.6, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 0.625, dark: 1, steel: 1, fairy: 1 },
+  grass: { normal: 1, fire: 0.625, water: 1.6, electric: 1, grass: 0.625, ice: 1, fighting: 1, poison: 0.625, ground: 1.6, flying: 0.625, psychic: 1, bug: 0.625, rock: 1.6, ghost: 1, dragon: 0.625, dark: 1, steel: 0.625, fairy: 1 },
+  ice: { normal: 1, fire: 0.625, water: 0.625, electric: 1, grass: 1.6, ice: 0.625, fighting: 1, poison: 1, ground: 1.6, flying: 1.6, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 1.6, dark: 1, steel: 0.625, fairy: 1 },
+  fighting: { normal: 1.6, fire: 1, water: 1, electric: 1, grass: 1, ice: 1.6, fighting: 1, poison: 0.625, ground: 1, flying: 0.625, psychic: 0.625, bug: 0.625, rock: 1.6, ghost: 0.390625, dragon: 1, dark: 1.6, steel: 1.6, fairy: 0.625 },
+  poison: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1.6, ice: 1, fighting: 1, poison: 0.625, ground: 0.625, flying: 1, psychic: 1, bug: 1, rock: 0.625, ghost: 0.625, dragon: 1, dark: 1, steel: 0.390625, fairy: 1.6 },
+  ground: { normal: 1, fire: 1.6, water: 1, electric: 1.6, grass: 0.625, ice: 1, fighting: 1, poison: 1.6, ground: 1, flying: 0.390625, psychic: 1, bug: 0.625, rock: 1.6, ghost: 1, dragon: 1, dark: 1, steel: 1.6, fairy: 1 },
+  flying: { normal: 1, fire: 1, water: 1, electric: 0.625, grass: 1.6, ice: 1, fighting: 1.6, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1.6, rock: 0.625, ghost: 1, dragon: 1, dark: 1, steel: 0.625, fairy: 1 },
+  psychic: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1.6, poison: 1.6, ground: 1, flying: 1, psychic: 0.625, bug: 1, rock: 1, ghost: 1, dragon: 1, dark: 0.390625, steel: 0.625, fairy: 1 },
+  bug: { normal: 1, fire: 0.625, water: 1, electric: 1, grass: 1.6, ice: 1, fighting: 0.625, poison: 0.625, ground: 1, flying: 0.625, psychic: 1.6, bug: 1, rock: 1, ghost: 0.625, dragon: 1, dark: 1.6, steel: 0.625, fairy: 0.625 },
+  rock: { normal: 1, fire: 1.6, water: 1, electric: 1, grass: 1, ice: 1.6, fighting: 0.625, poison: 1, ground: 0.625, flying: 1.6, psychic: 1, bug: 1.6, rock: 1, ghost: 1, dragon: 1, dark: 1, steel: 0.625, fairy: 1 },
+  ghost: { normal: 0.390625, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1.6, bug: 1, rock: 1, ghost: 1.6, dragon: 1, dark: 0.625, steel: 1, fairy: 1 },
+  dragon: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 1.6, dark: 1, steel: 0.625, fairy: 0.390625 },
+  dark: { normal: 1, fire: 1, water: 1, electric: 1, grass: 1, ice: 1, fighting: 0.625, poison: 1, ground: 1, flying: 1, psychic: 1.6, bug: 1, rock: 1, ghost: 1.6, dragon: 1, dark: 0.625, steel: 1, fairy: 0.625 },
+  steel: { normal: 1, fire: 0.625, water: 0.625, electric: 0.625, grass: 1, ice: 1.6, fighting: 1, poison: 1, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1.6, ghost: 1, dragon: 1, dark: 1, steel: 0.625, fairy: 1.6 },
+  fairy: { normal: 1, fire: 0.625, water: 1, electric: 1, grass: 1, ice: 1, fighting: 1.6, poison: 0.625, ground: 1, flying: 1, psychic: 1, bug: 1, rock: 1, ghost: 1, dragon: 1.6, dark: 1.6, steel: 0.625, fairy: 1 }
 };
 
 const ALL_TYPES = Object.keys(TYPE_CHART);
 
+function roundMultiplier(mult) {
+  return Math.round(mult * 1000000) / 1000000;
+}
+
 function getDualTypeEffectiveness(attackerType, defenderTypes) {
   if (defenderTypes.length === 0) return 1;
-  if (defenderTypes.length === 1) return TYPE_CHART[attackerType][defenderTypes[0]];
-  return TYPE_CHART[attackerType][defenderTypes[0]] * TYPE_CHART[attackerType][defenderTypes[1]];
+  if (defenderTypes.length === 1) return roundMultiplier(TYPE_CHART[attackerType][defenderTypes[0]]);
+  return roundMultiplier(TYPE_CHART[attackerType][defenderTypes[0]] * TYPE_CHART[attackerType][defenderTypes[1]]);
 }
 
 function computeTypeMatchups(types) {
@@ -46,10 +51,7 @@ function computeTypeMatchups(types) {
 
   for (const attackerType of ALL_TYPES) {
     const mult = getDualTypeEffectiveness(attackerType, types);
-    if (mult === 0) {
-      immunities.push(attackerType);
-      defensiveScore += 3;
-    } else if (mult < 1) {
+    if (mult < 1) {
       resistances.push({ type: attackerType, multiplier: mult });
       defensiveScore += (1 - mult) * 2;
     } else if (mult > 1) {
@@ -2219,6 +2221,7 @@ async function main() {
   // Merge live-verified unreleased species, special forms, future Megas & unobtainable Shadows
   // from src/data/gameinfo-unreleased.json
   const UNRELEASED_DEXES = new Set();
+  const SHINY_DEXES = new Set();
   const GI_UNRELEASED_PATH = join(process.cwd(), "src", "data", "gameinfo-unreleased.json");
   if (existsSync(GI_UNRELEASED_PATH)) {
     try {
@@ -2226,6 +2229,9 @@ async function main() {
       const giUnrel = JSON.parse(readFileSync(GI_UNRELEASED_PATH, "utf8"));
       for (const dex of giUnrel?.unreleasedDexes || []) {
         if (Number.isFinite(dex)) UNRELEASED_DEXES.add(dex);
+      }
+      for (const dex of giUnrel?.shinyDexes || []) {
+        if (Number.isFinite(dex)) SHINY_DEXES.add(dex);
       }
       for (const fid of [
         ...(giUnrel?.unreleasedFormIds || []),
@@ -2244,7 +2250,8 @@ async function main() {
         `Loaded unreleased overrides: ${UNRELEASED_DEXES.size} base dexes, ` +
         `${giUnrel?.unreleasedFormIds?.length || 0} special forms, ` +
         `${giUnrel?.unreleasedMegaIds?.length || 0} Megas, ` +
-        `${giUnrel?.unreleasedShadowIds?.length || 0} Shadows`
+        `${giUnrel?.unreleasedShadowIds?.length || 0} Shadows, ` +
+        `${SHINY_DEXES.size} shiny dexes`
       );
     } catch (err) {
       console.warn("Could not parse gameinfo-unreleased.json:", err instanceof Error ? err.message : String(err));
@@ -2261,6 +2268,12 @@ async function main() {
         p.releaseStatus = "unreleased";
         p.releaseDate = undefined;
       }
+    }
+    // Derive in-game shiny availability from live PoGoAPI shiny_pokemon.json + releaseStatus
+    if (SHINY_DEXES.size >= 400) {
+      p.shinyAvailable = p.releaseStatus === "released" && SHINY_DEXES.has(p.pokedexNumber);
+    } else if (p.releaseStatus === "unreleased") {
+      p.shinyAvailable = false;
     }
   }
 
@@ -2579,6 +2592,13 @@ async function main() {
         maxMegaLevel: hasSuperMax ? 4 : 3,
         levels: getMegaLevels(isLegendary),
       };
+    }
+  }
+
+  // Clear candyToEvolve on Pokémon with no evolutions (e.g., Arceus, final stages, standalone Mythicals)
+  for (const p of pokemon) {
+    if (!p.evolutionIds || p.evolutionIds.length === 0) {
+      p.candyToEvolve = undefined;
     }
   }
 

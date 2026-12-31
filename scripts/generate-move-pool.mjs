@@ -399,9 +399,11 @@ export async function buildAndWriteMovePool() {
       }
     }
 
-    // Fallback to existing processed learnsets for newly added regular moves (e.g. Kowtow Cleave -> Kingambit)
-    if (confirmedMap.size === 0 && g.isNewMove && !g.isPlusMove && !g.variantFamily && procMove) {
+    // Fallback to existing processed learnsets for newly added or rebalanced regular moves
+    // (e.g. Kowtow Cleave -> Kingambit, Bleakwind Storm -> Tornadus (Therian)).
+    if (confirmedMap.size === 0 && !g.isPlusMove && !g.variantFamily && procMove) {
       for (const p of pokemon) {
+        if (!g.isNewMove && (p.isShadow || p.isDynamax || p.isGigantamax)) continue;
         if (pokemonAlreadyKnowsMove(p, procMove.id, g.rawMoveName)) {
           addConfirmed(
             toRecipientCard(p, {
@@ -439,12 +441,43 @@ export async function buildAndWriteMovePool() {
         }
       : detail?.pve || null;
 
+    // Sort newest changes first so PvP stat fallbacks pick the latest rebalance values
+    const sortedChanges = [...g.changes].sort((a, b) => b.date.localeCompare(a.date));
+    let fallbackPvpPower = null;
+    let fallbackPvpEnergy = null;
+    let fallbackPvpTurns = null;
+    for (const ch of sortedChanges) {
+      if (!/trainer battles/i.test(ch.category || "")) continue;
+      const summary = String(ch.summary || "");
+      if (fallbackPvpPower === null) {
+        const dmgMatch = summary.match(/Damage\s+\d+(?:\.\d+)?\s*→\s*(\d+(?:\.\d+)?)/i);
+        if (dmgMatch) fallbackPvpPower = Number(dmgMatch[1]);
+      }
+      if (fallbackPvpEnergy === null) {
+        const engMatch = summary.match(/Energy(?:\s+cost|\s+gain)?\s+-?\d+(?:\.\d+)?\s*→\s*(-?\d+(?:\.\d+)?)/i);
+        if (engMatch) {
+          const val = Number(engMatch[1]);
+          fallbackPvpEnergy = /cost/i.test(summary) && val > 0 ? -val : val;
+        }
+      }
+      if (fallbackPvpTurns === null) {
+        const turnMatch = summary.match(/(?:Turns?|Cooldown)\s+\d+(?:\.\d+)?\s*→\s*(\d+(?:\.\d+)?)/i);
+        if (turnMatch) fallbackPvpTurns = Number(turnMatch[1]);
+      }
+    }
+
+    const resolvedPvpPower = detail?.pvp?.power ?? fallbackPvpPower;
+    const resolvedPvpEnergy = detail?.pvp?.energyDelta ?? fallbackPvpEnergy;
+    const resolvedPvpTurns = detail?.pvp?.turns ?? fallbackPvpTurns;
     const pvp =
-      detail?.pvp?.power != null || g.pvpBuffEffect
+      resolvedPvpPower !== null ||
+      resolvedPvpEnergy !== null ||
+      resolvedPvpTurns !== null ||
+      g.pvpBuffEffect
         ? {
-            power: detail?.pvp?.power ?? null,
-            energyDelta: detail?.pvp?.energyDelta ?? null,
-            turns: detail?.pvp?.turns ?? null,
+            power: resolvedPvpPower,
+            energyDelta: resolvedPvpEnergy,
+            turns: resolvedPvpTurns,
             effect: g.pvpBuffEffect || null,
           }
         : null;
@@ -484,7 +517,7 @@ export async function buildAndWriteMovePool() {
       confirmedRecipients,
       possibleRecipients,
       sourceUrl: g.moveUrl,
-      changes: g.changes.sort((a, b) => b.date.localeCompare(a.date)),
+      changes: sortedChanges,
     });
   }
 

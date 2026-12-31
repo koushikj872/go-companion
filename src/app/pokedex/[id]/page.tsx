@@ -418,14 +418,8 @@ export default async function PokemonDetailPage({ params }: Props) {
             <p className="text-xs text-gray-400 mb-4">
               Perfect 100% IV (15/15/15) CP milestones for {pokemon.name}, including Lv 51 Best Buddy boost.
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
-              {Array.from({ length: 51 }, (_, index) => index + 1)
-                .filter(
-                  (l: number) =>
-                    l % 2 === 0 || l === 15 || l === 20 || l === 25 || l === 40 || l === 50 || l === 51
-                )
-                .slice(0, 15)
-                .map((level: number) => {
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+              {[15, 20, 25, 30, 35, 40, 42, 44, 46, 48, 50, 51].map((level: number) => {
                   const isSuperMax = level === 51;
                   const cp = getCP(
                     pokemon.baseAttack,
