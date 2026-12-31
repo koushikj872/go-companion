@@ -2629,6 +2629,20 @@ async function main() {
   writeFileSync(PUBLIC_POKEMON_OUTPUT, pokemonJson);
   writeFileSync(PUBLIC_MOVES_OUTPUT, movesJson);
 
+  const metaJson = JSON.stringify(
+    {
+      updatedAt: new Date().toISOString(),
+      status: "ok",
+      source: "GameMaster + PoGoAPI + GameInfo + Bulbapedia",
+      pokemonCount: pokemon.length,
+      movesCount: moves.length,
+    },
+    null,
+    2
+  );
+  writeFileSync(join(OUTPUT_DIR, "metadata.json"), metaJson);
+  writeFileSync(join(PUBLIC_DIR, "metadata.json"), metaJson);
+
   console.log(`Generated ${pokemon.length} Pokemon -> ${POKEMON_OUTPUT} & ${PUBLIC_POKEMON_OUTPUT}`);
   console.log(`Generated ${moves.length} Moves -> ${MOVES_OUTPUT} & ${PUBLIC_MOVES_OUTPUT}`);
 }

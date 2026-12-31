@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { RaidBossShowcase } from "@/components/ui/RaidBossShowcase";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 
 export const metadata: Metadata = {
   title: "Current Raid Bosses",
@@ -20,6 +21,9 @@ export default function RaidBossesPage() {
             <p className="text-gray-300 text-sm sm:text-base mt-1">
               Live Pokémon GO Raid Boss rotation with Level 20 &amp; Level 25 Weather Boosted CP ranges, shiny status, and Pokédex links.
             </p>
+            <div className="mt-2.5">
+              <DataFreshnessBadge feedKey="raids" label="Raids updated" maxAgeHours={36} />
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/db/best/raid-attackers" className="btn-primary text-xs">

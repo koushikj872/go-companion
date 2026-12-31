@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/regression-tests.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -11,6 +12,7 @@
     "data:fetch": "node scripts/fetch-data.mjs && node scripts/fetch-pvpoke-moves.mjs && node scripts/fetch-gameinfo-move-changes.mjs && node scripts/fetch-gameinfo-megas.mjs && node scripts/fetch-gameinfo-released.mjs && node scripts/generate-data.mjs && node scripts/fetch-pvpoke.mjs && node scripts/convert-pvpoke.mjs && node scripts/diff-pvpoke-moves.mjs && node scripts/generate-move-pool.mjs",
     "data:diff": "node scripts/diff-pvpoke-moves.mjs",
     "test:scrapers": "node scripts/smoke-test-scrapers.mjs",
+    "test:regression": "node scripts/regression-tests.mjs",
     "typegen": "next typegen"
   },
   "dependencies": {

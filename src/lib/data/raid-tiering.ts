@@ -34,7 +34,7 @@ export const POGO_TYPE_CHART: Record<PokemonType, Partial<Record<PokemonType, nu
   fighting: { normal: 1.6, ice: 1.6, poison: 0.625, flying: 0.625, psychic: 0.625, bug: 0.625, rock: 1.6, ghost: 0.390625, dark: 1.6, steel: 1.6, fairy: 0.625 },
   poison: { grass: 1.6, poison: 0.625, ground: 0.625, rock: 0.625, ghost: 0.625, steel: 0.390625, fairy: 1.6 },
   ground: { fire: 1.6, electric: 1.6, grass: 0.625, poison: 1.6, flying: 0.390625, bug: 0.625, rock: 1.6, steel: 1.6 },
-  flying: { electric: 0.625, grass: 1.6, ice: 0.625, fighting: 1.6, bug: 1.6, rock: 0.625, steel: 0.625 },
+  flying: { electric: 0.625, grass: 1.6, fighting: 1.6, bug: 1.6, rock: 0.625, steel: 0.625 },
   psychic: { fighting: 1.6, poison: 1.6, psychic: 0.625, dark: 0.390625, steel: 0.625 },
   bug: { fire: 0.625, grass: 1.6, fighting: 0.625, poison: 0.625, flying: 0.625, psychic: 1.6, ghost: 0.625, dark: 1.6, steel: 0.625, fairy: 0.625 },
   rock: { fire: 1.6, ice: 1.6, fighting: 0.625, ground: 0.625, flying: 1.6, bug: 1.6, steel: 0.625 },
@@ -663,6 +663,7 @@ export interface BossCounterResult {
   faints: number;
   er: number;
   estimator: number;
+  ppBoost: number;
   pctOfBest: number;
   tier: RaidTier;
   isElite: boolean;
@@ -873,6 +874,7 @@ export function computeBossCounters(
             faints: Math.round(lives * 10) / 10,
             er: Math.round(er * 100) / 100,
             estimator: Math.round((ttw / params.timerSec) * 100) / 100,
+            ppBoost: Math.round(ppBoost * 1000) / 1000,
             isElite:
               (p.eliteFastMoveIds || []).includes(f.id) || (p.eliteChargedMoveIds || []).includes(c.id),
             isSpecial:

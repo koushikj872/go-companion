@@ -5,6 +5,20 @@ import { PokemonCard } from "@/components/ui/PokemonCard";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { FormBadge } from "@/components/ui/FormSelect";
 import { SearchInput } from "@/components/ui/SharedComponents";
+import { TodayDashboard } from "@/components/ui/TodayDashboard";
+
+// Curated iconic Pokémon — 2 per generation (Gen 1–9 = 18 cards)
+const FEATURED_DEX_NUMBERS = [
+  6, 150,   // Gen 1: Charizard, Mewtwo
+  248, 249, // Gen 2: Tyranitar, Lugia
+  384, 376, // Gen 3: Rayquaza, Metagross
+  445, 448, // Gen 4: Garchomp, Lucario
+  635, 643, // Gen 5: Hydreigon, Reshiram
+  658, 700, // Gen 6: Greninja, Sylveon
+  778, 791, // Gen 7: Mimikyu, Solgaleo
+  888, 887, // Gen 8: Zacian, Dragapult
+  979, 1000 // Gen 9: Annihilape, Gholdengo
+];
 
 export const metadata: Metadata = {
   title: {
@@ -68,15 +82,23 @@ const POKEDEX_TOOLS = [
 
 export default function HomePage() {
   const allPokemon = getAllPokemon();
-  const featuredPokemon = allPokemon.slice(0, 24);
 
-  // Build a lookup from pokedexNumber -> Pokemon entry for correct links
-  const pokemonByDex = new Map<number, { id: string; name: string; form: string; pokedexNumber: number }>();
+  // Build a lookup from pokedexNumber -> base Pokemon entry for correct links & Featured Gen 1-9 grid
+  const pokemonByDex = new Map<number, (typeof allPokemon)[number]>();
   for (const p of allPokemon) {
-    if (!pokemonByDex.has(p.pokedexNumber)) {
-      pokemonByDex.set(p.pokedexNumber, { id: p.id, name: p.name, form: p.form, pokedexNumber: p.pokedexNumber });
+    if (!p.isShadow && !p.isMega && !p.isDynamax && !p.isGigantamax && !pokemonByDex.has(p.pokedexNumber)) {
+      pokemonByDex.set(p.pokedexNumber, p);
     }
   }
+  for (const p of allPokemon) {
+    if (!pokemonByDex.has(p.pokedexNumber)) {
+      pokemonByDex.set(p.pokedexNumber, p);
+    }
+  }
+
+  const featuredPokemon = FEATURED_DEX_NUMBERS
+    .map((dex) => pokemonByDex.get(dex))
+    .filter((p): p is (typeof allPokemon)[number] => Boolean(p));
 
   // Helper to get the correct detail link for a Pokemon by pokedex number
   const getPokemonLink = (pokedexNumber: number): string => {
@@ -143,6 +165,9 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Today's Pokémon GO Dashboard */}
+        <TodayDashboard />
+
         {/* Main Navigation */}
         <section className="py-8 border-b border-white/10">
           <div className="container-main">
@@ -165,7 +190,7 @@ export default function HomePage() {
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 className="text-2xl font-bold">Featured Pokemon</h2>
-                <p className="text-gray-400 mt-1">Top competitive Pokemon from each generation</p>
+                <p className="text-gray-400 mt-1">Iconic Pokémon curated across Generations 1–9</p>
               </div>
               <Link href="/pokedex" className="btn-secondary">
                 View All →
@@ -209,11 +234,16 @@ export default function HomePage() {
         <section className="py-8 bg-slate-900/50 border-y border-white/5">
           <div className="container-main">
             <h2 className="text-2xl font-bold mb-6 text-center">Quick Access</h2>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <Link href="/db/best/raid-attackers" className="card p-6 text-center group">
                 <div className="text-4xl mb-3">⚔️</div>
                 <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Best Attackers</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">Raid Attackers Tier List ranked by DPS and TDO</p>
+                <p className="text-gray-400 text-sm leading-relaxed">Raid Attackers Tier List ranked by eDPS, DPS, and TDO</p>
+              </Link>
+              <Link href="/db/best/gym-defenders" className="card p-6 text-center group">
+                <div className="text-4xl mb-3">🛡️</div>
+                <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Gym Defenders</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">Eligible gym tanks ranked by doubled HP, bulk &amp; AI DPS</p>
               </Link>
               <Link href="/db/best/great-league" className="card p-6 text-center group">
                 <div className="text-4xl mb-3">🏆</div>
@@ -223,7 +253,7 @@ export default function HomePage() {
               <Link href="/type-chart" className="card p-6 text-center group">
                 <div className="text-4xl mb-3">📊</div>
                 <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Type Chart</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">Interactive 18×18 super-effective matchup chart</p>
+                <p className="text-gray-400 text-sm leading-relaxed">Interactive 18×18 Pokémon GO multiplier matrix</p>
               </Link>
             </div>
           </div>

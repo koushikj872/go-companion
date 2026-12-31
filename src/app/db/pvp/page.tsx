@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Link from "next/link";
 import { getPvpLeagueData, PVP_LEAGUE_CONFIG, PvpLeagueKey } from "@/lib/data/pvp.server";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 
 export const metadata: Metadata = {
   title: "PvP Rankings | Great, Ultra & Master League",
@@ -17,16 +18,26 @@ const LEAGUE_ICONS: Record<PvpLeagueKey, string> = {
 };
 
 export default function PvpPage() {
+  const greatData = getPvpLeagueData("great");
+  const latestPvpUpdate = greatData?.generatedAt ?? null;
   return (
     <div className="container-main py-10 space-y-10">
       <section className="card text-center py-10 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border-white/10">
         <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl mb-3">
           PvP Battle League Rankings
         </h1>
-        <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-6">
+        <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-4">
           Explore ranked Pokémon, optimal movesets, League CPs, and key matchups for Great League,
           Ultra League, and Master League powered by PvPoke rankings.
         </p>
+        <div className="mb-6 flex justify-center">
+          <DataFreshnessBadge
+            updatedAt={latestPvpUpdate}
+            source="PvPoke (MIT)"
+            label="Rankings updated"
+            maxAgeHours={24 * 14}
+          />
+        </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link href="/db/pvp/great" className="btn-primary text-sm">
             Great League (1500 CP)

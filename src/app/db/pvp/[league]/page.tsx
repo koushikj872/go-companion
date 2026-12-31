@@ -7,6 +7,7 @@ import {
   PvpLeagueKey,
 } from "@/lib/data/pvp.server";
 import { PvpRankingsTable } from "@/components/ui/PvpRankingsTable";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 
 interface Props {
   params: Promise<{ league: string }>;
@@ -80,6 +81,14 @@ export default async function PvpLeaguePage({ params }: Props) {
                 PvPoke (MIT)
               </a>
             </p>
+            <div className="mt-2.5">
+              <DataFreshnessBadge
+                updatedAt={data.generatedAt}
+                source="PvPoke (MIT)"
+                label="Rankings updated"
+                maxAgeHours={24 * 14}
+              />
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-2">

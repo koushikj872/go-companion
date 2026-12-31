@@ -5,6 +5,7 @@ import { Pokemon } from "@/lib/data/types";
 import { PokemonType } from "@/lib/types/game";
 import { PokemonCard } from "@/components/ui/PokemonCard";
 import { PokedexFilterBar } from "@/components/ui/PokedexFilterBar";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 import { getAllPokemon } from "@/lib/data/loaders";
 
 /**
@@ -25,6 +26,7 @@ export function PokedexBrowser() {
   const [selectedGen, setSelectedGen] = useState<number | undefined>(undefined);
   const [includeShadow, setIncludeShadow] = useState(false);
   const [includeMax, setIncludeMax] = useState(false);
+  const [maxOnly, setMaxOnly] = useState(false);
   const [releaseFilter, setReleaseFilter] = useState<"all" | "released" | "unreleased">("all");
   const [ready, setReady] = useState(false);
 
@@ -37,7 +39,14 @@ export function PokedexBrowser() {
     const gen = params.get("gen");
     setSelectedGen(gen ? parseInt(gen, 10) : undefined);
     setIncludeShadow(params.get("shadow") === "1");
-    setIncludeMax(params.get("max") === "1");
+    const maxParam = params.get("max");
+    if (maxParam === "only") {
+      setMaxOnly(true);
+      setIncludeMax(true);
+    } else {
+      setMaxOnly(false);
+      setIncludeMax(maxParam === "1");
+    }
     const rel = params.get("release");
     if (rel === "released" || rel === "unreleased") setReleaseFilter(rel);
     setReady(true);
@@ -64,20 +73,22 @@ export function PokedexBrowser() {
     if (selectedType) params.set("type", selectedType);
     if (selectedGen) params.set("gen", String(selectedGen));
     if (includeShadow) params.set("shadow", "1");
-    if (includeMax) params.set("max", "1");
+    if (maxOnly) params.set("max", "only");
+    else if (includeMax) params.set("max", "1");
     if (releaseFilter !== "all") params.set("release", releaseFilter);
     const qs = params.toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [ready, query, selectedType, selectedGen, includeShadow, includeMax, releaseFilter]);
+  }, [ready, query, selectedType, selectedGen, includeShadow, includeMax, maxOnly, releaseFilter]);
 
   const filtered = useMemo(() => {
     if (!pokemon) return [];
     return pokemon.filter((p) => {
+      if (maxOnly && !(p.isDynamax || p.isGigantamax)) return false;
       // Shadow & Dynamax/Gigantamax forms are hidden from the default browse
       // list unless searching or explicitly toggled (or browsing Unreleased Only).
       if (p.isShadow && !query && !includeShadow && releaseFilter !== "unreleased") return false;
-      if ((p.isDynamax || p.isGigantamax) && !query && !includeMax && releaseFilter !== "unreleased") return false;
+      if ((p.isDynamax || p.isGigantamax) && !query && !includeMax && !maxOnly && releaseFilter !== "unreleased") return false;
       if (releaseFilter === "released" && p.releaseStatus !== "released") return false;
       if (releaseFilter === "unreleased" && p.releaseStatus !== "unreleased") return false;
       if (selectedType && !p.types.includes(selectedType)) return false;
@@ -109,7 +120,7 @@ export function PokedexBrowser() {
     [pokemon]
   );
 
-  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || releaseFilter !== "all");
+  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || maxOnly || releaseFilter !== "all");
 
   const resetFilters = () => {
     setQuery("");
@@ -117,18 +128,55 @@ export function PokedexBrowser() {
     setSelectedGen(undefined);
     setIncludeShadow(false);
     setIncludeMax(false);
+    setMaxOnly(false);
     setReleaseFilter("all");
   };
 
   return (
     <div className="container-main py-8">
       <div className="mb-8">
-        <h1 className="section-title">Pokédex</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="section-title">{maxOnly ? "Max Pokédex (Dynamax & Gigantamax)" : "Pokédex"}</h1>
+          <div className="flex gap-2 text-xs">
+            <button
+              type="button"
+              onClick={() => {
+                setMaxOnly(false);
+                setIncludeMax(false);
+              }}
+              className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
+                !maxOnly
+                  ? "bg-yellow-400 text-slate-950 border-yellow-400"
+                  : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+              }`}
+            >
+              Standard Pokédex
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMaxOnly(true);
+                setIncludeMax(true);
+                setIncludeShadow(false);
+              }}
+              className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
+                maxOnly
+                  ? "bg-fuchsia-500 text-white border-fuchsia-400"
+                  : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+              }`}
+            >
+              Max Pokédex ({maxCount})
+            </button>
+          </div>
+        </div>
         <p className="text-gray-400 mt-2">
           {hasFilters
-            ? `${filtered.length.toLocaleString()} matching Pokémon`
+            ? `${filtered.length.toLocaleString()} matching ${maxOnly ? "Dynamax & Gigantamax forms" : "Pokémon"}`
             : `${basePokemonCount.toLocaleString()} Pokémon shown · ${unreleasedCount.toLocaleString()} unreleased tagged (${shadowCount.toLocaleString()} Shadow + ${maxCount.toLocaleString()} Max forms via search & toggles)`}
         </p>
+        <div className="mt-2.5">
+          <DataFreshnessBadge feedKey="pokedex" label="Pokédex data" maxAgeHours={24 * 14} />
+        </div>
       </div>
 
       <PokedexFilterBar
@@ -137,12 +185,23 @@ export function PokedexBrowser() {
         selectedGen={selectedGen}
         includeShadow={includeShadow}
         includeMax={includeMax}
+        maxOnly={maxOnly}
         releaseFilter={releaseFilter}
         onQueryChange={setQuery}
         onTypeChange={setSelectedType}
         onGenChange={setSelectedGen}
         onShadowChange={setIncludeShadow}
-        onMaxChange={setIncludeMax}
+        onMaxChange={(val) => {
+          setIncludeMax(val);
+          if (!val) setMaxOnly(false);
+        }}
+        onMaxOnlyChange={(val) => {
+          setMaxOnly(val);
+          if (val) {
+            setIncludeMax(true);
+            setIncludeShadow(false);
+          }
+        }}
         onReleaseFilterChange={setReleaseFilter}
         onReset={resetFilters}
       />

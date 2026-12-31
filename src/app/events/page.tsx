@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LiveEvents } from "@/components/ui/LiveEvents";
 import { RaidBossShowcase } from "@/components/ui/RaidBossShowcase";
 import { EggSection } from "@/components/ui/EggSection";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 
 export const metadata: Metadata = {
   title: "Live Events, Raid Bosses & Eggs",
@@ -22,6 +23,11 @@ export default function EventsPage() {
             <p className="text-gray-300 text-sm sm:text-base mt-1">
               Active Pokémon GO events, upcoming schedules, current Raid Boss rotations, and Egg hatch pools from LeekDuck.
             </p>
+            <div className="mt-2.5 flex flex-wrap gap-2">
+              <DataFreshnessBadge feedKey="events" label="Events" maxAgeHours={36} />
+              <DataFreshnessBadge feedKey="raids" label="Raids" maxAgeHours={36} />
+              <DataFreshnessBadge feedKey="eggs" label="Eggs" maxAgeHours={72} />
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             <Link href="/news" className="btn-secondary text-xs">

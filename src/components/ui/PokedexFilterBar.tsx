@@ -20,12 +20,14 @@ interface PokedexFilterBarProps {
   selectedGen?: number;
   includeShadow: boolean;
   includeMax: boolean;
+  maxOnly: boolean;
   releaseFilter: "all" | "released" | "unreleased";
   onQueryChange: (value: string) => void;
   onTypeChange: (value: PokemonType | undefined) => void;
   onGenChange: (value: number | undefined) => void;
   onShadowChange: (value: boolean) => void;
   onMaxChange: (value: boolean) => void;
+  onMaxOnlyChange: (value: boolean) => void;
   onReleaseFilterChange: (value: "all" | "released" | "unreleased") => void;
   onReset: () => void;
 }
@@ -36,16 +38,18 @@ export function PokedexFilterBar({
   selectedGen,
   includeShadow,
   includeMax,
+  maxOnly,
   releaseFilter,
   onQueryChange,
   onTypeChange,
   onGenChange,
   onShadowChange,
   onMaxChange,
+  onMaxOnlyChange,
   onReleaseFilterChange,
   onReset,
 }: PokedexFilterBarProps) {
-  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || releaseFilter !== "all");
+  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || maxOnly || releaseFilter !== "all");
 
   return (
     <div className="card mb-8">
@@ -148,7 +152,19 @@ export function PokedexFilterBar({
               onChange={(e) => onMaxChange(e.target.checked)}
               className="rounded bg-white/10 border-white/20 text-rose-400 focus:ring-purple-400/50 cursor-pointer"
             />
-            <span>Include Dynamax & Gigantamax forms</span>
+            <span>Include Dynamax &amp; Gigantamax forms</span>
+          </label>
+
+          <label className="flex items-center gap-2 cursor-pointer hover:text-white">
+            <input
+              type="checkbox"
+              name="maxOnly"
+              value="1"
+              checked={maxOnly}
+              onChange={(e) => onMaxOnlyChange(e.target.checked)}
+              className="rounded bg-white/10 border-white/20 text-fuchsia-400 focus:ring-fuchsia-400/50 cursor-pointer"
+            />
+            <span>Max Pokédex Only</span>
           </label>
 
           <label className="flex items-center gap-2">

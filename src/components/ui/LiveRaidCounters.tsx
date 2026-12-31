@@ -15,6 +15,7 @@ import {
 import { Pokemon } from "@/lib/data/types";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
 import { TypeBadge } from "@/components/ui/TypeBadge";
+import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 import { cn } from "@/lib/utils";
 
 const WEATHER_OPTIONS: Array<{ id: WeatherCondition | "none"; label: string }> = [
@@ -31,7 +32,16 @@ const WEATHER_OPTIONS: Array<{ id: WeatherCondition | "none"; label: string }> =
 const POKEAPI_ART =
   "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 
-function formatEstimator(est: number): { label: string; className: string } {
+function formatEstimator(est: number, partySize: 1 | 2 | 3 | 4): { label: string; className: string } {
+  if (partySize >= 2) {
+    // With Party Power enabled, a single player cannot activate it solo — express
+    // time-to-win as trainer-equivalents with Party Power active (never "Solo").
+    const label = `${est.toFixed(2)}× (PP ${partySize}p)`;
+    if (est <= 1.0) return { label, className: "text-emerald-300" };
+    if (est <= 2.0) return { label, className: "text-teal-300" };
+    if (est <= 3.0) return { label, className: "text-yellow-300" };
+    return { label, className: "text-orange-300" };
+  }
   if (est <= 1.0) return { label: `Solo (${est.toFixed(1)})`, className: "text-emerald-300" };
   if (est <= 2.0) return { label: `Duo (${est.toFixed(1)})`, className: "text-teal-300" };
   if (est <= 3.0) return { label: `Trio (${est.toFixed(1)})`, className: "text-yellow-300" };
@@ -277,9 +287,12 @@ export function LiveRaidCounters() {
       {/* Active Live Raid Bosses Strip */}
       <section className="card px-3.5 py-3 space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="text-xs font-bold text-gray-300 uppercase tracking-wider">
-            Active Live Raid Bosses (LeekDuck)
-          </h2>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="text-xs font-bold text-gray-300 uppercase tracking-wider">
+              Active Live Raid Bosses (LeekDuck)
+            </h2>
+            <DataFreshnessBadge feedKey="raids" label="Raids" maxAgeHours={36} />
+          </div>
           <div className="relative w-full sm:w-64">
             <input
               type="search"
@@ -579,6 +592,15 @@ export function LiveRaidCounters() {
             <span>Show Unreleased</span>
           </label>
         </div>
+
+        {partySize >= 2 && (
+          <div className="rounded-lg bg-cyan-950/30 border border-cyan-500/30 px-3 py-2 text-[11px] text-cyan-100/90 leading-relaxed">
+            <strong className="text-cyan-300">Party Power Active ({partySize} trainers):</strong>{" "}
+            Charged moves gain up to <strong>2.0× damage (+100%)</strong> once the party fills the Party Power meter faster than one charged cycle.
+            Adding a 4th trainer cannot boost a charged move past <strong>2.0×</strong> (so 1-bar nukes like <em>Future Sight+</em> cap identically at 3p and 4p).
+            The <strong>Est.</strong> column shows trainer-equivalents with Party Power active (never Solo).
+          </div>
+        )}
       </section>
 
       {/* Counters Table */}
@@ -610,7 +632,7 @@ export function LiveRaidCounters() {
               {counters.slice(0, 50).map((row, idx) => {
                 const fEff = getEffBadge(row.fastEff);
                 const cEff = getEffBadge(row.chargedEff);
-                const est = formatEstimator(row.estimator);
+                const est = formatEstimator(row.estimator, partySize);
                 const sprite =
                   row.pokemon.customSpriteUrl || `${POKEAPI_ART}/${row.pokemon.pokedexNumber}.png`;
                 const fastElite = (row.pokemon.eliteFastMoveIds || []).includes(row.bestFast.id);
@@ -688,6 +710,14 @@ export function LiveRaidCounters() {
                         {cEff && (
                           <span className={cn("px-1 py-0.5 rounded border text-[9px] font-mono", cEff.className)}>
                             {cEff.text}
+                          </span>
+                        )}
+                        {partySize >= 2 && row.ppBoost > 0 && (
+                          <span
+                            title={`Party Power boosts this charged move by +${Math.round(row.ppBoost * 100)}% (max +100% / 2.0×)`}
+                            className="px-1 py-0.5 rounded border text-[9px] font-mono bg-cyan-500/20 text-cyan-200 border-cyan-400/40"
+                          >
+                            {row.ppBoost >= 0.999 ? "PP 2×" : `PP +${Math.round(row.ppBoost * 100)}%`}
                           </span>
                         )}
                       </div>

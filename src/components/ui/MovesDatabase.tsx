@@ -8,7 +8,7 @@ import { ALL_TYPES } from "@/lib/types/game";
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { cn } from "@/lib/utils";
 
-type CategoryFilter = "all" | "fast" | "charged" | "plus" | "max";
+type CategoryFilter = "standard" | "fast" | "charged" | "plus" | "max" | "all";
 type SortKey = "dps" | "power" | "dpe" | "energy" | "duration" | "learners" | "name";
 
 interface LearnerInfo {
@@ -32,7 +32,7 @@ function getMoveMetrics(m: Move) {
 
 export function MovesDatabase() {
   const { pokemon, moves, loading } = useGameData();
-  const [category, setCategory] = useState<CategoryFilter>("all");
+  const [category, setCategory] = useState<CategoryFilter>("standard");
   const [typeFilter, setTypeFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("dps");
@@ -88,25 +88,31 @@ export function MovesDatabase() {
   }, [moves, learnersByMove]);
 
   const counts = useMemo(() => {
+    let standard = 0;
     let fast = 0;
     let charged = 0;
     let plus = 0;
     let max = 0;
     for (const item of enriched) {
-      if (item.metrics.isMax) max++;
-      else if (item.metrics.isPlus) plus++;
-      if (item.move.moveType === "fast") fast++;
-      else charged++;
+      if (item.metrics.isMax) {
+        max++;
+      } else {
+        standard++;
+        if (item.metrics.isPlus) plus++;
+        if (item.move.moveType === "fast") fast++;
+        else charged++;
+      }
     }
-    return { total: enriched.length, fast, charged, plus, max };
+    return { total: enriched.length, standard, fast, charged, plus, max };
   }, [enriched]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = enriched.filter(({ move, metrics, learners, isInternal }) => {
       if (hideUnavailable && isInternal) return false;
-      if (category === "fast" && move.moveType !== "fast") return false;
-      if (category === "charged" && move.moveType !== "charged") return false;
+      if (category === "standard" && metrics.isMax) return false;
+      if (category === "fast" && (move.moveType !== "fast" || metrics.isMax)) return false;
+      if (category === "charged" && (move.moveType !== "charged" || metrics.isMax)) return false;
       if (category === "plus" && !metrics.isPlus) return false;
       if (category === "max" && !metrics.isMax) return false;
       if (typeFilter !== "all" && move.type !== typeFilter) return false;
@@ -176,11 +182,12 @@ export function MovesDatabase() {
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap gap-1.5">
             {[
-              { id: "all", label: `All (${counts.total})` },
+              { id: "standard", label: `Standard Raid (${counts.standard})` },
               { id: "fast", label: `Fast (${counts.fast})` },
               { id: "charged", label: `Charged (${counts.charged})` },
               { id: "plus", label: `Plus + (${counts.plus})` },
               { id: "max", label: `Max / G-Max (${counts.max})` },
+              { id: "all", label: `All (${counts.total})` },
             ].map((t) => (
               <button
                 key={t.id}
@@ -212,6 +219,11 @@ export function MovesDatabase() {
             </span>
           </div>
         </div>
+        {category === "all" && (
+          <p className="text-[11px] text-amber-200/90 bg-amber-500/10 border border-amber-400/25 rounded-md px-2.5 py-1.5">
+            Note: Max / G-Max moves (250–450 power) scale differently than standard raid moves — switch to <strong>Standard Raid</strong> or <strong>Max / G-Max</strong> for apples-to-apples DPS sorting.
+          </p>
+        )}
       </section>
 
       {/* Moves Table */}

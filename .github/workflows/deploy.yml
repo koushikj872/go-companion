@@ -41,6 +41,9 @@ jobs:
       - name: Run scraper & data smoke tests
         run: npm run test:scrapers
 
+      - name: Run math & data regression tests
+        run: npm run test:regression
+
       - name: Build (GitHub Pages staging)
         env:
           # Production is hosted on Cloudflare Pages (https://go-companion.pages.dev).

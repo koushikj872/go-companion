@@ -26,7 +26,7 @@ export default function DynamaxAttackersPage() {
             <Link href="/db/best/raid-attackers" className="btn-secondary text-xs">
               Raid Attackers
             </Link>
-            <Link href="/pokedex?max=1" className="btn-secondary text-xs">
+            <Link href="/pokedex/?max=only" className="btn-secondary text-xs">
               Browse Max Pokédex
             </Link>
           </div>
