@@ -1,55 +1,5 @@
 [
   {
-    "eventID": "pokemonspotlighthour2026-12-31",
-    "name": "Plusle and Minun Spotlight Hour",
-    "eventType": "pokemon-spotlight-hour",
-    "heading": "Pokémon Spotlight Hour",
-    "link": "https://leekduck.com/events/pokemonspotlighthour2026-12-31/",
-    "image": "https://cdn.leekduck.com/assets/img/events/pokemonspotlighthour.jpg",
-    "start": "2026-12-31T18:00:00.000",
-    "end": "2026-12-31T19:00:00.000",
-    "extraData": {
-      "spotlight": {
-        "name": "Plusle",
-        "canBeShiny": true,
-        "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_311_00.png",
-        "bonus": "2× Catch Candy",
-        "list": [
-          {
-            "name": "Plusle",
-            "canBeShiny": true,
-            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_311_00.png"
-          },
-          {
-            "name": "Minun",
-            "canBeShiny": true,
-            "image": "https://cdn.leekduck.com/assets/img/pokemon_icons/pokemon_icon_312_00.png"
-          }
-        ]
-      },
-      "generic": {
-        "hasSpawns": true,
-        "hasFieldResearchTasks": false
-      }
-    }
-  },
-  {
-    "eventID": "duolingo-timed-research-2026",
-    "name": "Pokémon GO and Duolingo Timed Research",
-    "eventType": "timed-research",
-    "heading": "Timed Research",
-    "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
-    "image": "https://cdn.leekduck.com/assets/img/events/article-images/2026/2026-11-17-duolingo-timed-research-2026/duolingo-timed-research-2026.jpg",
-    "start": "2026-11-17T10:00:00.000+0900",
-    "end": "2026-12-31T23:59:00.000",
-    "extraData": {
-      "generic": {
-        "hasSpawns": false,
-        "hasFieldResearchTasks": false
-      }
-    }
-  },
-  {
     "eventID": "january-communitydayclassic2027",
     "name": "Treecko Community Day Classic",
     "eventType": "community-day",

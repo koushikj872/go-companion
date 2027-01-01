@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T14:46:12.432Z",
-  "gameInfoGeneratedAt": "2027-01-01T14:46:05.393Z",
+  "generatedAt": "2027-01-01T23:24:09.262Z",
+  "gameInfoGeneratedAt": "2027-01-01T23:24:02.115Z",
   "sources": {
     "gameInfo": "https://pokemon.gameinfo.io/en/moves/changes",
     "leekDuck": "https://leekduck.com/events/"
@@ -140,7 +140,7 @@
       "eventUrl": "https://leekduck.com/events/froslass-super-mega-raid-day-2027/",
       "start": "2027-01-09T14:00:00.000",
       "end": "2027-01-09T17:00:00.000",
-      "fetchedAt": "2027-01-01T14:46:12.143Z"
+      "fetchedAt": "2027-01-01T23:24:09.028Z"
     },
     "january-communitydayclassic2027": {
       "featuredAttacks": [
@@ -228,7 +228,7 @@
       "eventUrl": "https://leekduck.com/events/mega-falinks-in-mega-raids-december-2026/",
       "start": "2026-12-30T06:00:00.000",
       "end": "2027-01-05T22:00:00.000",
-      "fetchedAt": "2027-01-01T14:46:12.101Z"
+      "fetchedAt": "2027-01-01T23:24:08.959Z"
     },
     "raidhour20270106": {
       "featuredAttacks": [],
@@ -241,7 +241,7 @@
       "eventUrl": "https://leekduck.com/events/raidhour20270106/",
       "start": "2027-01-06T18:00:00.000",
       "end": "2027-01-06T19:00:00.000",
-      "fetchedAt": "2027-01-01T14:46:12.099Z"
+      "fetchedAt": "2027-01-01T23:24:08.958Z"
     },
     "raidhour20270113": {
       "featuredAttacks": [],
@@ -254,7 +254,7 @@
       "eventUrl": "https://leekduck.com/events/raidhour20270113/",
       "start": "2027-01-13T18:00:00.000",
       "end": "2027-01-13T19:00:00.000",
-      "fetchedAt": "2027-01-01T14:46:12.255Z"
+      "fetchedAt": "2027-01-01T23:24:09.142Z"
     },
     "mega-latios-in-mega-raids-january-2027": {
       "featuredAttacks": [],
@@ -267,7 +267,7 @@
       "eventUrl": "https://leekduck.com/events/mega-latios-in-mega-raids-january-2027/",
       "start": "2027-01-06T06:00:00.000",
       "end": "2027-01-12T22:00:00.000",
-      "fetchedAt": "2027-01-01T14:46:12.204Z"
+      "fetchedAt": "2027-01-01T23:24:09.029Z"
     },
     "mega-latias-in-mega-raids-january-2027": {
       "featuredAttacks": [],
@@ -280,7 +280,7 @@
       "eventUrl": "https://leekduck.com/events/mega-latias-in-mega-raids-january-2027/",
       "start": "2027-01-13T06:00:00.000",
       "end": "2027-01-19T22:00:00.000",
-      "fetchedAt": "2027-01-01T14:46:12.324Z"
+      "fetchedAt": "2027-01-01T23:24:09.143Z"
     }
   },
   "entries": [
