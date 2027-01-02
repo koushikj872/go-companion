@@ -46,6 +46,28 @@ export function TypeBadge({ type, size = "md", variant = "solid", showIcon = fal
   );
 }
 
+export function VariableTypeBadge({
+  size = "xs",
+  label = "Variable",
+  title = "Hidden Power can roll any of 16 types on catch/evolution (never Normal or Fairy)",
+}: {
+  size?: "xs" | "sm" | "md" | "lg";
+  label?: string;
+  title?: string;
+}) {
+  return (
+    <span
+      title={title}
+      className={cn(
+        "inline-flex items-center gap-1 rounded-full font-semibold border border-cyan-400/40 bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-indigo-500/20 text-cyan-100 whitespace-nowrap",
+        sizeClasses[size]
+      )}
+    >
+      {label}
+    </span>
+  );
+}
+
 function getTypeIcon(type: PokemonType): string {
   const icons: Record<PokemonType, string> = {
     normal: "⬜",

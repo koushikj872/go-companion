@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useGameData } from "@/lib/data/use-game-data";
 import { Move, Pokemon } from "@/lib/data/types";
 import { ALL_TYPES } from "@/lib/types/game";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
+import { HIDDEN_POWER_ID, isValidHiddenPowerType } from "@/lib/data/raid-tiering";
 import { cn } from "@/lib/utils";
 
 type CategoryFilter = "standard" | "fast" | "charged" | "plus" | "max" | "all";
@@ -115,7 +116,13 @@ export function MovesDatabase() {
       if (category === "charged" && (move.moveType !== "charged" || metrics.isMax)) return false;
       if (category === "plus" && !metrics.isPlus) return false;
       if (category === "max" && !metrics.isMax) return false;
-      if (typeFilter !== "all" && move.type !== typeFilter) return false;
+      if (typeFilter !== "all") {
+        if (move.id === HIDDEN_POWER_ID) {
+          if (!isValidHiddenPowerType(typeFilter)) return false;
+        } else if (move.type !== typeFilter) {
+          return false;
+        }
+      }
       if (q) {
         const hitMove = move.name.toLowerCase().includes(q) || move.id.toLowerCase().includes(q);
         const hitLearner = learners.some((l) => l.name.toLowerCase().includes(q));
@@ -277,6 +284,11 @@ export function MovesDatabase() {
                               </span>
                             )}
                           </div>
+                          {move.id === HIDDEN_POWER_ID && (
+                            <div className="text-[10px] text-cyan-300/85 font-normal">
+                              16 types (excl. Normal &amp; Fairy); no Normal STAB
+                            </div>
+                          )}
                           {move.specialCondition?.badge && (
                             <div className="text-[10px] text-amber-300/80 font-normal">
                               {move.specialCondition.badge}
@@ -284,7 +296,11 @@ export function MovesDatabase() {
                           )}
                         </td>
                         <td className="py-2 pr-3">
-                          <TypeBadge type={move.type} size="xs" variant="solid" />
+                          {move.id === HIDDEN_POWER_ID ? (
+                            <VariableTypeBadge size="xs" label="Variable (16)" />
+                          ) : (
+                            <TypeBadge type={move.type} size="xs" variant="solid" />
+                          )}
                         </td>
                         <td className="py-2 pr-3 capitalize text-gray-300">{move.moveType}</td>
                         <td className="py-2 pr-3 text-right font-mono text-white">
@@ -318,7 +334,12 @@ export function MovesDatabase() {
                       </tr>
                       {isExpanded && (
                         <tr key={`${move.id}-learners`} className="bg-slate-950/70 border-b border-white/10">
-                          <td colSpan={9} className="p-3">
+                          <td colSpan={9} className="p-3 space-y-2">
+                            {move.id === HIDDEN_POWER_ID && (
+                              <p className="text-[11px] text-cyan-200/90 bg-cyan-500/10 border border-cyan-400/25 rounded-md px-2.5 py-1.5">
+                                Hidden Power permanently rolls one of 16 types on catch/evolution (never <strong>Normal</strong> or <strong>Fairy</strong>; cannot be changed with a Fast TM). Pokémon only gain STAB when their rolled Hidden Power matches one of those 16 types.
+                              </p>
+                            )}
                             {learners.length === 0 ? (
                               <span className="text-xs text-gray-400">
                                 No current Pokémon listed with this move in the GameMaster snapshot.

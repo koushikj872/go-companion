@@ -3,10 +3,14 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useGameData } from "@/lib/data/use-game-data";
-import { computeRaidAttackers, getTypeEffectiveness } from "@/lib/data/raid-tiering";
+import {
+  computeRaidAttackers,
+  getTypeEffectiveness,
+  isUntypedHiddenPower,
+} from "@/lib/data/raid-tiering";
 import { Pokemon } from "@/lib/data/types";
 import { ALL_TYPES, PokemonType } from "@/lib/types/game";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { cn } from "@/lib/utils";
 
 const POKEAPI_ART =
@@ -257,7 +261,11 @@ export function PokemonComparer() {
                       {rs ? (
                         <div className="space-y-1">
                           <div className="flex items-center gap-1">
-                            <TypeBadge type={rs.bestFast.type} size="xs" variant="solid" />
+                            {isUntypedHiddenPower(rs.bestFast) ? (
+                              <VariableTypeBadge size="xs" label="Variable" />
+                            ) : (
+                              <TypeBadge type={rs.bestFast.type} size="xs" variant="solid" />
+                            )}
                             <span className="text-gray-200">{rs.bestFast.name}</span>
                           </div>
                           <div className="flex items-center gap-1">

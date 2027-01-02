@@ -417,4 +417,29 @@ test("Type Affinity boss pool excludes unreleased Pokémon and future Megas keep
   }
 });
 
+// 12) Hidden Power variable 16-type rules (never Normal or Fairy)
+test("Hidden Power is modeled as 16 variable types (excl. Normal & Fairy) across engine and UI", () => {
+  const hpArrMatch = raidSrc.match(/export const HIDDEN_POWER_TYPES[^=]*=\s*(\[[\s\S]*?\]);/);
+  assert.ok(hpArrMatch, "Missing HIDDEN_POWER_TYPES in raid-tiering.ts");
+  const hpTypes = Function(`"use strict"; return (${hpArrMatch[1]});`)();
+  assert.equal(hpTypes.length, 16, `Expected 16 Hidden Power types, got ${hpTypes.length}`);
+  assert.equal(new Set(hpTypes).size, 16, "HIDDEN_POWER_TYPES must contain unique types");
+  assert.equal(hpTypes.includes("normal"), false, "Hidden Power can never be Normal");
+  assert.equal(hpTypes.includes("fairy"), false, "Hidden Power can never be Fairy");
+  assert.ok(
+    raidSrc.includes("expandHiddenPowerFastMoves"),
+    "raid-tiering.ts must expand HIDDEN_POWER_FAST into its 16 valid types"
+  );
+  const movesDbSrc = readFileSync(join(ROOT, "src/components/ui/MovesDatabase.tsx"), "utf8");
+  assert.ok(
+    movesDbSrc.includes("isValidHiddenPowerType") && movesDbSrc.includes("Variable (16)"),
+    "MovesDatabase.tsx must filter and label Hidden Power as Variable (16)"
+  );
+  const analyzerSrc = readFileSync(join(ROOT, "src/components/ui/MovesetAnalyzer.tsx"), "utf8");
+  assert.ok(
+    analyzerSrc.includes("HIDDEN_POWER_TYPES") && analyzerSrc.includes("Hidden Power Type Simulator"),
+    "MovesetAnalyzer.tsx must expose the 16-type Hidden Power simulator"
+  );
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

@@ -2,8 +2,15 @@
 
 import { useState, useMemo } from "react";
 import { Pokemon, Move } from "@/lib/data/types";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { PokemonType, WeatherCondition } from "@/lib/types/game";
+import {
+  HIDDEN_POWER_ID,
+  HIDDEN_POWER_TYPES,
+  createHiddenPowerVariant,
+  isUntypedHiddenPower,
+  isValidHiddenPowerType,
+} from "@/lib/data/raid-tiering";
 import { cn } from "@/lib/utils";
 
 interface MovesetAnalyzerProps {
@@ -88,6 +95,7 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
 
   // Simulation settings state
   const [selectedTypeTab, setSelectedTypeTab] = useState<string>("all");
+  const [hiddenPowerType, setHiddenPowerType] = useState<PokemonType | "auto">("auto");
   const [allowMixedMoves, setAllowMixedMoves] = useState<boolean>(true);
   const [weather, setWeather] = useState<WeatherCondition | "none">("none");
   const [partyPower, setPartyPower] = useState<boolean>(false);
@@ -119,6 +127,11 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
       return m ?? makeFallbackMove(id);
     });
   }, [pokemon, movesMap]);
+
+  const learnsHiddenPower = useMemo(
+    () => fastMoves.some((m) => m.id === HIDDEN_POWER_ID),
+    [fastMoves]
+  );
 
   // 2. Gather all Charged Moves
   const chargedMoves = useMemo(() => {
@@ -191,10 +204,8 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
   }, [pokemon.baseAttack, pokemon.baseDefense, pokemon.baseStamina, bestBuddy, shadowBoost]);
 
   // Compute all move combinations using 0.5s PvE turns, 1-bar penalty, and 15,000 HP TTW/Faints eDPS
-  const allCombos = useMemo(() => {
+  const buildCombos = useMemo(() => {
     const types = pokemon.types || [];
-    const list: MovesetCombo[] = [];
-
     const boostedTypes = weather !== "none" ? WEATHER_BOOSTS[weather] || [] : [];
     const targetDef = 180;
     const y = 1970 / def;
@@ -208,79 +219,135 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
       return (Math.abs(mod) >= 0.199 ? pwr * (1 + mod) : pwr) * mult;
     };
 
-    for (const f of fastMoves) {
-      if (f.id === "TRANSFORM_FAST") continue;
+    const evalPair = (f: Move, c: Move): MovesetCombo => {
+      const untypedHp = isUntypedHiddenPower(f);
       const tFast = procDur(f.durationMs);
       const fPwr = procPwr(f.power, f.durationMs, 1.0);
-      const stabFast = types.includes(f.type) && f.id !== "HIDDEN_POWER_FAST" ? 1.2 : 1.0;
-      const isWeatherFast = boostedTypes.includes(f.type);
+      const stabFast = !untypedHp && types.includes(f.type) ? 1.2 : 1.0;
+      const isWeatherFast = !untypedHp && boostedTypes.includes(f.type);
       const weatherMultFast = isWeatherFast ? 1.2 : 1.0;
+      const seMultFast = untypedHp ? 1.0 : 1.6;
 
-      const fDmg = 0.5 * fPwr * (atk / targetDef) * stabFast * weatherMultFast * 1.6 + 0.5;
+      const fDmg = 0.5 * fPwr * (atk / targetDef) * stabFast * weatherMultFast * seMultFast + 0.5;
       const fe = Math.max(f.energyDelta, 1);
       const fDPS = fDmg / tFast;
       const fEPS = fe / tFast;
 
-      for (const c of chargedMoves) {
-        if (c.power <= 0 || c.id === "FRUSTRATION") continue;
-        const tCharged = procDur(c.durationMs);
-        const isPlus = pokemon.isMega && (c.id.endsWith("_PLUS") || c.id.endsWith("_PLUS_PLUS"));
-        const cPwr = procPwr(c.power, c.durationMs, isPlus ? megaMultiplier : 1.0);
-        const stabCharged = types.includes(c.type) ? 1.2 : 1.0;
-        const isWeatherCharged = boostedTypes.includes(c.type);
-        const weatherMultCharged = isWeatherCharged ? 1.2 : 1.0;
-        const partyMult = partyPower ? 1.5 : 1.0;
+      const tCharged = procDur(c.durationMs);
+      const isPlus = pokemon.isMega && (c.id.endsWith("_PLUS") || c.id.endsWith("_PLUS_PLUS"));
+      const cPwr = procPwr(c.power, c.durationMs, isPlus ? megaMultiplier : 1.0);
+      const stabCharged = types.includes(c.type) ? 1.2 : 1.0;
+      const isWeatherCharged = boostedTypes.includes(c.type);
+      const weatherMultCharged = isWeatherCharged ? 1.2 : 1.0;
+      const partyMult = partyPower ? 1.5 : 1.0;
 
-        const cDmg = 0.5 * cPwr * (atk / targetDef) * stabCharged * weatherMultCharged * partyMult * 1.6 + 0.5;
-        const ce = Math.max(Math.abs(c.energyDelta), 33);
-        const cDPS = cDmg / tCharged;
-        let cEPS = ce / tCharged;
-        if (Math.round(c.energyDelta) === -100) {
-          cEPS = (ce + 0.5 * fe) / tCharged;
-        }
-
-        const dps0 = (fDPS * cEPS + cDPS * fEPS) / (cEPS + fEPS);
-        const ex = 0.5 * ce + 0.5 * fe + 0.5 * inCm;
-        const compDps = Math.max(fDPS, dps0 + ((cDPS - fDPS) / (cEPS + fEPS)) * (0.5 - ex / hp) * y);
-        const dps = Math.round(compDps * 100) / 100;
-
-        const tdoVal = compDps * tof;
-        const tdo = Math.round(tdoVal * 10) / 10;
-        const lives = 15000 / Math.max(1, tdoVal);
-        const deaths = Math.max(0, lives - 0.5);
-        const relobbies = Math.max(0, deaths / 6 - 0.5);
-        const ttw = lives * tof + Math.max(0, deaths - relobbies) * 1.0 + 10 * relobbies;
-        const edps = Math.round((15000 / Math.max(1, ttw)) * 100) / 100;
-
-        const isPureStab = types.includes(f.type) && types.includes(c.type);
-        const isSameType = f.type === c.type;
-        const isElite = f.isElite || c.isElite || (pokemon.eliteFastMoveIds || []).includes(f.id) || (pokemon.eliteChargedMoveIds || []).includes(c.id);
-        const isSpecial = f.isSpecial || c.isSpecial || (pokemon.specialMoveIds || []).includes(c.id) || (pokemon.specialMoveIds || []).includes(f.id);
-
-        const score = edps;
-        const nFast = Math.ceil(ce / fe);
-
-        list.push({
-          fast: f,
-          charged: c,
-          dps,
-          edps,
-          tdo,
-          nFast,
-          isPureStab,
-          isSameType,
-          isElite,
-          isSpecial,
-          isPlus,
-          isWeatherFast,
-          isWeatherCharged,
-          score,
-        });
+      const cDmg = 0.5 * cPwr * (atk / targetDef) * stabCharged * weatherMultCharged * partyMult * 1.6 + 0.5;
+      const ce = Math.max(Math.abs(c.energyDelta), 33);
+      const cDPS = cDmg / tCharged;
+      let cEPS = ce / tCharged;
+      if (Math.round(c.energyDelta) === -100) {
+        cEPS = (ce + 0.5 * fe) / tCharged;
       }
-    }
 
-    list.sort((a, b) => b.edps - a.edps);
-    return list;
+      const dps0 = (fDPS * cEPS + cDPS * fEPS) / (cEPS + fEPS);
+      const ex = 0.5 * ce + 0.5 * fe + 0.5 * inCm;
+      const compDps = Math.max(fDPS, dps0 + ((cDPS - fDPS) / (cEPS + fEPS)) * (0.5 - ex / hp) * y);
+      const dps = Math.round(compDps * 100) / 100;
+
+      const tdoVal = compDps * tof;
+      const tdo = Math.round(tdoVal * 10) / 10;
+      const lives = 15000 / Math.max(1, tdoVal);
+      const deaths = Math.max(0, lives - 0.5);
+      const relobbies = Math.max(0, deaths / 6 - 0.5);
+      const ttw = lives * tof + Math.max(0, deaths - relobbies) * 1.0 + 10 * relobbies;
+      const edps = Math.round((15000 / Math.max(1, ttw)) * 100) / 100;
+
+      const isPureStab = !untypedHp && types.includes(f.type) && types.includes(c.type);
+      const isSameType = !untypedHp && f.type === c.type;
+      const isElite = f.isElite || c.isElite || (pokemon.eliteFastMoveIds || []).includes(f.id) || (pokemon.eliteChargedMoveIds || []).includes(c.id);
+      const isSpecial = f.isSpecial || c.isSpecial || (pokemon.specialMoveIds || []).includes(c.id) || (pokemon.specialMoveIds || []).includes(f.id);
+
+      const score = edps;
+      const nFast = Math.ceil(ce / fe);
+
+      return {
+        fast: f,
+        charged: c,
+        dps,
+        edps,
+        tdo,
+        nFast,
+        isPureStab,
+        isSameType,
+        isElite,
+        isSpecial,
+        isPlus,
+        isWeatherFast,
+        isWeatherCharged,
+        score,
+      };
+    };
+
+    return (tabOverride: string): MovesetCombo[] => {
+      const list: MovesetCombo[] = [];
+
+      for (const f of fastMoves) {
+        if (f.id === "TRANSFORM_FAST") continue;
+
+        for (const c of chargedMoves) {
+          if (c.power <= 0 || c.id === "FRUSTRATION") continue;
+
+          if (f.id !== HIDDEN_POWER_ID) {
+            list.push(evalPair(f, c));
+            continue;
+          }
+
+          if (hiddenPowerType !== "auto") {
+            list.push(evalPair(createHiddenPowerVariant(f, hiddenPowerType), c));
+            continue;
+          }
+
+          if (tabOverride !== "all") {
+            if (isValidHiddenPowerType(tabOverride)) {
+              list.push(evalPair(createHiddenPowerVariant(f, tabOverride), c));
+            } else {
+              list.push(evalPair({ ...f, name: "Hidden Power (Any)" }, c));
+            }
+            continue;
+          }
+
+          // Auto mode on "All Movesets": evaluate all 16 valid types and pick the best
+          // (preferring matching charged move type on ties). Collapse neutral ties to "Any".
+          let bestCombo: MovesetCombo | null = null;
+          for (const hpType of HIDDEN_POWER_TYPES) {
+            const cand = evalPair(createHiddenPowerVariant(f, hpType), c);
+            if (
+              !bestCombo ||
+              cand.edps > bestCombo.edps + 1e-9 ||
+              (Math.abs(cand.edps - bestCombo.edps) <= 1e-9 &&
+                cand.isSameType &&
+                !bestCombo.isSameType)
+            ) {
+              bestCombo = cand;
+            }
+          }
+          if (bestCombo) {
+            const isNeutralUntied =
+              !types.includes(bestCombo.fast.type) &&
+              !boostedTypes.includes(bestCombo.fast.type) &&
+              bestCombo.fast.type !== c.type;
+            if (isNeutralUntied) {
+              list.push(evalPair({ ...f, name: "Hidden Power (Any)" }, c));
+            } else {
+              list.push(bestCombo);
+            }
+          }
+        }
+      }
+
+      list.sort((a, b) => b.edps - a.edps);
+      return list;
+    };
   }, [
     fastMoves,
     chargedMoves,
@@ -292,14 +359,24 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
     weather,
     partyPower,
     megaMultiplier,
+    hiddenPowerType,
     atk,
     def,
     hp,
   ]);
 
+  const allCombos = useMemo(() => buildCombos("all"), [buildCombos]);
+  const tabCombos = useMemo(
+    () =>
+      !learnsHiddenPower || hiddenPowerType !== "auto" || selectedTypeTab === "all"
+        ? allCombos
+        : buildCombos(selectedTypeTab),
+    [allCombos, buildCombos, learnsHiddenPower, hiddenPowerType, selectedTypeTab]
+  );
+
   // Filter combos by Attack Type tab and "Allow Mixed" setting
   const filteredCombos = useMemo(() => {
-    return allCombos.filter((combo) => {
+    return tabCombos.filter((combo) => {
       // 1. Attack Type Tab filter
       if (selectedTypeTab !== "all" && combo.charged.type !== selectedTypeTab) {
         return false;
@@ -317,7 +394,7 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
       }
       return true;
     });
-  }, [allCombos, selectedTypeTab, allowMixedMoves, filterQuery]);
+  }, [tabCombos, selectedTypeTab, allowMixedMoves, filterQuery]);
 
   // Sort filtered combos
   const sortedCombos = useMemo(() => {
@@ -413,6 +490,37 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
           })}
         </div>
       </div>
+
+      {/* Hidden Power 16-Type Selector (only shown for Hidden Power learners) */}
+      {learnsHiddenPower && (
+        <div className="p-3 rounded-xl bg-cyan-950/30 border border-cyan-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2 font-bold text-cyan-200">
+              <VariableTypeBadge size="xs" label="Variable (16 Types)" />
+              <span>Hidden Power Type Simulator</span>
+            </div>
+            <p className="text-[11px] text-gray-300">
+              Hidden Power rolls 1 of 16 types on catch/evolution — <strong>never Normal or Fairy</strong>, and cannot be rerolled with a Fast TM.
+            </p>
+          </div>
+          <select
+            aria-label="Hidden Power type"
+            value={hiddenPowerType}
+            onChange={(e) => {
+              setHiddenPowerType(e.target.value as PokemonType | "auto");
+              setPage(1);
+            }}
+            className="bg-slate-950 border border-cyan-400/40 rounded-lg px-3 py-1.5 text-xs text-white cursor-pointer shrink-0"
+          >
+            <option value="auto">Auto (Best / Matching Type)</option>
+            {HIDDEN_POWER_TYPES.map((t) => (
+              <option key={t} value={t}>
+                Hidden Power ({t.charAt(0).toUpperCase() + t.slice(1)})
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {/* G-Max Move Info (Gigantamax only) */}
       {pokemon.isGigantamax && maxBattleData?.gmaxMoveId && gmaxPower && (
@@ -714,7 +822,7 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
 
                 return (
                   <tr
-                    key={`${combo.fast.id}-${combo.charged.id}-${idx}`}
+                    key={`${combo.fast.id}-${combo.fast.type}-${combo.charged.id}-${idx}`}
                     className="hover:bg-white/5 transition-colors group"
                   >
                     {/* Rank */}
@@ -725,7 +833,11 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
                     {/* Fast Move */}
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
-                        <TypeBadge type={combo.fast.type} size="xs" variant="solid" />
+                        {isUntypedHiddenPower(combo.fast) ? (
+                          <VariableTypeBadge size="xs" label="Variable" />
+                        ) : (
+                          <TypeBadge type={combo.fast.type} size="xs" variant="solid" />
+                        )}
                         <span className="font-semibold text-white group-hover:text-yellow-400 transition-colors">
                           {combo.fast.name}
                         </span>

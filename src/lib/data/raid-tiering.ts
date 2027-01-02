@@ -46,6 +46,83 @@ export const POGO_TYPE_CHART: Record<PokemonType, Partial<Record<PokemonType, nu
   fairy: { fire: 0.625, fighting: 1.6, poison: 0.625, dragon: 1.6, dark: 1.6, steel: 0.625 },
 };
 
+export const HIDDEN_POWER_ID = "HIDDEN_POWER_FAST";
+
+// In Pokémon GO, Hidden Power rolls one of 16 types — NEVER Normal and NEVER Fairy.
+export const HIDDEN_POWER_TYPES: PokemonType[] = [
+  "bug",
+  "dark",
+  "dragon",
+  "electric",
+  "fighting",
+  "fire",
+  "flying",
+  "ghost",
+  "grass",
+  "ground",
+  "ice",
+  "poison",
+  "psychic",
+  "rock",
+  "steel",
+  "water",
+];
+
+const HIDDEN_POWER_TYPE_SET = new Set<PokemonType>(HIDDEN_POWER_TYPES);
+
+export function isHiddenPowerMove(move: Pick<Move, "id">): boolean {
+  return move.id === HIDDEN_POWER_ID;
+}
+
+export function isValidHiddenPowerType(type: string): type is PokemonType {
+  return HIDDEN_POWER_TYPE_SET.has(type as PokemonType);
+}
+
+export function isUntypedHiddenPower(move: Pick<Move, "id" | "name">): boolean {
+  return (
+    move.id === HIDDEN_POWER_ID &&
+    (move.name === "Hidden Power" ||
+      move.name === "Hidden Power (Any)" ||
+      move.name === "Hidden Power (Variable)")
+  );
+}
+
+export function createHiddenPowerVariant(baseMove: Move, hpType: PokemonType): Move {
+  const label = hpType.charAt(0).toUpperCase() + hpType.slice(1);
+  return {
+    ...baseMove,
+    type: hpType,
+    name: `Hidden Power (${label})`,
+  };
+}
+
+export function expandHiddenPowerFastMoves(
+  fastMoves: Move[],
+  targetType: PokemonType | "all" = "all"
+): Move[] {
+  const expanded: Move[] = [];
+  for (const m of fastMoves) {
+    if (!isHiddenPowerMove(m)) {
+      expanded.push(m);
+      continue;
+    }
+    if (targetType !== "all") {
+      if (isValidHiddenPowerType(targetType)) {
+        expanded.push(createHiddenPowerVariant(m, targetType));
+      } else {
+        // Hidden Power can never roll Normal or Fairy — keep untyped placeholder
+        // (no STAB, no SE, no Weather boost, excluded from pure same-type filter).
+        expanded.push({ ...m, name: "Hidden Power (Any)" });
+      }
+    } else {
+      for (const hpType of HIDDEN_POWER_TYPES) {
+        expanded.push(createHiddenPowerVariant(m, hpType));
+      }
+    }
+  }
+  return expanded;
+}
+
 export function getTypeEffectiveness(moveType: PokemonType, defenderTypes: PokemonType[]): number {
   let mult = 1.0;
   for (const defType of defenderTypes) {
@@ -311,7 +388,7 @@ export function computeRaidAttackers(
     if (!includeMegas && isMegaOrPrimalPokemon(p)) continue;
     if (!includeUnavailable && isUnavailableRaidForm(p)) continue;
 
-    const fastMoves = Array.from(
+    const rawFastMoves = Array.from(
       new Set([
         ...(p.fastMoveIds || []),
         ...(p.eliteFastMoveIds || []),
@@ -320,6 +397,10 @@ export function computeRaidAttackers(
     )
       .map((id) => movesMap.get(id))
       .filter((m): m is Move => !!m && !m.isMaxMove && m.id !== "TRANSFORM_FAST");
+    const fastMoves = expandHiddenPowerFastMoves(
+      rawFastMoves,
+      selectedType === "all" ? "all" : (selectedType as PokemonType)
+    );
 
     const chargedMoves = Array.from(
       new Set([
@@ -384,19 +465,21 @@ export function computeRaidAttackers(
     const tof = hp / y;
 
     let bestMetric = -Infinity;
+    let bestSameType = false;
     let bestCombo: Omit<RaidAttackerResult, "tier" | "pctOfBest" | "globalRank"> | null = null;
 
     for (const f of fastMoves) {
+      const untypedHp = isUntypedHiddenPower(f);
       const tFast = processMoveDuration(f.durationMs);
       const fPower = processMovePower(f.power, f.durationMs, 1.0);
-      const stabFast = p.types.includes(f.type) && f.id !== "HIDDEN_POWER_FAST" ? 1.2 : 1.0;
-      const weatherFast = boostedTypes.includes(f.type) ? 1.2 : 1.0;
+      const stabFast = !untypedHp && p.types.includes(f.type) ? 1.2 : 1.0;
+      const weatherFast = !untypedHp && boostedTypes.includes(f.type) ? 1.2 : 1.0;
       const fe = Math.max(f.energyDelta, 1);
       const fmEps = fe / tFast;
 
       for (const c of chargedMoves) {
         if (selectedType !== "all" && c.type !== selectedType) continue;
-        if (!allowMixedMoves && f.type !== c.type) continue;
+        if (!allowMixedMoves && (untypedHp || f.type !== c.type)) continue;
 
         const targetType = selectedType === "all" ? null : (selectedType as PokemonType);
         const seCharged =
@@ -406,7 +489,7 @@ export function computeRaidAttackers(
             ? 1.6
             : 1.0;
         const seFast =
-          targetType === null || targetType === "normal"
+          targetType === null || targetType === "normal" || untypedHp
             ? 1.0
             : f.type === targetType
             ? 1.6
@@ -465,11 +548,23 @@ export function computeRaidAttackers(
             ? er
             : edps;
 
-        if (rankMetric > bestMetric) {
+        const isSameType = !untypedHp && f.type === c.type;
+        const isTieBreakWin =
+          Math.abs(rankMetric - bestMetric) <= 1e-9 && isSameType && !bestSameType;
+        if (rankMetric > bestMetric + 1e-9 || isTieBreakWin) {
           bestMetric = rankMetric;
+          bestSameType = isSameType;
+          const isNeutralUntiedHp =
+            selectedType === "all" &&
+            isHiddenPowerMove(f) &&
+            !untypedHp &&
+            !p.types.includes(f.type) &&
+            !boostedTypes.includes(f.type) &&
+            f.type !== c.type;
+          const displayFast = isNeutralUntiedHp ? { ...f, name: "Hidden Power (Any)" } : f;
           bestCombo = {
             pokemon: p,
-            bestFast: f,
+            bestFast: displayFast,
             bestCharged: c,
             dps: Math.round(compDps * 100) / 100,
             edps: Math.round(edps * 100) / 100,
@@ -478,7 +573,10 @@ export function computeRaidAttackers(
             faints: Math.round(lives * 10) / 10,
             er: Math.round(er * 100) / 100,
             score: Math.round(edps * 100) / 100,
-            isPureStab: p.types.includes(f.type) && p.types.includes(c.type),
+            isPureStab:
+              !isUntypedHiddenPower(displayFast) &&
+              p.types.includes(displayFast.type) &&
+              p.types.includes(c.type),
             isElite:
               (p.eliteFastMoveIds || []).includes(f.id) || (p.eliteChargedMoveIds || []).includes(c.id),
             isSpecial:
@@ -753,7 +851,7 @@ export function computeBossCounters(
       continue;
     }
 
-    const fastMoves = Array.from(
+    const rawBossFastMoves = Array.from(
       new Set([
         ...(p.fastMoveIds || []),
         ...(p.eliteFastMoveIds || []),
@@ -762,6 +860,7 @@ export function computeBossCounters(
     )
       .map((id) => movesMap.get(id))
       .filter((m): m is Move => !!m && !m.isMaxMove && m.id !== "TRANSFORM_FAST");
+    const fastMoves = expandHiddenPowerFastMoves(rawBossFastMoves, "all");
 
     const chargedMoves = Array.from(
       new Set([
@@ -808,12 +907,14 @@ export function computeBossCounters(
     const tof = hp / y;
 
     let bestMetric = -Infinity;
+    let bestSameType = false;
     let bestCombo: Omit<BossCounterResult, "tier" | "pctOfBest" | "globalRank"> | null = null;
 
     for (const f of fastMoves) {
       const tFast = processMoveDuration(f.durationMs);
       const fPower = processMovePower(f.power, f.durationMs, 1.0);
-      const stabFast = p.types.includes(f.type) && f.id !== "HIDDEN_POWER_FAST" ? 1.2 : 1.0;
+      // Expanded Hidden Power variants only use the 16 valid types (never Normal/Fairy).
+      const stabFast = p.types.includes(f.type) ? 1.2 : 1.0;
       const weatherFast = boostedTypes.includes(f.type) ? 1.2 : 1.0;
       const fastEff = getTypeEffectiveness(f.type, bossTypes);
       const fe = Math.max(f.energyDelta, 1);
@@ -875,11 +976,22 @@ export function computeBossCounters(
             ? er
             : edps;
 
-        if (rankMetric > bestMetric) {
+        const isSameType = f.type === c.type;
+        const isTieBreakWin =
+          Math.abs(rankMetric - bestMetric) <= 1e-9 && isSameType && !bestSameType;
+        if (rankMetric > bestMetric + 1e-9 || isTieBreakWin) {
           bestMetric = rankMetric;
+          bestSameType = isSameType;
+          const isNeutralUntiedHp =
+            isHiddenPowerMove(f) &&
+            !p.types.includes(f.type) &&
+            !boostedTypes.includes(f.type) &&
+            f.type !== c.type &&
+            Math.abs(fastEff - 1.0) < 1e-6;
+          const displayFast = isNeutralUntiedHp ? { ...f, name: "Hidden Power (Any)" } : f;
           bestCombo = {
             pokemon: p,
-            bestFast: f,
+            bestFast: displayFast,
             bestCharged: c,
             fastEff,
             chargedEff,

@@ -172,13 +172,14 @@ export function computeGymDefenders(
     let bestFast: Move | null = null;
     let bestFastDps = 0;
     for (const f of fastMoves) {
+      // Unrolled Hidden Power can be any of 16 types (excl. Normal/Fairy); assume neutral 1.0× STAB.
       const stab = p.types.includes(f.type) && f.id !== "HIDDEN_POWER_FAST" ? 1.2 : 1.0;
       const tFast = f.durationMs / 1000 + 2.0; // Gym defender ~2s AI delay
       const fDmg = 0.5 * f.power * (effectiveAtk / 180) * stab + 0.5;
       const dps = fDmg / tFast;
       if (dps > bestFastDps) {
         bestFastDps = dps;
-        bestFast = f;
+        bestFast = f.id === "HIDDEN_POWER_FAST" ? { ...f, name: "Hidden Power (Any)" } : f;
       }
     }
 

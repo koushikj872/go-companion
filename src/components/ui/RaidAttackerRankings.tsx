@@ -3,13 +3,14 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Pokemon, Move } from "@/lib/data/types";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
 import { useGameData } from "@/lib/data/use-game-data";
 import {
   computeRaidAttackers,
   getTierBadgeStyle,
+  isUntypedHiddenPower,
 } from "@/lib/data/raid-tiering";
 
 interface RaidAttackerRankingsProps {
@@ -591,7 +592,11 @@ export function RaidAttackerRankings({
                   {/* Fast Attack */}
                   <td className="py-3 pr-3">
                     <div className="flex items-center gap-1.5 whitespace-nowrap">
-                      <TypeBadge type={row.bestFast.type} size="xs" variant="pill" />
+                      {isUntypedHiddenPower(row.bestFast) ? (
+                        <VariableTypeBadge size="xs" label="Variable" />
+                      ) : (
+                        <TypeBadge type={row.bestFast.type} size="xs" variant="pill" />
+                      )}
                       <span className="font-medium text-white text-xs">{row.bestFast.name}</span>
                       {(p.eliteFastMoveIds || []).includes(row.bestFast.id) && (
                         <span className="text-yellow-400 text-[11px]" title="Elite Fast TM">*</span>

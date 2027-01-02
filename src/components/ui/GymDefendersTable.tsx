@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useGameData } from "@/lib/data/use-game-data";
 import { computeGymDefenders, GymDefenderTier } from "@/lib/data/gym-eligibility";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { isUntypedHiddenPower } from "@/lib/data/raid-tiering";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { cn } from "@/lib/utils";
 
 const TIER_STYLES: Record<GymDefenderTier, string> = {
@@ -177,7 +178,11 @@ export function GymDefendersTable() {
                   <td className="py-2.5 pr-3 whitespace-nowrap text-xs">
                     {row.bestFast && (
                       <div className="flex items-center gap-1 mb-0.5">
-                        <TypeBadge type={row.bestFast.type} size="xs" variant="solid" />
+                        {isUntypedHiddenPower(row.bestFast) ? (
+                          <VariableTypeBadge size="xs" label="Variable" />
+                        ) : (
+                          <TypeBadge type={row.bestFast.type} size="xs" variant="solid" />
+                        )}
                         <span className="text-gray-200">{row.bestFast.name}</span>
                       </div>
                     )}

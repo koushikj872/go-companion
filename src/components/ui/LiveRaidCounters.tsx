@@ -10,11 +10,12 @@ import {
   getRaidBossParams,
   getTierBadgeStyle,
   getTypeEffectiveness,
+  isUntypedHiddenPower,
   WEATHER_BOOSTS,
 } from "@/lib/data/raid-tiering";
 import { Pokemon } from "@/lib/data/types";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 import { cn, matchesPokemonSearch, normalizeSearchText } from "@/lib/utils";
 
@@ -707,7 +708,11 @@ export function LiveRaidCounters() {
                     </td>
                     <td className="py-2 pr-3 whitespace-nowrap">
                       <div className="flex items-center gap-1">
-                        <TypeBadge type={row.bestFast.type} size="xs" variant="solid" />
+                        {isUntypedHiddenPower(row.bestFast) ? (
+                          <VariableTypeBadge size="xs" label="Variable" />
+                        ) : (
+                          <TypeBadge type={row.bestFast.type} size="xs" variant="solid" />
+                        )}
                         <span className="text-gray-200">
                           {row.bestFast.name}
                           {fastElite ? " *" : ""}

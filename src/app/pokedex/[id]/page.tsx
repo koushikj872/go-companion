@@ -13,9 +13,9 @@ import { MovesetAnalyzer } from "@/components/ui/MovesetAnalyzer";
 import { MegaLevelViewer } from "@/components/ui/MegaLevelViewer";
 import { MaxMoveViewer } from "@/components/ui/MaxMoveViewer";
 import { TypeMatchupChart } from "@/components/ui/TypeMatchupChart";
-import { TypeBadge } from "@/components/ui/TypeBadge";
+import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { getCP } from "@/lib/data/cp-multipliers";
-import { computeRaidAttackers } from "@/lib/data/raid-tiering";
+import { HIDDEN_POWER_ID, computeRaidAttackers } from "@/lib/data/raid-tiering";
 import { Move, PokemonFormSummary } from "@/lib/data/types";
 
 interface Props {
@@ -508,9 +508,18 @@ function MoveRow({ move, elite, special }: { move: Move; elite?: boolean; specia
     move.id.includes("_PURIFIED");
   return (
     <div className="flex items-center gap-3 p-2.5 rounded-lg bg-white/5 hover:bg-white/10 transition-colors border border-white/5">
-      <TypeBadge type={move.type} size="sm" variant="pill" />
+      {move.id === HIDDEN_POWER_ID ? (
+        <VariableTypeBadge size="sm" label="Variable (16)" />
+      ) : (
+        <TypeBadge type={move.type} size="sm" variant="pill" />
+      )}
       <span className="font-medium capitalize flex-1 text-sm text-white">
         {move.name}
+        {move.id === HIDDEN_POWER_ID && (
+          <span className="block text-[10px] font-normal normal-case text-cyan-300/85">
+            Any type except Normal &amp; Fairy (no Normal STAB)
+          </span>
+        )}
         {elite && (
           <span
             className="badge bg-yellow-500/20 text-yellow-400 text-[10px] ml-1.5 border border-yellow-500/30"
