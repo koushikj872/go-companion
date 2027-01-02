@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2027-01-02T05:25:33.877Z",
+  "generatedAt": "2027-01-02T13:15:30.112Z",
   "sources": {
     "events": {
-      "updatedAt": "2027-01-02T05:25:33.249Z",
-      "lastAttemptAt": "2027-01-02T05:25:33.249Z",
+      "updatedAt": "2027-01-02T13:15:29.713Z",
+      "lastAttemptAt": "2027-01-02T13:15:29.713Z",
       "status": "ok",
       "source": "LeekDuck Events",
       "warning": null
     },
-    "eggs": {
-      "updatedAt": "2027-01-02T05:25:33.367Z",
-      "lastAttemptAt": "2027-01-02T05:25:33.367Z",
-      "status": "ok",
-      "source": "LeekDuck Eggs",
-      "warning": null
-    },
     "rocket": {
-      "updatedAt": "2027-01-02T05:25:33.479Z",
-      "lastAttemptAt": "2027-01-02T05:25:33.479Z",
+      "updatedAt": "2027-01-02T13:15:29.753Z",
+      "lastAttemptAt": "2027-01-02T13:15:29.753Z",
       "status": "ok",
       "source": "LeekDuck Rocket",
       "warning": null
     },
+    "eggs": {
+      "updatedAt": "2027-01-02T13:15:29.757Z",
+      "lastAttemptAt": "2027-01-02T13:15:29.757Z",
+      "status": "ok",
+      "source": "LeekDuck Eggs",
+      "warning": null
+    },
     "raids": {
-      "updatedAt": "2027-01-02T05:25:33.598Z",
-      "lastAttemptAt": "2027-01-02T05:25:33.598Z",
+      "updatedAt": "2027-01-02T13:15:29.843Z",
+      "lastAttemptAt": "2027-01-02T13:15:29.843Z",
       "status": "ok",
       "source": "LeekDuck Raids",
       "warning": null
     },
     "move_pool": {
-      "updatedAt": "2027-01-02T05:25:33.877Z",
-      "lastAttemptAt": "2027-01-02T05:25:33.877Z",
+      "updatedAt": "2027-01-02T13:15:30.112Z",
+      "lastAttemptAt": "2027-01-02T13:15:30.112Z",
       "status": "ok",
       "source": "GameInfo + LeekDuck",
       "warning": null
