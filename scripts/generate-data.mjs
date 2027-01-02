@@ -2298,6 +2298,7 @@ async function main() {
   // from src/data/gameinfo-unreleased.json
   const UNRELEASED_DEXES = new Set();
   const SHINY_DEXES = new Set();
+  const FUTURE_RELEASE_DATES = new Map();
   const GI_UNRELEASED_PATH = join(process.cwd(), "src", "data", "gameinfo-unreleased.json");
   if (existsSync(GI_UNRELEASED_PATH)) {
     try {
@@ -2320,6 +2321,7 @@ async function main() {
       for (const [megaId, relDate] of Object.entries(giUnrel?.megaReleaseDates || {})) {
         if (typeof relDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(relDate) && relDate > todayIso) {
           UNRELEASED_FORMS.add(megaId);
+          FUTURE_RELEASE_DATES.set(megaId, relDate);
         }
       }
       console.log(
@@ -2336,7 +2338,7 @@ async function main() {
   for (const p of pokemon) {
     if (UNRELEASED_FORMS.has(p.id) || UNRELEASED_DEXES.has(p.pokedexNumber)) {
       p.releaseStatus = "unreleased";
-      p.releaseDate = undefined;
+      p.releaseDate = FUTURE_RELEASE_DATES.get(p.id) || undefined;
     } else {
       // Mark shadow/dynamax/gmax clones of unreleased base species as unreleased too
       const baseId = p.id.split("-")[0];

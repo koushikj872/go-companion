@@ -395,4 +395,26 @@ test("TrainerTools cleanup preset uses flat valid GO syntax (no parentheses)", (
   assert.ok(query.includes("!#"), "Cleanup query should exclude tagged Pokémon via !#");
 });
 
+// 11) Type Affinity stays locked to released bosses (toggling Show Unreleased never mutates DPS)
+test("Type Affinity boss pool excludes unreleased Pokémon and future Megas keep releaseDate", () => {
+  assert.ok(
+    raidSrc.includes('x.releaseStatus === "released"') && raidSrc.includes("affinityPokemonPool"),
+    "raid-tiering.ts must lock Type Affinity boss pool to released Pokémon"
+  );
+  const rankUiSrc = readFileSync(join(ROOT, "src/components/ui/RaidAttackerRankings.tsx"), "utf8");
+  assert.equal(
+    rankUiSrc.includes("Include Form-Change Only"),
+    false,
+    "RaidAttackerRankings.tsx must not render the removed Form-Change Only checkbox"
+  );
+  const megaFroslass = byId.get("froslass-mega");
+  assert.ok(megaFroslass, "Missing froslass-mega");
+  if (megaFroslass.releaseStatus === "unreleased") {
+    assert.ok(
+      typeof megaFroslass.releaseDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(megaFroslass.releaseDate),
+      "Future Mega Froslass should preserve its scheduled releaseDate"
+    );
+  }
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

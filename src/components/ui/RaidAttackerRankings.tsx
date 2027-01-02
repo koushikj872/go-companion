@@ -50,7 +50,6 @@ export function RaidAttackerRankings({
   const [megaLevel, setMegaLevel] = useState<1 | 2 | 3 | 4>(4);
   const [includeShadows, setIncludeShadows] = useState<boolean>(true);
   const [includeMegas, setIncludeMegas] = useState<boolean>(true);
-  const [includeUnavailable, setIncludeUnavailable] = useState<boolean>(false);
   const [allowMixedMoves, setAllowMixedMoves] = useState<boolean>(true);
   const [typeAffinity, setTypeAffinity] = useState<boolean>(true);
   const [relobbyTimeSec, setRelobbyTimeSec] = useState<number>(10);
@@ -60,12 +59,9 @@ export function RaidAttackerRankings({
   const [showSettings, setShowSettings] = useState<boolean>(false);
   const [showUnreleased, setShowUnreleased] = useState<boolean>(false);
 
-  const effectivePokemon = useMemo(
-    () =>
-      (pokemonList ?? fetchedPokemon ?? []).filter(
-        (p) => showUnreleased || p.releaseStatus === "released"
-      ),
-    [pokemonList, fetchedPokemon, showUnreleased]
+  const allPokemon = useMemo(
+    () => pokemonList ?? fetchedPokemon ?? [],
+    [pokemonList, fetchedPokemon]
   );
   const effectiveMoves = movesList ?? fetchedMoves ?? [];
 
@@ -73,14 +69,16 @@ export function RaidAttackerRankings({
 
   const rankedAttackers = useMemo(
     () =>
-      computeRaidAttackers(effectivePokemon, movesMap, {
+      computeRaidAttackers(allPokemon, movesMap, {
         selectedType,
         weather,
         partySize,
         pokemonLevel,
         includeShadows,
         includeMegas,
-        includeUnavailable,
+        includeUnavailable: false,
+        showUnreleased,
+        affinityPokemonPool: allPokemon,
         allowMixedMoves,
         megaLevel,
         typeAffinity,
@@ -90,7 +88,7 @@ export function RaidAttackerRankings({
         sortBy,
       }),
     [
-      effectivePokemon,
+      allPokemon,
       movesMap,
       selectedType,
       weather,
@@ -98,7 +96,7 @@ export function RaidAttackerRankings({
       pokemonLevel,
       includeShadows,
       includeMegas,
-      includeUnavailable,
+      showUnreleased,
       allowMixedMoves,
       megaLevel,
       typeAffinity,
@@ -108,6 +106,13 @@ export function RaidAttackerRankings({
       sortBy,
     ]
   );
+
+  const upcomingProjections = useMemo(() => {
+    if (!showUnreleased) return [];
+    return rankedAttackers
+      .filter((r) => r.pokemon.releaseStatus === "unreleased" && Boolean(r.pokemon.releaseDate))
+      .slice(0, 6);
+  }, [showUnreleased, rankedAttackers]);
 
   return (
     <div className="space-y-6">
@@ -382,26 +387,68 @@ export function RaidAttackerRankings({
               <label className="flex items-center gap-2 cursor-pointer hover:text-white">
                 <input
                   type="checkbox"
-                  checked={includeUnavailable}
-                  onChange={(e) => setIncludeUnavailable(e.target.checked)}
-                  className="rounded bg-white/10 border-white/20 text-yellow-400"
-                />
-                <span>Include Form-Change Only (Eternamax, Crowned, Ultra…)</span>
-              </label>
-
-              <label className="flex items-center gap-2 cursor-pointer hover:text-white">
-                <input
-                  type="checkbox"
                   checked={showUnreleased}
                   onChange={(e) => setShowUnreleased(e.target.checked)}
-                  className="rounded bg-white/10 border-white/20 text-red-400"
+                  className="rounded bg-white/10 border-white/20 text-amber-400"
                 />
-                <span>Show Unreleased Pokémon</span>
+                <span>Show Unreleased Pokémon (projected rankings with confirmed moves)</span>
               </label>
+
+              <Link
+                href="/move-pool/#impact"
+                className="ml-auto text-xs font-semibold text-yellow-400 hover:underline"
+              >
+                Preview Confirmed New Move Impact →
+              </Link>
             </div>
           </div>
         )}
       </div>
+
+      {/* Upcoming Confirmed Releases Strip (shown when Show Unreleased is ON) */}
+      {showUnreleased && upcomingProjections.length > 0 && (
+        <div className="card p-3.5 border-amber-500/35 bg-amber-950/15 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-bold text-amber-200 uppercase tracking-wider">
+              Upcoming Confirmed Releases — Pre-Ranked Projections
+            </span>
+            <span className="text-[11px] text-amber-200/75">
+              Released Pokémon DPS/TDO stays locked to the released raid boss pool
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            {upcomingProjections.map((row) => (
+              <Link
+                key={row.pokemon.id}
+                href={`/pokedex/${row.pokemon.id}`}
+                className="flex items-center justify-between gap-2 rounded-lg bg-slate-900/80 border border-amber-400/30 hover:border-yellow-400 px-3 py-2 transition-colors"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-white truncate">
+                    {row.pokemon.name}
+                  </div>
+                  <div className="text-[10px] text-amber-300 font-mono">
+                    {row.pokemon.releaseDate} · {row.bestFast.name} / {row.bestCharged.name}
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <span
+                    className={cn(
+                      "px-1.5 py-0.5 rounded border text-[10px] font-bold",
+                      getTierBadgeStyle(row.tier)
+                    )}
+                  >
+                    #{row.globalRank} {row.tier}
+                  </span>
+                  <div className="text-[10px] font-mono text-emerald-300 mt-0.5">
+                    {row.edps.toFixed(2)} eDPS
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Rankings Table */}
       <div className="card overflow-x-auto">
@@ -521,6 +568,19 @@ export function RaidAttackerRankings({
                           {isPrimal && !p.isMega && (
                             <span className="text-[10px] px-1 py-0.2 rounded font-bold bg-orange-500/20 text-orange-300 border border-orange-400/40">
                               Primal
+                            </span>
+                          )}
+                          {p.releaseStatus === "unreleased" && p.releaseDate && (
+                            <span className="text-[9px] px-1 py-0.5 rounded font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/40 whitespace-nowrap">
+                              Upcoming · {p.releaseDate}
+                            </span>
+                          )}
+                          {p.releaseStatus === "unreleased" && !p.releaseDate && (
+                            <span
+                              title="Not yet released — projected from confirmed GameMaster moveset"
+                              className="text-[9px] px-1 py-0.5 rounded font-semibold bg-sky-500/15 text-sky-200 border border-sky-400/35 whitespace-nowrap"
+                            >
+                              Projected
                             </span>
                           )}
                         </div>

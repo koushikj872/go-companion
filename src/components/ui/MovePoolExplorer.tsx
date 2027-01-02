@@ -11,6 +11,8 @@ import {
 import { TypeBadge } from "@/components/ui/TypeBadge";
 import { ALL_TYPES } from "@/lib/types/game";
 import { useGameData } from "@/lib/data/use-game-data";
+import { computeMoveImpactPredictions } from "@/lib/data/move-impact";
+import { getTierBadgeStyle } from "@/lib/data/raid-tiering";
 import { cn, safeExternalUrl } from "@/lib/utils";
 
 type FilterTab = "all" | "plus" | "new" | "learnset" | "predicted" | "rebalance";
@@ -380,7 +382,7 @@ function MovePoolCard({ entry, isNewSinceVisit }: { entry: MovePoolEntry; isNewS
 const LAST_SEEN_KEY = "go-companion-movepool-seen-v1";
 
 export function MovePoolExplorer() {
-  const { moves: existingMoves } = useGameData();
+  const { pokemon: allPokemon, moves: existingMoves } = useGameData();
   const [pool, setPool] = useState<LiveMovePool | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -459,6 +461,11 @@ export function MovePoolExplorer() {
       return true;
     });
   }, [pool, tab, typeFilter, query]);
+
+  const impactPredictions = useMemo(() => {
+    if (!pool || !allPokemon || !existingMoves) return [];
+    return computeMoveImpactPredictions(allPokemon, existingMoves, pool.entries, 12);
+  }, [pool, allPokemon, existingMoves]);
 
   if (loading) {
     return (
@@ -614,6 +621,82 @@ export function MovePoolExplorer() {
                 </a>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {/* Confirmed New Move Ranking Impact (Before → After) */}
+      {impactPredictions.length > 0 && (
+        <section id="impact" className="card p-3.5 border-emerald-500/30 bg-emerald-950/10 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
+                Confirmed New Move Ranking Impact (Unique Upgrades)
+              </h2>
+              <p className="text-[11px] text-gray-400 mt-0.5">
+                Before → After Lv.40 raid eDPS &amp; type rank strictly for unique confirmed additions that improve a Pokémon&apos;s best moveset (already-known/no-upgrade repeats excluded).
+              </p>
+            </div>
+            <Link href="/db/best/raid-attackers" className="text-[11px] text-yellow-400 hover:underline">
+              Open Raid Tier List →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+            {impactPredictions.map((pred) => (
+              <Link
+                key={pred.key}
+                href={`/pokedex/${pred.pokemonId}`}
+                className="rounded-lg bg-slate-900/85 border border-white/10 hover:border-emerald-400/50 p-2.5 space-y-1.5 transition-colors"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <img
+                      src={
+                        pred.spriteUrl ||
+                        `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${pred.pokedexNumber}.png`
+                      }
+                      alt={pred.pokemonName}
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      className="w-7 h-7 object-contain shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-white truncate flex items-center gap-1">
+                        <span>{pred.pokemonName}</span>
+                        {pred.releaseStatus === "unreleased" && (
+                          <span className="px-1 rounded text-[8px] bg-amber-500/20 text-amber-200 border border-amber-400/40 shrink-0">
+                            {pred.releaseDate ? pred.releaseDate : "Upcoming"}
+                          </span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1 text-[10px] text-gray-300">
+                        <TypeBadge type={pred.element} size="xs" variant="pill" />
+                        <span className="font-semibold text-yellow-300 truncate">{pred.moveName}</span>
+                        {pred.isPendingInGameData && (
+                          <span className="text-[9px] text-cyan-300 shrink-0">Pending</span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-emerald-300 shrink-0">
+                    +{pred.deltaPct.toFixed(1)}%
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-[10px] font-mono bg-slate-950/60 rounded px-2 py-1 border border-white/5">
+                  <span className="text-gray-400">
+                    #{pred.beforeRank} ({pred.beforeEdps.toFixed(2)})
+                  </span>
+                  <span className="text-gray-500">→</span>
+                  <span className="flex items-center gap-1 text-white font-bold">
+                    <span className={cn("px-1 rounded border text-[9px]", getTierBadgeStyle(pred.afterTier))}>
+                      {pred.afterTier}
+                    </span>
+                    #{pred.afterRank} ({pred.afterEdps.toFixed(2)})
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </section>
       )}

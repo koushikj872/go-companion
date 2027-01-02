@@ -82,6 +82,8 @@ export interface RaidRankOptions {
   includeShadows?: boolean;
   includeMegas?: boolean;
   includeUnavailable?: boolean;
+  showUnreleased?: boolean;
+  affinityPokemonPool?: Pokemon[];
   allowMixedMoves?: boolean;
   megaLevel?: 1 | 2 | 3 | 4;
   typeAffinity?: boolean;
@@ -183,13 +185,21 @@ export function buildTypeAffinityProfile(
   movesMap: Map<string, Move>,
   attackingType: string
 ): TypeAffinityProfile | null {
-  const cacheKey = `${pokemonList.length}:${movesMap.size}:${attackingType}`;
-  if (_affinityCache.has(cacheKey)) return _affinityCache.get(cacheKey)!;
-
-  // Use strong high-tier boss pool (>= 3000 Max CP & >= 180 Base Attack, non-Shadow/non-Dynamax)
+  // Build Type Affinity strictly from released, raid-available non-Shadow/non-Dynamax bosses
+  // so toggling "Show Unreleased Pokémon", Shadows, or Megas NEVER mutates any attacker's DPS/TDO.
   const allBossCandidates = pokemonList.filter(
-    (x) => !x.isShadow && !x.isDynamax && !x.isGigantamax && x.pokedexNumber > 0 && x.maxCP >= 3000 && x.baseAttack >= 180
+    (x) =>
+      !x.isShadow &&
+      !x.isDynamax &&
+      !x.isGigantamax &&
+      x.releaseStatus === "released" &&
+      !isUnavailableRaidForm(x) &&
+      x.pokedexNumber > 0 &&
+      x.maxCP >= 3000 &&
+      x.baseAttack >= 180
   );
+  const cacheKey = `${allBossCandidates.length}:${movesMap.size}:${attackingType}`;
+  if (_affinityCache.has(cacheKey)) return _affinityCache.get(cacheKey)!;
   if (allBossCandidates.length === 0) return null;
 
   let bosses =
@@ -268,6 +278,8 @@ export function computeRaidAttackers(
     includeShadows = true,
     includeMegas = true,
     includeUnavailable = false,
+    showUnreleased = true,
+    affinityPokemonPool,
     allowMixedMoves = true,
     megaLevel = 4,
     typeAffinity = true,
@@ -282,9 +294,10 @@ export function computeRaidAttackers(
   const boostedTypes = weather !== "none" ? WEATHER_BOOSTS[weather] || [] : [];
   const megaPlusMult = megaLevel === 4 ? 1.3 : megaLevel === 3 ? 1.2 : megaLevel === 2 ? 1.1 : 1.0;
 
+  const poolForAffinity = affinityPokemonPool ?? pokemonList;
   const affinityProfile =
-    typeAffinity && pokemonList.length > 20
-      ? buildTypeAffinityProfile(pokemonList, movesMap, selectedType)
+    typeAffinity && poolForAffinity.length > 20
+      ? buildTypeAffinityProfile(poolForAffinity, movesMap, selectedType)
       : null;
 
   const results: Omit<RaidAttackerResult, "tier" | "pctOfBest" | "globalRank">[] = [];
@@ -293,6 +306,7 @@ export function computeRaidAttackers(
   for (const p of pokemonList) {
     if (p.pokedexNumber <= 0) continue;
     if (p.isDynamax || p.isGigantamax) continue;
+    if (!showUnreleased && p.releaseStatus !== "released") continue;
     if (!includeShadows && p.isShadow) continue;
     if (!includeMegas && isMegaOrPrimalPokemon(p)) continue;
     if (!includeUnavailable && isUnavailableRaidForm(p)) continue;
