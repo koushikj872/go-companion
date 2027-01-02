@@ -16,6 +16,7 @@ import {
 import { Pokemon } from "@/lib/data/types";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
 import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { DataFreshnessBadge } from "@/components/ui/DataFreshnessBadge";
 import { cn, matchesPokemonSearch, normalizeSearchText } from "@/lib/utils";
 
@@ -599,6 +600,11 @@ export function LiveRaidCounters() {
               className="rounded bg-white/10 border-white/20 text-amber-400"
             />
             <span>Allow Mixed Movesets</span>
+          <InfoTooltip
+            title="Mixed Movesets"
+            label="About mixed movesets"
+            text="Allows combinations where the fast and charged moves are different types if that deals higher total damage against this boss."
+          />
           </label>
           <label className="flex items-center gap-1.5 cursor-pointer hover:text-white">
             <input
@@ -638,11 +644,47 @@ export function LiveRaidCounters() {
                 <th className="pb-2.5 pr-3">Counter</th>
                 <th className="pb-2.5 pr-3">Fast Move</th>
                 <th className="pb-2.5 pr-3">Charged Move</th>
-                <th className="pb-2.5 pr-3 text-right">eDPS</th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    eDPS
+                    <InfoTooltip
+                      title="Effective DPS (eDPS)"
+                      label="About eDPS"
+                      text="Boss HP divided by total Time To Win (includes fainting and relobby delays)."
+                    />
+                  </span>
+                </th>
                 <th className="pb-2.5 pr-3 text-right">DPS</th>
-                <th className="pb-2.5 pr-3 text-right">TDO</th>
-                <th className="pb-2.5 pr-3 text-right">TTW</th>
-                <th className="pb-2.5 pr-3 text-right">Est.</th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    TDO
+                    <InfoTooltip
+                      title="Total Damage Output (TDO)"
+                      label="About TDO"
+                      text="Damage dealt by one Pokémon before fainting against this boss."
+                    />
+                  </span>
+                </th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    TTW
+                    <InfoTooltip
+                      title="Time To Win (TTW)"
+                      label="About TTW"
+                      text="Total estimated solo seconds to defeat this boss (lower is faster)."
+                    />
+                  </span>
+                </th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    Est.
+                    <InfoTooltip
+                      title="Estimator (Trainers Needed)"
+                      label="About Estimator"
+                      text="TTW divided by the raid timer. Under 1.0 means soloable; e.g., 2.4 means ~3 trainers recommended (with Party Power applied if active)."
+                    />
+                  </span>
+                </th>
                 <th className="pb-2.5 text-right">% Best</th>
               </tr>
             </thead>

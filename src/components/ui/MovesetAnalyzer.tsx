@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { Pokemon, Move } from "@/lib/data/types";
 import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { PokemonType, WeatherCondition } from "@/lib/types/game";
 import {
   HIDDEN_POWER_ID,
@@ -198,7 +199,8 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
   const { atk, def, hp } = useMemo(() => {
     const cpm = bestBuddy ? 0.84570001 : 0.79030001;
     const a = (pokemon.baseAttack + 15) * cpm * (shadowBoost ? 1.2 : 1.0);
-    const d = (pokemon.baseDefense + 15) * cpm * (shadowBoost ? 0.8 : 1.0);
+    // Exact GameMaster shadowPokemonDefenseBonusMultiplier = 5/6 (~0.8333, -16.7% DEF)
+    const d = (pokemon.baseDefense + 15) * cpm * (shadowBoost ? 5 / 6 : 1.0);
     const h = Math.max(10, Math.floor((pokemon.baseStamina + 15) * cpm));
     return { atk: a, def: d, hp: h };
   }, [pokemon.baseAttack, pokemon.baseDefense, pokemon.baseStamina, bestBuddy, shadowBoost]);
@@ -483,7 +485,7 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
                     : "bg-white/5 hover:bg-white/15 text-gray-300 border-white/10 hover:border-white/20"
                 )}
               >
-                <TypeBadge type={t} size="xs" variant="pill" />
+                <TypeBadge type={t} size="xs" variant={isActive ? "solid" : "pill"} />
                 <span>{t}</span>
               </button>
             );
@@ -498,6 +500,11 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
             <div className="flex items-center gap-2 font-bold text-cyan-200">
               <VariableTypeBadge size="xs" label="Variable (16 Types)" />
               <span>Hidden Power Type Simulator</span>
+              <InfoTooltip
+                title="Hidden Power Mechanic"
+                label="About Hidden Power"
+                text="Each Pokémon with Hidden Power rolls one permanent type on catch/evolution from 16 types (never Normal or Fairy). Fast TMs cannot change it, and STAB only applies if the rolled type matches the Pokémon's own typing."
+              />
             </div>
             <p className="text-[11px] text-gray-300">
               Hidden Power rolls 1 of 16 types on catch/evolution — <strong>never Normal or Fairy</strong>, and cannot be rerolled with a Fast TM.
@@ -790,9 +797,16 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
                   setSortField("edps");
                   setSortAsc(!sortAsc);
                 }}
-                title="Effective DPS (Comprehensive DPS factoring in energy loss and faint animation)"
               >
-                <span>eDPS ℹ️ ⇅</span>
+                <span className="inline-flex items-center gap-1 justify-end">
+                  <span>eDPS</span>
+                  <InfoTooltip
+                    title="Effective DPS (eDPS)"
+                    label="About eDPS"
+                    text="Real-world raid DPS factoring in fainting time and relobbies against a 15,000 HP raid boss."
+                  />
+                  <span>⇅</span>
+                </span>
               </th>
 
               <th

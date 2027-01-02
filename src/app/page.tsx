@@ -72,12 +72,49 @@ const SHARK_ITEMS = [
   "Dusknoir", "Froslass"
 ];
 
-const POKEDEX_TOOLS = [
-  { icon: "📖", label: "Complete Pokedex", href: "/pokedex", description: "Browse all Pokemon with stats, forms, evolutions, and moves" },
-  { icon: "⚔️", label: "Type Chart", href: "/type-chart", description: "Interactive 18x18 type matchup matrix" },
-  { icon: "🧮", label: "IV Calculator", href: "/iv-calculator", description: "Calculate exact IVs from CP, HP, and Stardust" },
-  { icon: "📊", label: "DPS/TDO Calculator", href: "/db/best/attackers-per-type", description: "Compare attackers by type with damage calculations" },
-  { icon: "🏆", label: "Tier Lists", href: "/db/best/raid-attackers", description: "Best attackers, defenders, and PvP rankings" },
+const EXPLORE_GOALS = [
+  {
+    icon: "🏆",
+    label: "Top Raid Attackers",
+    href: "/db/best/raid-attackers",
+    description: "Best Pokémon by type with Tier SS–C rankings, Weather & Party Power",
+    accent: "border-yellow-500/25 hover:border-yellow-400/60 from-yellow-500/10",
+  },
+  {
+    icon: "⚔️",
+    label: "Live Raid Counters",
+    href: "/raid-counters",
+    description: "Exact counters, TTW & trainer estimates for today's active raid bosses",
+    accent: "border-rose-500/25 hover:border-rose-400/60 from-rose-500/10",
+  },
+  {
+    icon: "🥚",
+    label: "Egg Pool Updates",
+    href: "/eggs",
+    description: "Current 2, 5, 7, 10 & 12 km hatches with rarity tiers & shiny flags",
+    accent: "border-emerald-500/25 hover:border-emerald-400/60 from-emerald-500/10",
+  },
+  {
+    icon: "🥇",
+    label: "PvP League Rankings",
+    href: "/db/pvp",
+    description: "Great, Ultra & Master League rankings auto-synced from PvPoke",
+    accent: "border-sky-500/25 hover:border-sky-400/60 from-sky-500/10",
+  },
+  {
+    icon: "🛡️",
+    label: "Gym Defenders",
+    href: "/db/best/gym-defenders",
+    description: "Eligible gym walls ranked by doubled HP, bulk & defender AI DPS",
+    accent: "border-purple-500/25 hover:border-purple-400/60 from-purple-500/10",
+  },
+  {
+    icon: "🧮",
+    label: "IV Calculator & Tools",
+    href: "/iv-calculator",
+    description: "Reverse CP/HP/Dust checker, PvP IV Rank #1–#4096 & cleanup strings",
+    accent: "border-amber-500/25 hover:border-amber-400/60 from-amber-500/10",
+  },
 ];
 
 export default function HomePage() {
@@ -109,58 +146,119 @@ export default function HomePage() {
   return (
     <div className="bg-slate-950 text-white">
       {/* Hero Section */}
-      <section className="py-10 sm:py-14 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900 border-b border-white/10">
-        <div className="container-main text-center">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl mb-3">
+      <section className="relative overflow-hidden py-12 sm:py-16 border-b border-white/10 bg-slate-950">
+        {/* Subtle atmospheric lighting & grid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(60% 55% at 50% 0%, rgba(250, 204, 21, 0.14) 0%, rgba(56, 189, 248, 0.08) 42%, rgba(2, 6, 23, 0) 78%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "radial-gradient(rgba(255,255,255,0.8) 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+
+        <div className="container-main relative text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-yellow-400/25 bg-yellow-400/10 px-3 py-1 text-[11px] font-semibold text-yellow-200 mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span>Live-synced Raids, Eggs, Events &amp; PvP Rankings</span>
+          </div>
+
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl mb-3 bg-gradient-to-b from-white via-white to-slate-300 bg-clip-text text-transparent">
             GO Companion
           </h1>
-          <p className="text-base sm:text-xl text-gray-300 max-w-2xl mx-auto mb-2">
-            Pokédex, Live Raid Counters, Move Pool &amp; Plus Moves, Events, PvP Rankings &amp; IV Calculator.
+          <p className="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-2">
+            Pokédex, Top Raid Attackers, Live Counters, Move Pool &amp; Plus Moves, Egg Updates, PvP Rankings &amp; IV Calculator.
           </p>
-          <p className="text-xs sm:text-sm text-gray-500 max-w-2xl mx-auto mb-6">
-            Fan-made project powered by GameMaster, PokeAPI, GameInfo, Bulbapedia, LeekDuck &amp; PvPoke. Not affiliated with Niantic, The Pokémon Company, or Nintendo.
+          <p className="text-xs text-gray-500 max-w-xl mx-auto mb-6">
+            Free &amp; ad-free fan project powered by GameMaster, PokeAPI, GameInfo, Bulbapedia, LeekDuck &amp; PvPoke. Not affiliated with Niantic, The Pokémon Company, or Nintendo.
           </p>
-          <div className="max-w-md mx-auto mb-6">
-            <SearchInput placeholder="Search Pokémon, #dex, or form…" className="w-full" />
+          <div className="max-w-lg mx-auto mb-6">
+            <SearchInput placeholder="Search Pokémon, #150, Mega, Shadow, or form…" className="w-full" />
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/raid-counters" className="btn-primary text-sm sm:text-base px-6 py-2.5">
-              ⚔️ Live Raid Counters
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <Link href="/db/best/raid-attackers" className="btn-primary text-sm px-5 py-2.5 shadow-lg shadow-yellow-500/15 gap-1.5">
+              <span>🏆</span>
+              <span>Top Raid Attackers</span>
             </Link>
-            <Link href="/pokedex" className="btn-secondary text-sm sm:text-base px-6 py-2.5">
-              🔍 Explore Pokédex
+            <Link href="/raid-counters" className="btn-secondary text-sm px-5 py-2.5 border border-white/10 gap-1.5">
+              <span>⚔️</span>
+              <span>Live Raid Counters</span>
             </Link>
-            <Link href="/move-pool" className="btn-secondary text-sm sm:text-base px-6 py-2.5">
-              ⚡ Move Pool
+            <Link href="/eggs" className="btn-secondary text-sm px-5 py-2.5 border border-white/10 gap-1.5">
+              <span>🥚</span>
+              <span>Egg Pool Updates</span>
+            </Link>
+            <Link href="/pokedex" className="btn-secondary text-sm px-5 py-2.5 border border-white/10 gap-1.5">
+              <span>📖</span>
+              <span>Explore Pokédex</span>
             </Link>
           </div>
         </div>
       </section>
 
-        {/* Quick Stats */}
+        {/* Quick Stats (clickable filters) */}
         <section className="py-8 border-b border-white/10">
           <div className="container-main">
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-              <div className="card p-3 sm:p-4 text-center">
-                <p className="text-3xl font-bold text-yellow-400">{allPokemon.length}</p>
-                <p className="text-sm text-gray-400">Pokemon Forms</p>
-              </div>
-              <div className="card p-4 text-center">
-                <p className="text-3xl font-bold text-green-400">{allPokemon.filter(p => p.isShadow).length}</p>
-                <p className="text-sm text-gray-400">Shadow Pokemon</p>
-              </div>
-              <div className="card p-4 text-center">
-                <p className="text-3xl font-bold text-purple-400">{allPokemon.filter(p => p.isMega).length}</p>
-                <p className="text-sm text-gray-400">Mega Pokemon</p>
-              </div>
-              <div className="card p-4 text-center">
-                <p className="text-3xl font-bold text-blue-400">{allPokemon.filter(p => p.isDynamax).length}</p>
-                <p className="text-sm text-gray-400">Dynamax Pokemon</p>
-              </div>
-              <div className="card p-4 text-center">
-                <p className="text-3xl font-bold text-orange-400">{allPokemon.filter(p => p.shinyAvailable).length}</p>
-                <p className="text-sm text-gray-400">Shiny Available</p>
-              </div>
+              <Link
+                href="/pokedex"
+                className="card p-4 text-center border-t-2 border-t-yellow-400/70 bg-gradient-to-b from-yellow-500/[0.06] to-transparent hover:-translate-y-0.5 hover:border-yellow-400/50 transition-all group"
+              >
+                <p className="text-3xl font-extrabold font-mono text-yellow-400 group-hover:scale-105 transition-transform">
+                  {allPokemon.length.toLocaleString()}
+                </p>
+                <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1">Pokémon Forms</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">Browse all →</p>
+              </Link>
+              <Link
+                href="/pokedex?shadow=1"
+                className="card p-4 text-center border-t-2 border-t-emerald-400/70 bg-gradient-to-b from-emerald-500/[0.06] to-transparent hover:-translate-y-0.5 hover:border-emerald-400/50 transition-all group"
+              >
+                <p className="text-3xl font-extrabold font-mono text-emerald-400 group-hover:scale-105 transition-transform">
+                  {allPokemon.filter((p) => p.isShadow).length.toLocaleString()}
+                </p>
+                <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1">Shadow Pokémon</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">View Shadows →</p>
+              </Link>
+              <Link
+                href="/pokedex?mega=1"
+                className="card p-4 text-center border-t-2 border-t-purple-400/70 bg-gradient-to-b from-purple-500/[0.06] to-transparent hover:-translate-y-0.5 hover:border-purple-400/50 transition-all group"
+              >
+                <p className="text-3xl font-extrabold font-mono text-purple-400 group-hover:scale-105 transition-transform">
+                  {allPokemon.filter((p) => p.isMega).length.toLocaleString()}
+                </p>
+                <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1">Mega Pokémon</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">View Megas →</p>
+              </Link>
+              <Link
+                href="/pokedex?max=only"
+                className="card p-4 text-center border-t-2 border-t-sky-400/70 bg-gradient-to-b from-sky-500/[0.06] to-transparent hover:-translate-y-0.5 hover:border-sky-400/50 transition-all group"
+              >
+                <p className="text-3xl font-extrabold font-mono text-sky-400 group-hover:scale-105 transition-transform">
+                  {allPokemon.filter((p) => p.isDynamax).length.toLocaleString()}
+                </p>
+                <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1">Dynamax &amp; G-Max</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">Max Pokédex →</p>
+              </Link>
+              <Link
+                href="/pokedex?shiny=1"
+                className="card p-4 text-center border-t-2 border-t-orange-400/70 bg-gradient-to-b from-orange-500/[0.06] to-transparent hover:-translate-y-0.5 hover:border-orange-400/50 transition-all group col-span-2 sm:col-span-1"
+              >
+                <p className="text-3xl font-extrabold font-mono text-orange-400 group-hover:scale-105 transition-transform">
+                  {allPokemon.filter((p) => p.shinyAvailable).length.toLocaleString()}
+                </p>
+                <p className="text-xs sm:text-sm text-gray-300 font-medium mt-1">Shiny Available</p>
+                <p className="text-[10px] text-gray-500 mt-0.5">View Shinies →</p>
+              </Link>
             </div>
           </div>
         </section>
@@ -168,16 +266,29 @@ export default function HomePage() {
         {/* Today's Pokémon GO Dashboard */}
         <TodayDashboard />
 
-        {/* Main Navigation */}
-        <section className="py-8 border-b border-white/10">
+        {/* Explore by Goal */}
+        <section className="py-10 border-b border-white/10">
           <div className="container-main">
-            <h2 className="text-2xl font-bold mb-6 text-center">Explore Pokemon GO Data</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-              {POKEDEX_TOOLS.map((tool) => (
-                <Link key={tool.href} href={tool.href} className="card p-4 text-center hover:bg-white/10 transition-colors">
-                  <div className="text-3xl mb-2">{tool.icon}</div>
-                  <h3 className="font-medium text-sm mb-1">{tool.label}</h3>
-                  <p className="text-xs text-gray-400">{tool.description}</p>
+            <div className="text-center mb-6">
+              <h2 className="text-2xl font-bold text-white">Explore by Goal</h2>
+              <p className="text-sm text-gray-400 mt-1">Jump straight to the tools trainers use most — no hunting through menus.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {EXPLORE_GOALS.map((tool) => (
+                <Link
+                  key={tool.href}
+                  href={tool.href}
+                  className={`card p-5 bg-gradient-to-br ${tool.accent} to-transparent border transition-all hover:-translate-y-0.5 group flex items-start gap-3.5`}
+                >
+                  <div className="text-2xl p-2.5 rounded-xl bg-slate-900/80 border border-white/10 shrink-0 group-hover:scale-105 transition-transform">
+                    {tool.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="font-bold text-base text-white group-hover:text-yellow-300 transition-colors">
+                      {tool.label}
+                    </h3>
+                    <p className="text-xs text-gray-400 mt-1 leading-relaxed">{tool.description}</p>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -189,7 +300,7 @@ export default function HomePage() {
           <div className="container-main">
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-2xl font-bold">Featured Pokemon</h2>
+                <h2 className="text-2xl font-bold">Featured Pokémon</h2>
                 <p className="text-gray-400 mt-1">Iconic Pokémon curated across Generations 1–9</p>
               </div>
               <Link href="/pokedex" className="btn-secondary">
@@ -262,8 +373,8 @@ export default function HomePage() {
         {/* Legendary/Mythical Pokemon Section */}
         <section className="py-8">
           <div className="container-main">
-            <h2 className="text-2xl font-bold mb-2">Legendary & Mythical Pokemon</h2>
-            <p className="text-gray-400 mb-6">The most powerful Pokemon in the game</p>
+            <h2 className="text-2xl font-bold mb-2">Legendary &amp; Mythical Pokémon</h2>
+            <p className="text-gray-400 mb-6">The most powerful Pokémon in the game</p>
 
             <div className="mb-8">
               <h3 className="text-xl font-semibold mb-4 text-red-400">Legendary Birds</h3>
@@ -295,7 +406,7 @@ export default function HomePage() {
             </div>
 
             <div className="mb-8">
-              <h3 className="text-xl font-semibold mb-4 text-blue-400">Legendary Pokemon</h3>
+              <h3 className="text-xl font-semibold mb-4 text-blue-400">Legendary Pokémon</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                 {LEGENDARY_POKEMON.map((pokemon) => (
                   <Link
@@ -324,7 +435,7 @@ export default function HomePage() {
             </div>
 
             <div className="mb-8">
-              <h3 className="text-xl font-semibold mb-4 text-purple-400">Mythical Pokemon</h3>
+              <h3 className="text-xl font-semibold mb-4 text-purple-400">Mythical Pokémon</h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                 {MYTHICAL_POKEMON.map((pokemon) => (
                   <Link

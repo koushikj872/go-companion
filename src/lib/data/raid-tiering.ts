@@ -439,7 +439,8 @@ export function computeRaidAttackers(
     if (fastMoves.length === 0 || chargedMoves.length === 0) continue;
 
     const atk = (p.baseAttack + 15) * cpm * (p.isShadow ? 1.2 : 1.0);
-    const def = (p.baseDefense + 15) * cpm * (p.isShadow ? 0.8 : 1.0);
+    // Exact GameMaster shadowPokemonDefenseBonusMultiplier = 5/6 (~0.8333, -16.7% DEF)
+    const def = (p.baseDefense + 15) * cpm * (p.isShadow ? 5 / 6 : 1.0);
     const hp = Math.max(10, Math.floor((p.baseStamina + 15) * cpm));
 
     let yNum = DEFAULT_Y_NUMERATOR;
@@ -478,7 +479,15 @@ export function computeRaidAttackers(
       const fmEps = fe / tFast;
 
       for (const c of chargedMoves) {
-        if (selectedType !== "all" && c.type !== selectedType) continue;
+        if (selectedType !== "all") {
+          if (allowMixedMoves) {
+            // Allow mixed movesets when either fast or charged move hits the selected type
+            // (surfaces e.g. Shadow Regigigas with Hidden Power + Crush Grip).
+            if ((untypedHp || f.type !== selectedType) && c.type !== selectedType) continue;
+          } else {
+            if (untypedHp || f.type !== selectedType || c.type !== selectedType) continue;
+          }
+        }
         if (!allowMixedMoves && (untypedHp || f.type !== c.type)) continue;
 
         const targetType = selectedType === "all" ? null : (selectedType as PokemonType);
@@ -899,7 +908,8 @@ export function computeBossCounters(
     if (fastMoves.length === 0 || chargedMoves.length === 0) continue;
 
     const atk = (p.baseAttack + 15) * cpm * (p.isShadow ? 1.2 : 1.0);
-    const def = (p.baseDefense + 15) * cpm * (p.isShadow ? 0.8 : 1.0);
+    // Exact GameMaster shadowPokemonDefenseBonusMultiplier = 5/6 (~0.8333, -16.7% DEF)
+    const def = (p.baseDefense + 15) * cpm * (p.isShadow ? 5 / 6 : 1.0);
     const hp = Math.max(10, Math.floor((p.baseStamina + 15) * cpm));
 
     const y = (DEFAULT_Y_NUMERATOR * bossAtkScale) / def;

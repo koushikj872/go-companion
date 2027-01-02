@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { Pokemon, Move } from "@/lib/data/types";
 import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { ALL_TYPES, PokemonType, WeatherCondition } from "@/lib/types/game";
 import { cn } from "@/lib/utils";
 import { useGameData } from "@/lib/data/use-game-data";
@@ -198,7 +199,7 @@ export function RaidAttackerRankings({
                       : "bg-white/5 hover:bg-white/15 text-gray-300 border-white/10 hover:border-white/20"
                   )}
                 >
-                  <TypeBadge type={t} size="xs" variant="pill" />
+                  <TypeBadge type={t} size="xs" variant={isActive ? "solid" : "pill"} />
                   <span>{t}</span>
                 </button>
               );
@@ -247,8 +248,13 @@ export function RaidAttackerRankings({
 
               {/* Mega Level */}
               <div>
-                <label className="block text-[11px] font-semibold text-gray-400 mb-1.5">
-                  Mega Level (Plus Move Power)
+                <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 mb-1.5">
+                  <span>Mega Level (Plus Move Power)</span>
+                  <InfoTooltip
+                    title="Mega Level & Plus Moves"
+                    label="About Mega Level and Plus Moves"
+                    text="Mega Tier 4 (Super Max) boosts eligible Mega Pokémon's exclusive Plus (+) charged moves by up to 1.3× damage. Lower tiers scale down to 1.2× (Tier 3), 1.1× (Tier 2), and 1.0× (Tier 1)."
+                  />
                 </label>
                 <select
                   value={megaLevel}
@@ -264,8 +270,13 @@ export function RaidAttackerRankings({
 
               {/* Party Size / Party Power */}
               <div>
-                <label className="block text-[11px] font-semibold text-gray-400 mb-1.5">
-                  Party Power
+                <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 mb-1.5">
+                  <span>Party Power</span>
+                  <InfoTooltip
+                    title="Party Power Bonus"
+                    label="About Party Power"
+                    text="When raiding in a party of 2–4+ trainers, filling the Party Power bar doubles (2.0×) your next charged move. 1-bar nukes (like Crush Grip or Future Sight+) benefit the most, capped at 2.0×."
+                  />
                 </label>
                 <select
                   value={partySize}
@@ -281,8 +292,13 @@ export function RaidAttackerRankings({
 
               {/* Comparison Baseline */}
               <div>
-                <label className="block text-[11px] font-semibold text-gray-400 mb-1.5">
-                  % Comparison Baseline
+                <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 mb-1.5">
+                  <span>% Comparison Baseline</span>
+                  <InfoTooltip
+                    title="% of Best Baseline"
+                    label="About comparison baseline"
+                    text="Compare everyone against the #1 overall attacker (including Megas/Legendaries) or against the #1 non-Legendary/non-Mega budget pick so everyday counters are easy to judge."
+                  />
                 </label>
                 <select
                   value={compareBaseline}
@@ -296,8 +312,13 @@ export function RaidAttackerRankings({
 
               {/* Relobby Time */}
               <div>
-                <label className="block text-[11px] font-semibold text-gray-400 mb-1.5">
-                  Relobby Penalty (sec / 6 faints)
+                <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 mb-1.5">
+                  <span>Relobby Penalty (sec / 6 faints)</span>
+                  <InfoTooltip
+                    title="Relobby Penalty"
+                    label="About relobby penalty"
+                    text="Seconds spent reviving or switching teams after every 6 faints. Higher penalty favors tankier Pokémon; lower penalty favors glass cannons."
+                  />
                 </label>
                 <select
                   value={relobbyTimeSec}
@@ -313,8 +334,13 @@ export function RaidAttackerRankings({
 
               {/* Mixed Moveset Filter */}
               <div>
-                <label className="block text-[11px] font-semibold text-gray-400 mb-1.5">
-                  Moveset Type Filter
+                <label className="flex items-center gap-1.5 text-[11px] font-semibold text-gray-400 mb-1.5">
+                  <span>Moveset Type Filter</span>
+                  <InfoTooltip
+                    title="Mixed vs. Pure Movesets"
+                    label="About mixed movesets"
+                    text="Allow Mixed includes any attacker where either the fast OR charged move hits the selected type (for example, Shadow Regigigas with Hidden Power + Crush Grip). Switch to Pure Same-Type Only if you want matching moves of one element."
+                  />
                 </label>
                 <button
                   type="button"
@@ -362,7 +388,12 @@ export function RaidAttackerRankings({
                   onChange={(e) => setTypeAffinity(e.target.checked)}
                   className="rounded bg-white/10 border-white/20 text-emerald-400"
                 />
-                <span>Use Type Affinity (Real Raid Boss Matchups &amp; Resistances)</span>
+                <span>Use Type Affinity</span>
+                <InfoTooltip
+                  title="Type Affinity (Boss Matchups)"
+                  label="What does Use Type Affinity do?"
+                  text="Does NOT boost your attack damage. Instead, it simulates real released raid bosses weak to the selected type and applies how hard they hit your Pokémon back. Resisting bosses means fewer faints and relobbies, which raises TDO and eDPS (taking super-effective hits lowers them)."
+                />
               </label>
 
               <label className="flex items-center gap-2 cursor-pointer hover:text-white">
@@ -372,7 +403,12 @@ export function RaidAttackerRankings({
                   onChange={(e) => setIncludeShadows(e.target.checked)}
                   className="rounded bg-white/10 border-white/20 text-yellow-400"
                 />
-                <span>Include Shadows (+20% Atk / −17% Def)</span>
+                <span>Include Shadows</span>
+                <InfoTooltip
+                  title="Shadow Pokémon Multiplier"
+                  label="About Shadow bonus"
+                  text="Uses exact Pokémon GO GameMaster multipliers: 1.2× Attack (+20%) and 5/6 Defense (~0.833×, −16.7%). Shadows deal huge DPS while fainting faster."
+                />
               </label>
 
               <label className="flex items-center gap-2 cursor-pointer hover:text-white">
@@ -392,7 +428,12 @@ export function RaidAttackerRankings({
                   onChange={(e) => setShowUnreleased(e.target.checked)}
                   className="rounded bg-white/10 border-white/20 text-amber-400"
                 />
-                <span>Show Unreleased Pokémon (projected rankings with confirmed moves)</span>
+                <span>Show Unreleased Pokémon</span>
+                <InfoTooltip
+                  title="Projected Rankings"
+                  label="About Show Unreleased Pokémon"
+                  text="Adds upcoming or unreleased forms with confirmed GameMaster movesets so you can preview where they'll land. Type Affinity stays locked to released bosses so released Pokémon DPS never shifts."
+                />
               </label>
 
               <Link
@@ -463,33 +504,68 @@ export function RaidAttackerRankings({
               <th className="pb-3 pr-4">Charged Attack</th>
               <th
                 onClick={() => setSortBy("edps")}
-                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white", sortBy === "edps" && "text-emerald-400")}
+                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white whitespace-nowrap", sortBy === "edps" && "text-emerald-400")}
               >
-                eDPS {sortBy === "edps" && "↓"}
+                <span className="inline-flex items-center gap-1 justify-end">
+                  eDPS {sortBy === "edps" && "↓"}
+                  <InfoTooltip
+                    title="Effective DPS (eDPS)"
+                    label="About eDPS"
+                    text="Real-world raid damage per second after counting fainting time and relobbies (15,000 HP ÷ total Time To Win). The best overall metric for raid speed."
+                  />
+                </span>
               </th>
               <th
                 onClick={() => setSortBy("dps")}
-                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white", sortBy === "dps" && "text-yellow-400")}
+                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white whitespace-nowrap", sortBy === "dps" && "text-yellow-400")}
               >
-                DPS {sortBy === "dps" && "↓"}
+                <span className="inline-flex items-center gap-1 justify-end">
+                  DPS {sortBy === "dps" && "↓"}
+                  <InfoTooltip
+                    title="Damage Per Second (DPS)"
+                    label="About DPS"
+                    text="Average damage dealt per second while alive, ignoring relobby delays."
+                  />
+                </span>
               </th>
               <th
                 onClick={() => setSortBy("tdo")}
-                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white", sortBy === "tdo" && "text-yellow-400")}
+                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white whitespace-nowrap", sortBy === "tdo" && "text-yellow-400")}
               >
-                TDO {sortBy === "tdo" && "↓"}
+                <span className="inline-flex items-center gap-1 justify-end">
+                  TDO {sortBy === "tdo" && "↓"}
+                  <InfoTooltip
+                    title="Total Damage Output (TDO)"
+                    label="About TDO"
+                    text="Total damage a single Pokémon deals before fainting (DPS × survival time). Measures bulk & efficiency."
+                  />
+                </span>
               </th>
               <th
                 onClick={() => setSortBy("ttw")}
-                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white", sortBy === "ttw" && "text-yellow-400")}
+                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white whitespace-nowrap", sortBy === "ttw" && "text-yellow-400")}
               >
-                TTW {sortBy === "ttw" && "↑"}
+                <span className="inline-flex items-center gap-1 justify-end">
+                  TTW {sortBy === "ttw" && "↑"}
+                  <InfoTooltip
+                    title="Time To Win (TTW)"
+                    label="About TTW"
+                    text="Estimated solo seconds to deal 15,000 damage (including fainting and relobbies). Lower is faster."
+                  />
+                </span>
               </th>
               <th
                 onClick={() => setSortBy("faints")}
-                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white", sortBy === "faints" && "text-yellow-400")}
+                className={cn("pb-3 pr-3 text-right cursor-pointer hover:text-white whitespace-nowrap", sortBy === "faints" && "text-yellow-400")}
               >
-                Faints {sortBy === "faints" && "↑"}
+                <span className="inline-flex items-center gap-1 justify-end">
+                  Faints {sortBy === "faints" && "↑"}
+                  <InfoTooltip
+                    title="Estimated Faints"
+                    label="About Faints"
+                    text="How many times this Pokémon would faint dealing 15,000 total boss damage."
+                  />
+                </span>
               </th>
               <th className="pb-3 text-right">% of Best</th>
             </tr>

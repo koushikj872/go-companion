@@ -442,4 +442,33 @@ test("Hidden Power is modeled as 16 variable types (excl. Normal & Fairy) across
   );
 });
 
+// 13) Exact GameMaster Shadow DEF (5/6), mixed moveset qualification & grouped Nav
+test("Shadow DEF uses exact GameMaster 5/6 multiplier, mixed movesets check fast+charged, Nav surfaces Attackers & Eggs", () => {
+  const gm = JSON.parse(readFileSync(join(ROOT, "src/data/GAME_MASTER.json"), "utf8"));
+  const bs = gm.find((e) => e?.data?.battleSettings)?.data?.battleSettings;
+  assert.ok(bs, "Missing battleSettings in GAME_MASTER.json");
+  assert.equal(bs.shadowPokemonAttackBonusMultiplier, 1.2);
+  assert.ok(Math.abs(bs.shadowPokemonDefenseBonusMultiplier - 5 / 6) < 1e-6);
+
+  assert.equal(
+    /isShadow\s*\?\s*0\.8\b/.test(raidSrc),
+    false,
+    "raid-tiering.ts must use 5 / 6 Shadow DEF instead of 0.8"
+  );
+  assert.ok(
+    raidSrc.includes("f.type !== selectedType) && c.type !== selectedType"),
+    "raid-tiering.ts must qualify mixed movesets by either fast or charged move type"
+  );
+  assert.equal(
+    /isShadow\s*\?\s*0\.8\b/.test(gymSrc),
+    false,
+    "gym-eligibility.ts must use 5 / 6 Shadow DEF instead of 0.8"
+  );
+  const navSrc = readFileSync(join(ROOT, "src/components/Nav.tsx"), "utf8");
+  assert.ok(
+    navSrc.includes("/db/best/raid-attackers") && navSrc.includes("/eggs"),
+    "Nav.tsx must link directly to Top Raid Attackers and Egg Pool Updates"
+  );
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

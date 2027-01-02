@@ -149,7 +149,8 @@ export function computeGymDefenders(
     if (!includeShadows && p.isShadow) continue;
 
     const effectiveAtk = (p.baseAttack + 15) * cpm * (p.isShadow ? 1.2 : 1.0);
-    const effectiveDef = (p.baseDefense + 15) * cpm * (p.isShadow ? 0.8 : 1.0);
+    // Exact GameMaster shadowPokemonDefenseBonusMultiplier = 5/6 (~0.8333, -16.7% DEF)
+    const effectiveDef = (p.baseDefense + 15) * cpm * (p.isShadow ? 5 / 6 : 1.0);
     const baseHp = Math.max(10, Math.floor((p.baseStamina + 15) * cpm));
     const gymHp = baseHp * 2;
     const bulk = (effectiveDef * gymHp) / 1000;

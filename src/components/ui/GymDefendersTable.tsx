@@ -6,6 +6,7 @@ import { useGameData } from "@/lib/data/use-game-data";
 import { computeGymDefenders, GymDefenderTier } from "@/lib/data/gym-eligibility";
 import { isUntypedHiddenPower } from "@/lib/data/raid-tiering";
 import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
+import { InfoTooltip } from "@/components/ui/InfoTooltip";
 import { cn } from "@/lib/utils";
 
 const TIER_STYLES: Record<GymDefenderTier, string> = {
@@ -106,7 +107,7 @@ export function GymDefendersTable() {
             onChange={(e) => setIncludeShadows(e.target.checked)}
             className="rounded bg-white/10 border-white/20 text-purple-400"
           />
-          <span>Include Shadows (0.8× DEF penalty)</span>
+          <span>Include Shadows (0.833× DEF penalty)</span>
         </label>
       </section>
 
@@ -125,11 +126,56 @@ export function GymDefendersTable() {
                 <th className="pb-2.5 pr-3">Pokémon</th>
                 <th className="pb-2.5 pr-3">Best Defensive Moves</th>
                 <th className="pb-2.5 pr-3 text-right">CP (Lv.{level})</th>
-                <th className="pb-2.5 pr-3 text-right">Gym HP</th>
-                <th className="pb-2.5 pr-3 text-right">Bulk</th>
-                <th className="pb-2.5 pr-3 text-right">Def DPS</th>
-                <th className="pb-2.5 pr-3 text-right">Tank Score</th>
-                <th className="pb-2.5">Decay</th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    Gym HP
+                    <InfoTooltip
+                      title="Doubled Gym HP"
+                      label="About Gym HP"
+                      text="Defending Pokémon in Gyms automatically have 2× their normal HP."
+                    />
+                  </span>
+                </th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    Bulk
+                    <InfoTooltip
+                      title="Defender Bulk"
+                      label="About Bulk"
+                      text="Defense × Gym HP ÷ 1,000. Measures how long a defender stalls attackers."
+                    />
+                  </span>
+                </th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    Def DPS
+                    <InfoTooltip
+                      title="Defender AI DPS"
+                      label="About Def DPS"
+                      text="Damage output factoring in the ~2-second Gym AI delay between attacks."
+                    />
+                  </span>
+                </th>
+                <th className="pb-2.5 pr-3 text-right whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 justify-end">
+                    Tank Score
+                    <InfoTooltip
+                      title="Tank Score Formula"
+                      label="About Tank Score"
+                      text="Bulk × (0.70 + 0.30 × DefDPS / MaxDefDPS), normalized across all eligible defenders so walls lead while threatening tanks earn fair credit."
+                    />
+                  </span>
+                </th>
+                <th className="pb-2.5 whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1">
+                    Decay
+                    <InfoTooltip
+                      title="Motivation Decay"
+                      label="About CP Decay"
+                      text="Defenders at 3000+ CP lose motivation much faster (~10%/hr) than those under 2000 CP (~1–3%/hr)."
+                    />
+                  </span>
+                </th>
               </tr>
             </thead>
             <tbody>

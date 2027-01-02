@@ -28,6 +28,8 @@ export function PokedexBrowser() {
   const [includeShadow, setIncludeShadow] = useState(false);
   const [includeMax, setIncludeMax] = useState(false);
   const [maxOnly, setMaxOnly] = useState(false);
+  const [megaOnly, setMegaOnly] = useState(false);
+  const [shinyOnly, setShinyOnly] = useState(false);
   const [releaseFilter, setReleaseFilter] = useState<"all" | "released" | "unreleased">("all");
   const [ready, setReady] = useState(false);
 
@@ -40,6 +42,8 @@ export function PokedexBrowser() {
     const gen = params.get("gen");
     setSelectedGen(gen ? parseInt(gen, 10) : undefined);
     setIncludeShadow(params.get("shadow") === "1");
+    setMegaOnly(params.get("mega") === "1");
+    setShinyOnly(params.get("shiny") === "1");
     const maxParam = params.get("max");
     if (maxParam === "only") {
       setMaxOnly(true);
@@ -74,22 +78,26 @@ export function PokedexBrowser() {
     if (selectedType) params.set("type", selectedType);
     if (selectedGen) params.set("gen", String(selectedGen));
     if (includeShadow) params.set("shadow", "1");
+    if (megaOnly) params.set("mega", "1");
+    if (shinyOnly) params.set("shiny", "1");
     if (maxOnly) params.set("max", "only");
     else if (includeMax) params.set("max", "1");
     if (releaseFilter !== "all") params.set("release", releaseFilter);
     const qs = params.toString();
     const url = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [ready, query, selectedType, selectedGen, includeShadow, includeMax, maxOnly, releaseFilter]);
+  }, [ready, query, selectedType, selectedGen, includeShadow, megaOnly, shinyOnly, includeMax, maxOnly, releaseFilter]);
 
   const filtered = useMemo(() => {
     if (!pokemon) return [];
     return pokemon.filter((p) => {
       if (maxOnly && !(p.isDynamax || p.isGigantamax)) return false;
+      if (megaOnly && !p.isMega) return false;
+      if (shinyOnly && !p.shinyAvailable) return false;
       // Shadow & Dynamax/Gigantamax forms are hidden from the default browse
       // list unless searching or explicitly toggled (or browsing Unreleased Only).
-      if (p.isShadow && !query && !includeShadow && releaseFilter !== "unreleased") return false;
-      if ((p.isDynamax || p.isGigantamax) && !query && !includeMax && !maxOnly && releaseFilter !== "unreleased") return false;
+      if (p.isShadow && !query && !includeShadow && !shinyOnly && releaseFilter !== "unreleased") return false;
+      if ((p.isDynamax || p.isGigantamax) && !query && !includeMax && !maxOnly && !shinyOnly && releaseFilter !== "unreleased") return false;
       if (releaseFilter === "released" && p.releaseStatus !== "released") return false;
       if (releaseFilter === "unreleased" && p.releaseStatus !== "unreleased") return false;
       if (selectedType && !p.types.includes(selectedType)) return false;
@@ -99,7 +107,7 @@ export function PokedexBrowser() {
       }
       return true;
     });
-  }, [pokemon, query, selectedType, selectedGen, includeShadow, includeMax, releaseFilter]);
+  }, [pokemon, query, selectedType, selectedGen, includeShadow, includeMax, maxOnly, megaOnly, shinyOnly, releaseFilter]);
 
   const basePokemonCount = useMemo(
     () => (pokemon ?? []).filter((p) => !p.isShadow && !p.isDynamax && !p.isGigantamax).length,
@@ -115,7 +123,7 @@ export function PokedexBrowser() {
     [pokemon]
   );
 
-  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || maxOnly || releaseFilter !== "all");
+  const hasFilters = Boolean(query || selectedType || selectedGen || includeShadow || includeMax || maxOnly || megaOnly || shinyOnly || releaseFilter !== "all");
 
   const resetFilters = () => {
     setQuery("");
@@ -124,6 +132,8 @@ export function PokedexBrowser() {
     setIncludeShadow(false);
     setIncludeMax(false);
     setMaxOnly(false);
+    setMegaOnly(false);
+    setShinyOnly(false);
     setReleaseFilter("all");
   };
 
@@ -131,16 +141,26 @@ export function PokedexBrowser() {
     <div className="container-main py-8">
       <div className="mb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="section-title">{maxOnly ? "Max Pokédex (Dynamax & Gigantamax)" : "Pokédex"}</h1>
+          <h1 className="section-title">
+            {maxOnly
+              ? "Max Pokédex (Dynamax & Gigantamax)"
+              : megaOnly
+              ? "Mega & Primal Pokédex"
+              : shinyOnly
+              ? "Shiny-Available Pokédex"
+              : "Pokédex"}
+          </h1>
           <div className="flex gap-2 text-xs">
             <button
               type="button"
               onClick={() => {
                 setMaxOnly(false);
                 setIncludeMax(false);
+                setMegaOnly(false);
+                setShinyOnly(false);
               }}
               className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
-                !maxOnly
+                !maxOnly && !megaOnly && !shinyOnly
                   ? "bg-yellow-400 text-slate-950 border-yellow-400"
                   : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
               }`}
@@ -153,6 +173,8 @@ export function PokedexBrowser() {
                 setMaxOnly(true);
                 setIncludeMax(true);
                 setIncludeShadow(false);
+                setMegaOnly(false);
+                setShinyOnly(false);
               }}
               className={`px-3 py-1.5 rounded-lg border font-semibold cursor-pointer transition-colors ${
                 maxOnly
