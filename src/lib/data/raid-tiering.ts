@@ -203,10 +203,22 @@ const NON_BUDGET_DEX = new Set([
   888, 889, 890, 891, 892, 893, 894, 895, 896, 897, 898, 905,
 ]);
 
+export const APEX_MOVE_IDS = new Set([
+  "AEROBLAST_PLUS",
+  "AEROBLAST_PLUS_PLUS",
+  "SACRED_FIRE_PLUS",
+  "SACRED_FIRE_PLUS_PLUS",
+]);
+
+export function isApexMoveId(moveId: string): boolean {
+  return APEX_MOVE_IDS.has(moveId);
+}
+
 export function isMegaPlusMoveId(moveId: string): boolean {
   if (!moveId || typeof moveId !== "string") return false;
-  // Mega Plus moves are exclusive to Mega/Primal forms.
-  // Catches _PLUS and _PLUS_PLUS variants (e.g., DELPHOX_MEGA_PLUS, SACRED_FIRE_PLUS_PLUS).
+  // Apex Shadow/Purified moves (+/++) have fixed power and are NOT Mega Tier 4 scaling moves.
+  if (APEX_MOVE_IDS.has(moveId)) return false;
+  // Mega Plus moves are exclusive to Mega/Primal forms (e.g., DELPHOX_MEGA_PLUS, STARMIE_MEGA_PLUS).
   return moveId.endsWith("_PLUS") || moveId.endsWith("_PLUS_PLUS");
 }
 
@@ -413,6 +425,7 @@ export function computeRaidAttackers(
       .filter((m): m is Move => {
         if (!m || m.isMaxMove || m.id === "FRUSTRATION" || m.power <= 0) return false;
         if (!p.isMega && isMegaPlusMoveId(m.id)) return false;
+        if (!p.isApex && isApexMoveId(m.id)) return false;
         return true;
       });
 
@@ -882,6 +895,7 @@ export function computeBossCounters(
       .filter((m): m is Move => {
         if (!m || m.isMaxMove || m.id === "FRUSTRATION" || m.power <= 0) return false;
         if (!p.isMega && isMegaPlusMoveId(m.id)) return false;
+        if (!p.isApex && isApexMoveId(m.id)) return false;
         return true;
       });
 

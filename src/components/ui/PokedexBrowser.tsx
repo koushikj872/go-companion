@@ -91,6 +91,7 @@ export function PokedexBrowser() {
   const filtered = useMemo(() => {
     if (!pokemon) return [];
     return pokemon.filter((p) => {
+      if (p.hideFromPokedex) return false;
       if (maxOnly && !(p.isDynamax || p.isGigantamax)) return false;
       if (megaOnly && !p.isMega) return false;
       if (shinyOnly && !p.shinyAvailable) return false;

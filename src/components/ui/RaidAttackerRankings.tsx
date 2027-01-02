@@ -647,6 +647,11 @@ export function RaidAttackerRankings({
                               Primal
                             </span>
                           )}
+                          {p.isApex && (
+                            <span className="text-[10px] px-1 py-0.2 rounded font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50">
+                              Apex
+                            </span>
+                          )}
                           {p.releaseStatus === "unreleased" && p.releaseDate && (
                             <span className="text-[9px] px-1 py-0.5 rounded font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/40 whitespace-nowrap">
                               Upcoming · {p.releaseDate}

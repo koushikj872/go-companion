@@ -484,4 +484,38 @@ test("InfoTooltip prevents nowrap overflow and sw.js has no missing /favicon.ico
   assert.ok(swSrc.includes("/icon.png"), "sw.js should precache generated /icon.png");
 });
 
+// 15) Unreleased Type: Null / Silvally / Galarian Zen, Minior Core, and Apex Lugia/Ho-Oh
+test("Unreleased overrides, Minior Core stats, and Apex Shadow/Purified Lugia & Ho-Oh are exact", () => {
+  const typeNull = byId.get("type_null");
+  const silvally = byId.get("silvally");
+  const galZen = byId.get("darmanitan-darmanitan_galarian_zen");
+  assert.ok(typeNull && silvally && galZen, "Missing Type: Null, Silvally, or Galarian Darmanitan (Zen)");
+  assert.equal(typeNull.releaseStatus, "unreleased", "Type: Null must be unreleased");
+  assert.equal(silvally.releaseStatus, "unreleased", "Silvally must be unreleased");
+  assert.equal(galZen.releaseStatus, "unreleased", "Galarian Darmanitan (Zen) must be unreleased");
+  assert.equal(byId.get("overqwil-shadow")?.releaseStatus, "unreleased", "Shadow Overqwil stays unreleased");
+
+  const miniorMeteor = byId.get("minior");
+  const miniorCore = byId.get("minior-core");
+  assert.ok(miniorMeteor && miniorCore, "Missing Minior Meteor or Core form");
+  assert.deepEqual([miniorMeteor.baseAttack, miniorMeteor.baseDefense, miniorMeteor.baseStamina], [116, 194, 155]);
+  assert.deepEqual([miniorCore.baseAttack, miniorCore.baseDefense, miniorCore.baseStamina], [218, 131, 155]);
+
+  const apexSL = byId.get("lugia-apex_shadow");
+  const apexPL = byId.get("lugia-apex_purified");
+  const apexSH = byId.get("ho_oh-apex_shadow");
+  const apexPH = byId.get("ho_oh-apex_purified");
+  assert.ok(apexSL && apexPL && apexSH && apexPH, "Missing Apex Lugia/Ho-Oh forms");
+  assert.ok(apexSL.chargedMoveIds.includes("AEROBLAST_PLUS") && !apexSL.hideFromPokedex);
+  assert.ok(apexPL.chargedMoveIds.includes("AEROBLAST_PLUS_PLUS") && apexPL.hideFromPokedex === true);
+  assert.ok(apexSH.chargedMoveIds.includes("SACRED_FIRE_PLUS") && !apexSH.hideFromPokedex);
+  assert.ok(apexPH.chargedMoveIds.includes("SACRED_FIRE_PLUS_PLUS") && apexPH.hideFromPokedex === true);
+
+  assert.equal(byId.get("lugia")?.chargedMoveIds.includes("AEROBLAST_PLUS_PLUS"), false);
+  assert.equal(byId.get("lugia-shadow")?.chargedMoveIds.includes("AEROBLAST_PLUS"), false);
+  assert.equal(byId.get("ho_oh")?.chargedMoveIds.includes("SACRED_FIRE_PLUS_PLUS"), false);
+  assert.equal(byId.get("ho_oh-shadow")?.chargedMoveIds.includes("SACRED_FIRE_PLUS"), false);
+  assert.ok(raidSrc.includes("APEX_MOVE_IDS"), "raid-tiering.ts must separate Apex moves from Mega Plus scaling");
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

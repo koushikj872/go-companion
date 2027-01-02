@@ -15,7 +15,7 @@ import { MaxMoveViewer } from "@/components/ui/MaxMoveViewer";
 import { TypeMatchupChart } from "@/components/ui/TypeMatchupChart";
 import { TypeBadge, VariableTypeBadge } from "@/components/ui/TypeBadge";
 import { getCP } from "@/lib/data/cp-multipliers";
-import { HIDDEN_POWER_ID, computeRaidAttackers } from "@/lib/data/raid-tiering";
+import { HIDDEN_POWER_ID, computeRaidAttackers, isApexMoveId, isMegaPlusMoveId } from "@/lib/data/raid-tiering";
 import { Move, PokemonFormSummary } from "@/lib/data/types";
 
 interface Props {
@@ -106,15 +106,13 @@ export default async function PokemonDetailPage({ params }: Props) {
   }
   const fastMoves = getMovesByIds(allFastMoveIds);
   const chargedMoves = getMovesByIds(allChargedMoveIds).filter((m) => {
-    if (!pokemon.isMega && (m.id.endsWith("_PLUS") || m.id.endsWith("_PLUS_PLUS"))) {
-      return false;
-    }
+    if (!pokemon.isMega && isMegaPlusMoveId(m.id)) return false;
+    if (!pokemon.isApex && isApexMoveId(m.id)) return false;
     return true;
   });
   const specialMoves = getMovesByIds(pokemon.specialMoveIds || []).filter((m) => {
-    if (!pokemon.isMega && (m.id.endsWith("_PLUS") || m.id.endsWith("_PLUS_PLUS"))) {
-      return false;
-    }
+    if (!pokemon.isMega && isMegaPlusMoveId(m.id)) return false;
+    if (!pokemon.isApex && isApexMoveId(m.id)) return false;
     return true;
   });
   const specialMoveIdSet = new Set(pokemon.specialMoveIds || []);
@@ -180,9 +178,14 @@ export default async function PokemonDetailPage({ params }: Props) {
         </span>
         <span>/</span>
         <span className="text-white">{pokemon.name}</span>
+        {pokemon.isApex && (
+          <span className="text-amber-300 text-xs font-bold border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 rounded ml-1.5">
+            Apex
+          </span>
+        )}
         {pokemon.releaseStatus === "unreleased" && (
           <span className="text-red-400 text-xs font-bold border border-red-500/30 bg-red-500/10 px-1.5 py-0.5 rounded ml-2" title="Unreleased in Pokémon GO">
-            Unreleased
+            Unreleased{pokemon.releaseDate ? ` · ${pokemon.releaseDate}` : ""}
           </span>
         )}
       </nav>
@@ -324,6 +327,72 @@ export default async function PokemonDetailPage({ params }: Props) {
               immunities={pokemon.typeMatchups?.immunities}
             />
           </section>
+
+          {/* Minior Shields Down Form Change & 7 Core Colors */}
+          {pokemon.pokedexNumber === 774 && (
+            <section className="card border border-sky-400/30 bg-sky-950/15 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+                    <span>☄️</span>
+                    <span>Shields Down: Meteor ↔ Core Forms (PvP Stat Shift)</span>
+                  </h2>
+                  <p className="text-xs text-gray-300 mt-1">
+                    Minior enters PvP in its defensive <strong>Meteor Form</strong> and transforms irreversibly into <strong>Core Form</strong> below 50% HP. All 7 color cores share identical stats, typing, and moves in Pokémon GO.
+                  </p>
+                </div>
+                <div className="flex gap-2 text-xs">
+                  <Link href="/pokedex/minior" className="btn-secondary py-1.5 px-3">
+                    Meteor Form
+                  </Link>
+                  <Link href="/pokedex/minior-core" className="btn-primary py-1.5 px-3">
+                    Core Form (GL #160)
+                  </Link>
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-slate-900/70 border border-white/10">
+                  <div className="font-bold text-amber-300 mb-1">Meteor Form (Start of Battle)</div>
+                  <p className="font-mono text-white">ATK 116 / DEF 194 / STA 155</p>
+                  <p className="text-gray-400 mt-1">High bulk lets Minior safely farm energy with Rollout.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-slate-900/70 border border-sky-400/30">
+                  <div className="font-bold text-sky-300 mb-1">Core Form (&lt;50% HP · PvPoke GL #160 / UL #431)</div>
+                  <p className="font-mono text-white">ATK 218 (+102) / DEF 131 (−63) / STA 155</p>
+                  <p className="text-gray-400 mt-1">High attack turns Acrobatics / Power Gem into closing nukes.</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                {[
+                  { name: "Red", id: 10136, dot: "bg-rose-500" },
+                  { name: "Orange", id: 10137, dot: "bg-orange-400" },
+                  { name: "Yellow", id: 10138, dot: "bg-yellow-400" },
+                  { name: "Green", id: 10139, dot: "bg-emerald-400" },
+                  { name: "Blue", id: 10140, dot: "bg-sky-400" },
+                  { name: "Indigo", id: 10141, dot: "bg-indigo-500" },
+                  { name: "Violet", id: 10142, dot: "bg-violet-400" },
+                ].map((c) => (
+                  <div
+                    key={c.id}
+                    className="p-2 rounded-xl bg-slate-900/60 border border-white/10 text-center"
+                  >
+                    <img
+                      src={`${POKEAPI_SPRITE_BASE}/${c.id}.png`}
+                      alt={`Minior ${c.name} Core`}
+                      loading="lazy"
+                      className="w-12 h-12 mx-auto object-contain"
+                    />
+                    <div className="mt-1 flex items-center justify-center gap-1 text-[10px] text-gray-200 font-semibold">
+                      <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
+                      <span>{c.name}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Special / Signature / Condition-Locked Moves */}
           {specialMoves.length > 0 && (

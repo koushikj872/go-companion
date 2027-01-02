@@ -9,6 +9,8 @@ import {
   HIDDEN_POWER_ID,
   HIDDEN_POWER_TYPES,
   createHiddenPowerVariant,
+  isApexMoveId,
+  isMegaPlusMoveId,
   isUntypedHiddenPower,
   isValidHiddenPowerType,
 } from "@/lib/data/raid-tiering";
@@ -150,7 +152,10 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
       return makeFallbackMove(id);
     }).filter((m): m is Move => {
       if (!m || m.isMaxMove) return false;
-      if (!pokemon.isMega && (m.id.endsWith("_PLUS") || m.id.endsWith("_PLUS_PLUS"))) {
+      if (!pokemon.isMega && isMegaPlusMoveId(m.id)) {
+        return false;
+      }
+      if (!pokemon.isApex && isApexMoveId(m.id)) {
         return false;
       }
       return true;
@@ -236,7 +241,7 @@ export function MovesetAnalyzer({ pokemon, moves, maxBattleData }: MovesetAnalyz
       const fEPS = fe / tFast;
 
       const tCharged = procDur(c.durationMs);
-      const isPlus = pokemon.isMega && (c.id.endsWith("_PLUS") || c.id.endsWith("_PLUS_PLUS"));
+      const isPlus = pokemon.isMega && isMegaPlusMoveId(c.id);
       const cPwr = procPwr(c.power, c.durationMs, isPlus ? megaMultiplier : 1.0);
       const stabCharged = types.includes(c.type) ? 1.2 : 1.0;
       const isWeatherCharged = boostedTypes.includes(c.type);

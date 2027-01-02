@@ -87,6 +87,8 @@ export interface Pokemon {
   isDynamax: boolean;
   isGigantamax?: boolean;
   isGigantamaxEligible?: boolean;
+  isApex?: boolean;
+  hideFromPokedex?: boolean;
   maxBattleData?: {
     maxAttackMoveId: string;
     maxAttackType: PokemonType;

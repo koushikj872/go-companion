@@ -78,10 +78,11 @@ const NAV_GROUPS: NavGroup[] = [
   {
     id: "tools",
     label: "Tools",
-    matchPrefixes: ["/iv-calculator", "/tools"],
+    matchPrefixes: ["/iv-calculator", "/tools", "/credits"],
     items: [
       { href: "/iv-calculator", label: "IV Calculator", desc: "Reverse CP/HP/Dust & PvP IV Rank #1–#4096", icon: "🧮" },
       { href: "/tools", label: "Search Strings & Checklists", desc: "Safe cleanup strings & catch trackers", icon: "🧰" },
+      { href: "/credits", label: "Credits & Data Sources", desc: "Community datasets & acknowledgments", icon: "🙏" },
     ],
   },
 ];

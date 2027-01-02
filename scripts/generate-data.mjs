@@ -1884,7 +1884,7 @@ async function main() {
       condition: "Apex Shadow Ho-Oh exclusive (Masterwork Research). 135 Power.",
       isAdventureEffect: false,
       shadowOnly: true,
-      pokemon: ["ho_oh-shadow"]
+      pokemon: ["ho_oh-apex_shadow"]
     },
     "SACRED_FIRE_PLUS_PLUS": {
       name: "Sacred Fire++",
@@ -1892,7 +1892,7 @@ async function main() {
       condition: "Apex Purified Ho-Oh exclusive. 155 Power.",
       isAdventureEffect: false,
       excludeShadowInherit: true,
-      pokemon: ["ho_oh"]
+      pokemon: ["ho_oh-apex_purified"]
     },
     "AEROBLAST_PLUS": {
       name: "Aeroblast+",
@@ -1900,7 +1900,7 @@ async function main() {
       condition: "Apex Shadow Lugia exclusive (Masterwork Research). 200 Power.",
       isAdventureEffect: false,
       shadowOnly: true,
-      pokemon: ["lugia-shadow"]
+      pokemon: ["lugia-apex_shadow"]
     },
     "AEROBLAST_PLUS_PLUS": {
       name: "Aeroblast++",
@@ -1908,7 +1908,7 @@ async function main() {
       condition: "Apex Purified Lugia exclusive. 225 Power.",
       isAdventureEffect: false,
       excludeShadowInherit: true,
-      pokemon: ["lugia"]
+      pokemon: ["lugia-apex_purified"]
     },
     "PRECIPICE_BLADES": {
       name: "Precipice Blades",
@@ -2347,6 +2347,12 @@ async function main() {
         p.releaseDate = undefined;
       }
     }
+    // Scheduled debut: Pokémon GO Tour: Alola (Feb 19–21, 2027 in-person; Feb 27–28 global)
+    const todayIsoTour = new Date().toISOString().slice(0, 10);
+    if ((p.pokedexNumber === 772 || p.pokedexNumber === 773) && "2027-02-19" > todayIsoTour) {
+      p.releaseStatus = "unreleased";
+      p.releaseDate = "2027-02-19";
+    }
     // Derive in-game shiny availability from live PoGoAPI shiny_pokemon.json + releaseStatus
     if (SHINY_DEXES.size >= 400) {
       p.shinyAvailable = p.releaseStatus === "released" && SHINY_DEXES.has(p.pokedexNumber);
@@ -2680,6 +2686,123 @@ async function main() {
     }
   }
 
+  // Minior (#774): rename Meteor base clearly and add Core Form (identical 218/131/155 stats across all 7 colors)
+  const miniorMeteor = pokemon.find((p) => p.id === "minior");
+  if (miniorMeteor) {
+    miniorMeteor.name = "Minior (Meteor)";
+    miniorMeteor.baseName = "Minior";
+    miniorMeteor.form = "MINIOR_METEOR";
+    if (!pokemon.some((p) => p.id === "minior-core")) {
+      const coreAtk = 218;
+      const coreDef = 131;
+      const coreSta = 155;
+      const coreCp50 = Math.max(
+        10,
+        Math.floor(((coreAtk + 15) * Math.sqrt(coreDef + 15) * Math.sqrt(coreSta + 15) * 0.84029999 * 0.84029999) / 10)
+      );
+      const coreCp51 = Math.max(
+        10,
+        Math.floor(((coreAtk + 15) * Math.sqrt(coreDef + 15) * Math.sqrt(coreSta + 15) * 0.84570001 * 0.84570001) / 10)
+      );
+      pokemon.push({
+        ...miniorMeteor,
+        id: "minior-core",
+        name: "Minior (Core)",
+        baseName: "Minior",
+        form: "MINIOR_CORE",
+        baseAttack: coreAtk,
+        baseDefense: coreDef,
+        baseStamina: coreSta,
+        maxCP: coreCp50,
+        maxCPLevel51: coreCp51,
+        customSpriteUrl: `${POKEAPI_BASE_URL}/10136.png`,
+        releaseStatus: "released",
+      });
+    }
+  }
+
+  // Apex Shadow & Apex Purified Lugia (#249) and Ho-Oh (#250):
+  // - Strip Apex +/++ moves from regular forms so base/regular Shadow aren't overstated.
+  // - Apex Shadow forms appear in Shadow Pokédex entries AND rankings.
+  // - Apex Purified forms set hideFromPokedex: true so they appear in rankings & form switcher only.
+  const APEX_MOVE_LIST = new Set([
+    "AEROBLAST_PLUS",
+    "AEROBLAST_PLUS_PLUS",
+    "SACRED_FIRE_PLUS",
+    "SACRED_FIRE_PLUS_PLUS",
+  ]);
+  for (const p of pokemon) {
+    if (p.pokedexNumber === 249 || p.pokedexNumber === 250) {
+      p.chargedMoveIds = (p.chargedMoveIds || []).filter((id) => !APEX_MOVE_LIST.has(id));
+      p.eliteChargedMoveIds = (p.eliteChargedMoveIds || []).filter((id) => !APEX_MOVE_LIST.has(id));
+      if (p.specialMoveIds) {
+        p.specialMoveIds = p.specialMoveIds.filter((id) => !APEX_MOVE_LIST.has(id));
+      }
+    }
+  }
+  const APEX_DEFS = [
+    {
+      baseId: "lugia-shadow",
+      id: "lugia-apex_shadow",
+      name: "Apex Shadow Lugia",
+      form: "LUGIA_APEX_SHADOW",
+      isShadow: true,
+      hideFromPokedex: false,
+      apexMove: "AEROBLAST_PLUS",
+      replaceMove: "AEROBLAST",
+    },
+    {
+      baseId: "lugia",
+      id: "lugia-apex_purified",
+      name: "Apex Purified Lugia",
+      form: "LUGIA_APEX_PURIFIED",
+      isShadow: false,
+      hideFromPokedex: true,
+      apexMove: "AEROBLAST_PLUS_PLUS",
+      replaceMove: "AEROBLAST",
+    },
+    {
+      baseId: "ho_oh-shadow",
+      id: "ho_oh-apex_shadow",
+      name: "Apex Shadow Ho-Oh",
+      form: "HO_OH_APEX_SHADOW",
+      isShadow: true,
+      hideFromPokedex: false,
+      apexMove: "SACRED_FIRE_PLUS",
+      replaceMove: "SACRED_FIRE",
+    },
+    {
+      baseId: "ho_oh",
+      id: "ho_oh-apex_purified",
+      name: "Apex Purified Ho-Oh",
+      form: "HO_OH_APEX_PURIFIED",
+      isShadow: false,
+      hideFromPokedex: true,
+      apexMove: "SACRED_FIRE_PLUS_PLUS",
+      replaceMove: "SACRED_FIRE",
+    },
+  ];
+  for (const def of APEX_DEFS) {
+    if (pokemon.some((p) => p.id === def.id)) continue;
+    const base = pokemon.find((p) => p.id === def.baseId);
+    if (!base) continue;
+    const charged = Array.from(new Set([...(base.chargedMoveIds || []), def.apexMove]));
+    const special = Array.from(new Set([...(base.specialMoveIds || []), def.apexMove]));
+    pokemon.push({
+      ...base,
+      id: def.id,
+      name: def.name,
+      form: def.form,
+      isShadow: def.isShadow,
+      isApex: true,
+      hideFromPokedex: def.hideFromPokedex || undefined,
+      releaseStatus: "released",
+      chargedMoveIds: charged,
+      specialMoveIds: special,
+      eliteChargedMoveIds: (base.eliteChargedMoveIds || []).filter((id) => id !== def.apexMove),
+    });
+  }
+
   // Sort: by pokedexNumber first, base forms first, megas second, dynamax/gmax third, shadows last
   pokemon.sort((a, b) => {
     if (a.pokedexNumber !== b.pokedexNumber) return a.pokedexNumber - b.pokedexNumber;
@@ -2698,9 +2821,9 @@ async function main() {
     return a.id.localeCompare(b.id);
   });
 
-  // Write to both src/data/processed and public/data/processed
-  const pokemonJson = JSON.stringify(pokemon, null, 2);
-  const movesJson = JSON.stringify(moves, null, 2);
+  // Write minified JSON to keep client downloads fast
+  const pokemonJson = JSON.stringify(pokemon);
+  const movesJson = JSON.stringify(moves);
 
   writeFileSync(POKEMON_OUTPUT, pokemonJson);
   writeFileSync(MOVES_OUTPUT, movesJson);

@@ -180,6 +180,7 @@ export default function RootLayout({
                   <li><Link href="/eggs" className="hover:text-yellow-400">Eggs</Link></li>
                   <li><Link href="/iv-calculator" className="hover:text-yellow-400">IV &amp; PvP Rank Calc</Link></li>
                   <li><Link href="/tools" className="hover:text-yellow-400">Search Strings &amp; Checklists</Link></li>
+                  <li><Link href="/credits" className="hover:text-yellow-400">Credits &amp; Data Sources</Link></li>
                 </ul>
               </div>
             </div>

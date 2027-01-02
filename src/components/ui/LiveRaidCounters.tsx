@@ -734,6 +734,11 @@ export function LiveRaidCounters() {
                         <div className="min-w-0">
                           <div className="font-semibold text-white group-hover:text-yellow-400 transition-colors truncate flex items-center gap-1.5">
                             <span>{row.pokemon.name}</span>
+                            {row.pokemon.isApex && (
+                              <span className="px-1 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[9px] border border-amber-400/40">
+                                Apex
+                              </span>
+                            )}
                             {row.pokemon.releaseStatus === "unreleased" && (
                               <span className="px-1 py-0.5 rounded bg-red-500/20 text-red-300 text-[9px] border border-red-500/30">
                                 Unrel.
