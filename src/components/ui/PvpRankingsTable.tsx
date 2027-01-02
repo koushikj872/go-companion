@@ -330,18 +330,28 @@ export function PvpRankingsTable({
             <tbody className="divide-y divide-white/5">
               {displayed.map((r, i) => {
                 const isExpanded = expandedId === r.speciesId;
+                const linkDexId = r.pokedexId || (r.id === "minior-core" ? "minior-core" : null);
+                const spriteSrc =
+                  r.id === "minior-core"
+                    ? "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/10136.png"
+                    : r.spriteUrl;
                 return (
                   <Fragment key={`${r.speciesId}-${i}`}>
                     <tr
                       onClick={() => setExpandedId(isExpanded ? null : r.speciesId)}
                       className="hover:bg-white/5 transition-colors cursor-pointer"
                     >
-                      <td className="py-3 px-4 font-mono text-gray-400">{i + 1}</td>
+                      <td
+                        className="py-3 px-4 font-mono text-gray-300 font-semibold"
+                        title={`Global ${activeCatMeta.label} Rank #${r.activeRank}`}
+                      >
+                        #{r.activeRank}
+                      </td>
                       <td className="py-3 pr-4">
                         <div className="flex items-center gap-3">
-                          {r.spriteUrl ? (
+                          {spriteSrc ? (
                             <img
-                              src={r.spriteUrl}
+                              src={spriteSrc}
                               alt={r.name}
                               width={36}
                               height={36}
@@ -353,9 +363,9 @@ export function PvpRankingsTable({
                           )}
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              {r.pokedexId ? (
+                              {linkDexId ? (
                                 <Link
-                                  href={`/pokedex/${r.pokedexId}`}
+                                  href={`/pokedex/${linkDexId}`}
                                   onClick={(e) => e.stopPropagation()}
                                   className={cn(
                                     "font-semibold hover:underline",

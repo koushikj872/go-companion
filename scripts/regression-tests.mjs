@@ -518,4 +518,16 @@ test("Unreleased overrides, Minior Core stats, and Apex Shadow/Purified Lugia & 
   assert.ok(raidSrc.includes("APEX_MOVE_IDS"), "raid-tiering.ts must separate Apex moves from Mega Plus scaling");
 });
 
+// 16) PvP global rank preserved during search & Credits accuracy
+test("PvpRankingsTable preserves global activeRank on search and Credits omits GO Hub / non-commercial", () => {
+  const pvpUi = readFileSync(join(ROOT, "src/components/ui/PvpRankingsTable.tsx"), "utf8");
+  assert.ok(pvpUi.includes("#{r.activeRank}"), "PvpRankingsTable must render r.activeRank, not filtered index");
+  assert.equal(pvpUi.includes(">{i + 1}<"), false, "PvpRankingsTable must not display filtered index {i + 1}");
+
+  const creditsSrc = readFileSync(join(ROOT, "src/app/credits/page.tsx"), "utf8");
+  assert.equal(/GO Hub/i.test(creditsSrc), false, "Credits must not list GO Hub");
+  assert.equal(/non-commercial/i.test(creditsSrc), false, "Credits must not say non-commercial");
+  assert.ok(creditsSrc.includes("GameInfo"), "Credits must credit GameInfo");
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

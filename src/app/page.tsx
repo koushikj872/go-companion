@@ -341,37 +341,8 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Tier Lists */}
-        <section className="py-8 bg-slate-900/50 border-y border-white/5">
-          <div className="container-main">
-            <h2 className="text-2xl font-bold mb-6 text-center">Quick Access</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <Link href="/db/best/raid-attackers" className="card p-6 text-center group">
-                <div className="text-4xl mb-3">⚔️</div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Best Attackers</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">Raid Attackers Tier List ranked by eDPS, DPS, and TDO</p>
-              </Link>
-              <Link href="/db/best/gym-defenders" className="card p-6 text-center group">
-                <div className="text-4xl mb-3">🛡️</div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Gym Defenders</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">Eligible gym tanks ranked by doubled HP, bulk &amp; AI DPS</p>
-              </Link>
-              <Link href="/db/best/great-league" className="card p-6 text-center group">
-                <div className="text-4xl mb-3">🏆</div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Great League</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">PvP Great League Tier List for 1500 CP cap</p>
-              </Link>
-              <Link href="/type-chart" className="card p-6 text-center group">
-                <div className="text-4xl mb-3">📊</div>
-                <h3 className="text-xl font-bold mb-2 group-hover:text-yellow-400 transition-colors">Type Chart</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">Interactive 18×18 Pokémon GO multiplier matrix</p>
-              </Link>
-            </div>
-          </div>
-        </section>
-
         {/* Legendary/Mythical Pokemon Section */}
-        <section className="py-8">
+        <section className="py-8 bg-slate-900/35 border-t border-white/10">
           <div className="container-main">
             <h2 className="text-2xl font-bold mb-2">Legendary &amp; Mythical Pokémon</h2>
             <p className="text-gray-400 mb-6">The most powerful Pokémon in the game</p>
@@ -461,26 +432,6 @@ export default function HomePage() {
                   </Link>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* About Data */}
-        <section className="py-8 bg-slate-900/50 border-t border-white/10">
-          <div className="container-main text-center">
-            <h2 className="text-2xl font-bold mb-4">About the Data</h2>
-            <p className="text-gray-400 max-w-2xl mx-auto mb-8">
-              All data is sourced directly from the official Pokémon GO GameMaster and other publicly available APIs. 
-              This site is not affiliated with Niantic, The Pokémon Company, or Nintendo.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500">
-              <a href="https://github.com/PokeMiners/game_masters" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PokeMiners GameMaster</a>
-              <span>•</span>
-              <a href="https://pokeapi.co" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PokeAPI</a>
-              <span>•</span>
-              <a href="https://github.com/pvpoke" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PvPoke</a>
-              <span>•</span>
-              <a href="https://pogoapi.net" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:underline">PoGoAPI</a>
             </div>
           </div>
         </section>

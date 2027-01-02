@@ -39,7 +39,7 @@ const DATA_SOURCES = [
     badge: "Shiny Data",
   },
   {
-    name: "Pokémon GO Hub & GameInfo",
+    name: "Pokémon GO Info (GameInfo)",
     url: "https://pokemon.gameinfo.io",
     role: "Post-GameMaster move pools, Mega Plus (+) move tracking, and cross-checking live move rebalances.",
     badge: "Moves",
@@ -127,7 +127,7 @@ export default function CreditsPage() {
       <section className="card p-5 space-y-2 border-amber-500/25 bg-amber-500/[0.04] text-xs text-gray-300 leading-relaxed">
         <h2 className="text-sm font-bold text-amber-200">Fan-Made Disclaimer</h2>
         <p>
-          GO Companion is an unofficial, non-commercial fan companion created purely to help trainers. It is not affiliated with, endorsed by, sponsored by, or connected to Niantic, Inc., Scopely, The Pokémon Company, Nintendo, Creatures Inc., or GAME FREAK Inc.
+          GO Companion is an unofficial fan-made companion created to help trainers. It is not affiliated with, endorsed by, sponsored by, or connected to Niantic, Inc., Scopely, The Pokémon Company, Nintendo, Creatures Inc., or GAME FREAK Inc.
         </p>
         <p className="text-gray-400">
           Pokémon, Pokémon GO, character names, artwork, audio cries, and related trademarks are the property of their respective owners.
