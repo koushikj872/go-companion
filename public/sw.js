@@ -3,7 +3,7 @@ const STATIC_CACHE_ALLOW = [
   "/manifest.webmanifest",
   "/icon-192.png",
   "/icon-512.png",
-  "/favicon.ico",
+  "/icon.png",
   "/data/processed/pokemon.json",
   "/data/processed/moves.json",
 ];

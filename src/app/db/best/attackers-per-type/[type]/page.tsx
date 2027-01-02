@@ -45,7 +45,7 @@ export default async function BestAttackersByTypePage({ params }: Props) {
             Best {label}-Type Raid Attackers
           </h1>
           <p className="text-sm text-gray-400 mt-1">
-            Filtered by {label}-type Charged Moves and ranked by eDPS &amp; Equivalent Rating (ER).
+            Includes {label}-type Fast or Charged moves (with Allow Mixed Types) ranked by eDPS &amp; Equivalent Rating (ER).
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -471,4 +471,17 @@ test("Shadow DEF uses exact GameMaster 5/6 multiplier, mixed movesets check fast
   );
 });
 
+// 14) InfoTooltip wraps flexibly via portal & sw.js precache references real assets
+test("InfoTooltip prevents nowrap overflow and sw.js has no missing /favicon.ico", () => {
+  const tipSrc = readFileSync(join(ROOT, "src/components/ui/InfoTooltip.tsx"), "utf8");
+  assert.ok(tipSrc.includes("createPortal"), "InfoTooltip must render via document.body portal");
+  assert.ok(
+    tipSrc.includes("whitespace-normal") && tipSrc.includes("break-words"),
+    "InfoTooltip must set whitespace-normal break-words"
+  );
+  const swSrc = readFileSync(join(ROOT, "public/sw.js"), "utf8");
+  assert.equal(swSrc.includes("/favicon.ico"), false, "sw.js must not precache missing /favicon.ico");
+  assert.ok(swSrc.includes("/icon.png"), "sw.js should precache generated /icon.png");
+});
+
 console.log(`\nRegression tests finished: ${passed} passed.`);

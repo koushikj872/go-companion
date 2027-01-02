@@ -165,6 +165,8 @@ export default function RootLayout({
                   <li><Link href="/raid-counters" className="hover:text-yellow-400">Live Raid Counters</Link></li>
                   <li><Link href="/db/best/raid-attackers" className="hover:text-yellow-400">Best Attackers Tier List</Link></li>
                   <li><Link href="/db/best/attackers-per-type" className="hover:text-yellow-400">Best Attackers by Type</Link></li>
+                  <li><Link href="/db/best/dynamax-attackers-per-type" className="hover:text-yellow-400">Max Battle Attackers</Link></li>
+                  <li><Link href="/db/best/gym-defenders" className="hover:text-yellow-400">Gym Defenders</Link></li>
                   <li><Link href="/db/pvp" className="hover:text-yellow-400">PvP Rankings</Link></li>
                 </ul>
               </div>

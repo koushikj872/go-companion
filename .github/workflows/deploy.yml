@@ -50,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/live public/data/pvp public/data/processed/metadata.json
+          git add public/data/live public/data/pvp public/data/processed/metadata.json public/data/processed/pokemon.json public/data/processed/moves.json
           if git diff --cached --quiet; then
             echo "No live/PvP data changes to commit."
             echo "pushed=false" >> "$GITHUB_OUTPUT"

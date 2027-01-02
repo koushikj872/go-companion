@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 
 interface InfoTooltipProps {
@@ -12,9 +13,9 @@ interface InfoTooltipProps {
 
 /**
  * Compact accessible "i" info popover button.
- * Works on both desktop click and mobile tap, uses viewport-clamped fixed
- * positioning so it never gets clipped inside overflow-x-auto tables/cards,
- * and stops propagation so it can safely sit inside sortable <th> or <label>.
+ * Renders via a document.body portal with explicit whitespace-normal wrapping
+ * so it never inherits whitespace-nowrap from table headers or gets clipped
+ * inside overflow-x-auto containers / transformed cards.
  */
 export function InfoTooltip({
   text,
@@ -23,23 +24,29 @@ export function InfoTooltip({
   className,
 }: InfoTooltipProps) {
   const [open, setOpen] = useState(false);
-  const [coords, setCoords] = useState<{ top: number; left: number; below: boolean }>({
+  const [mounted, setMounted] = useState(false);
+  const [coords, setCoords] = useState<{ top: number; left: number; below: boolean; width: number }>({
     top: 0,
     left: 0,
     below: false,
+    width: 264,
   });
   const btnRef = useRef<HTMLButtonElement>(null);
   const tipRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const updatePosition = () => {
     const el = btnRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const width = 264;
-    const below = rect.top < 150;
+    const width = Math.min(280, Math.max(200, window.innerWidth - 24));
+    const below = rect.top < 160;
     const left = Math.max(12, Math.min(rect.left + rect.width / 2 - width / 2, window.innerWidth - width - 12));
     const top = below ? rect.bottom + 8 : rect.top - 8;
-    setCoords({ top, left, below });
+    setCoords({ top, left, below, width });
   };
 
   useEffect(() => {
@@ -92,26 +99,30 @@ export function InfoTooltip({
         i
       </button>
 
-      {open && (
-        <div
-          ref={tipRef}
-          role="tooltip"
-          onClick={(e) => e.stopPropagation()}
-          style={{
-            position: "fixed",
-            top: coords.top,
-            left: coords.left,
-            width: 264,
-            transform: coords.below ? "none" : "translateY(-100%)",
-          }}
-          className="z-[100] rounded-xl border border-yellow-400/35 bg-slate-950/95 backdrop-blur-md p-3 text-left text-[11px] font-normal normal-case tracking-normal text-gray-200 shadow-2xl leading-relaxed"
-        >
-          {title && (
-            <div className="font-bold text-yellow-300 mb-1 text-[11px]">{title}</div>
-          )}
-          <p>{text}</p>
-        </div>
-      )}
+      {mounted &&
+        open &&
+        createPortal(
+          <div
+            ref={tipRef}
+            role="tooltip"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              position: "fixed",
+              top: coords.top,
+              left: coords.left,
+              width: coords.width,
+              maxWidth: "calc(100vw - 24px)",
+              transform: coords.below ? "none" : "translateY(-100%)",
+            }}
+            className="z-[9999] whitespace-normal break-words rounded-xl border border-yellow-400/35 bg-slate-950/95 backdrop-blur-md p-3 text-left text-xs font-normal normal-case tracking-normal text-gray-200 shadow-2xl leading-relaxed"
+          >
+            {title && (
+              <div className="font-bold text-yellow-300 mb-1 text-xs">{title}</div>
+            )}
+            <p className="whitespace-normal break-words">{text}</p>
+          </div>,
+          document.body
+        )}
     </span>
   );
 }

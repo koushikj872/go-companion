@@ -175,9 +175,17 @@ export function NewsFeed() {
                     <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">
                       {item.category}
                     </span>
-                    {isActive && (
+                    {isActive ? (
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
                         Active Now
+                      </span>
+                    ) : item.endTime !== null && item.endTime < Date.now() ? (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-slate-700/60 text-gray-300 border border-white/15">
+                        Ended
+                      </span>
+                    ) : (
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">
+                        Upcoming
                       </span>
                     )}
                     <span className="text-xs font-mono text-gray-400">

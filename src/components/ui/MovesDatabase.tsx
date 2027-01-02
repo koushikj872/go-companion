@@ -76,16 +76,35 @@ export function MovesDatabase() {
   }, [pokemon]);
 
   const enriched = useMemo(() => {
-    return (moves ?? []).map((m) => {
+    const bySignature = new Map<
+      string,
+      {
+        move: Move;
+        metrics: ReturnType<typeof getMoveMetrics>;
+        learners: LearnerInfo[];
+        isInternal: boolean;
+      }
+    >();
+    for (const m of moves ?? []) {
       const learners = learnersByMove.get(m.id) || [];
+      const sig = `${m.name}|${m.type}|${m.moveType}|${m.power}|${m.energyDelta}|${m.durationMs}`;
+      const existing = bySignature.get(sig);
+      if (existing) {
+        for (const l of learners) {
+          if (!existing.learners.some((x) => x.id === l.id)) existing.learners.push(l);
+        }
+        existing.isInternal = existing.learners.length === 0 || existing.move.power >= 5000;
+        continue;
+      }
       const isInternal = learners.length === 0 || m.power >= 5000;
-      return {
+      bySignature.set(sig, {
         move: m,
         metrics: getMoveMetrics(m),
-        learners,
+        learners: [...learners],
         isInternal,
-      };
-    });
+      });
+    }
+    return Array.from(bySignature.values());
   }, [moves, learnersByMove]);
 
   const counts = useMemo(() => {
